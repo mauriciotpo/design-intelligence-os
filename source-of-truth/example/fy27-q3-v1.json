@@ -1,0 +1,20 @@
+{
+  "id": "fy27-q3-v1",
+  "quarter": "FY27-Q3",
+  "status": "as-is",
+  "parent": null,
+  "evidence": "Synthetic collection example, revision 1",
+  "features": {
+    "collection-request": {"name": "Collection request", "status": "included"}
+  },
+  "journey": {
+    "name": "Collection from start to finish",
+    "entry": "start",
+    "steps": [
+      {"id": "start", "label": "Open a collection request", "next": [{"to": "code", "when": "Continue"}]},
+      {"id": "code", "label": "Enter a collection code", "feature": "collection-request", "next": [{"to": "confirmation", "when": "Eligible"}, {"to": "recovery", "when": "Ineligible"}]},
+      {"id": "recovery", "label": "Correct the collection code", "feature": "collection-request", "next": [{"to": "code", "when": "Try again"}]},
+      {"id": "confirmation", "label": "Review request confirmation", "feature": "collection-request", "next": []}
+    ]
+  }
+}

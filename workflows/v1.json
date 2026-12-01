@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "routes": {"bootstrap": ["source-access", "reuse", "documentation", "trace", "browser", "visual", "review"], "resume": "Run the first unfinished gate against the pinned project state."},
+  "reviews": ["UI", "UX", "QA"],
+  "stages": {
+    "discover": "Pin the problem, owner, sources, research and measure.",
+    "define": "Pin the specification, business rules and states before implementation.",
+    "design": "Compare options or reproduce an approved reference. Resolve the relevant SuperCharge states.",
+    "prototype": "Build an isolated task, states and fixtures for validation.",
+    "develop": "Build the smallest accepted change with released components and run affected checks.",
+    "qa": "Verify the normal and boundary journeys, compare visuals and obtain independent evidence.",
+    "handover": "Record the revision, approval, blockers, learning and next owner.",
+    "delivery": "Prepare source-linked artifacts from the approved build.",
+    "learn": "Review measured evidence and propose scoped improvements for human review.",
+    "curate": "Evaluate sources, immutable revisions, permissions and host compatibility."
+  },
+  "modes": ["fidelity", "explore"],
+  "fixtureFallbackEvidence": {
+    "playwright": {"gate": "browser", "scope": "Fixture keyboard journey and boundaries in Chrome."},
+    "axe-core": {"gate": "browser", "scope": "Fixture label, focus and live-region smoke checks. No axe or complete accessibility audit."},
+    "jakub.break": {"gate": "browser", "scope": "Fixture empty, invalid, retry and duplicate cases."},
+    "jakub.better-layout": {"gate": "browser", "scope": "Fixture reflow and clipping at the two tested viewports."}
+  },
+  "feedback": {"exceptions": "DS contribution backlog", "findings": "project knowledge", "discovery": "hypothesis and KPI evidence", "delivery": "candidate and release revision"}
+}

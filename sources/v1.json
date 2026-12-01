@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "fixture": {"access": "verified-local", "version": "1.0.0", "provenance": "Synthetic package authored for this starter."},
+  "supercharge": {
+    "access": "blocked",
+    "blocker": "Approved private registry access, released versions and exact cross-source mappings have not been verified. The existing playbook records public registry 404s.",
+    "provenance": ["../content/playbook-v0.1.md", "../integration/supercharge/README.md", "../integration/supercharge/artifacts.json"],
+    "figma": {"url": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS", "version": null, "observation": "Prior audit recorded 112 pages and 691 variables. Publication and library revision are open."},
+    "storybook": {
+      "url": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/catalog--overview",
+      "version": null,
+      "observation": "Prior review inspected 16 menu items and compared Button and Grid. Value parity remains open.",
+      "documentationPointers": {
+        "gettingStarted": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/getting-started--overview",
+        "provider": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/web-themeprovider-neutral-contract--overview",
+        "themeContracts": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/foundations-contracts--theme-contracts",
+        "spacing": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/foundations-spacing--spacing-scale",
+        "radius": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-radius--docs",
+        "typography": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-typography--docs"
+      }
+    },
+    "package": {"version": null, "exportsVerified": false, "observation": "Playbook secondary Button uses a pinned Storybook distribution with an observed onPress contract."},
+    "mappings": {
+      "Button": {"status": "unverified", "figmaNode": "3287:427074", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-button--docs", "open": ["loading", "icon-only", "destructive", "browser states"]},
+      "Grid": {"status": "unverified", "figmaNode": null, "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-grid--docs"},
+      "SemanticTokens": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-color-tokens--docs"},
+      "Input": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-input--docs"},
+      "Select": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-select--docs"},
+      "Toggle": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-toggle--docs"},
+      "Badge": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-badge--docs"},
+      "Header": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-components-header--docs"},
+      "Footer": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-components-footer--docs"},
+      "DocumentsIllustration": {"status": "design-only", "figmaNode": "1182:1949", "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1182-1949"}
+    }
+  },
+  "buyerWeb": {
+    "access": "reference-only",
+    "blocker": "Released journey, market, owner-confirmed business rules and stable As-Is revision are unavailable in this starter.",
+    "provenance": ["../content/web-source-of-truth-inventory-v0.1.md"],
+    "designReferences": {
+      "search": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6219",
+      "collection": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6266",
+      "sales": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6302"
+    }
+  }
+}

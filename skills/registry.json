@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "inventory": "skills/inventory.json",
+  "methods": {
+    "resolver": {"version": "1.0.0", "reason": "Resolve approved sources and exact fixture exports"},
+    "contract": {"version": "1.0.0", "reason": "Validate declarative slots, semantic tokens and project records"},
+    "chrome": {"version": "1.0.0", "reason": "Exercise the local journey and compare screenshots"},
+    "review": {"version": "1.0.0", "reason": "Report independent review and sign-off status"}
+  },
+  "capabilities": {
+    "product-context": {"kind": "repository-guide", "status": "available", "source": "PRODUCT.md", "stages": ["discover", "handover"], "purpose": "Ground the brief, business rules and KPI in approved evidence."},
+    "supercharge": {"kind": "local-method", "status": "fixture-only", "method": "resolver", "stages": ["design", "develop", "qa"], "purpose": "Resolve component, layout and token provenance.", "fallback": "Keep real product mappings blocked and use synthetic fixtures for training."},
+    "impeccable": {"kind": "external-skill", "status": "candidate", "source": "https://impeccable.style/", "stages": ["design", "qa"], "fidelity": "audit-only", "purpose": "Review hierarchy, clarity, responsiveness and interface polish.", "fallback": "Apply the DESIGN.md checklist and request independent UI review."},
+    "ponytail": {"kind": "external-skill", "status": "candidate", "source": "https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail", "stages": ["develop"], "purpose": "Find the smallest implementation using existing code and platform features.", "fallback": "Choose the smallest change that keeps SuperCharge reuse, accessibility, error handling and acceptance checks."},
+    "jakub": {"kind": "external-skill-collection", "status": "candidate", "source": "https://github.com/jakubkrehel/skills", "stages": ["design", "develop"], "fidelity": "audit-only", "purpose": "Select an exact interaction or motion skill for paths that need it.", "fallback": "Review state transitions, reduced motion and keyboard behaviour against the reference."},
+    "taste": {"kind": "external-skill", "status": "needs-source", "source": null, "stages": ["design"], "fidelity": "exclude", "purpose": "Explore visual alternatives when the brief authorizes them.", "fallback": "Explore a bounded alternative using approved references; keep fidelity work unchanged."},
+    "contract": {"kind": "local-method", "status": "available", "method": "contract", "stages": ["develop", "qa"], "purpose": "Validate project records and fixture contracts."},
+    "chrome": {"kind": "local-method", "status": "available", "method": "chrome", "stages": ["qa"], "purpose": "Run the fixture journey and compare screenshots.", "fallback": "Mark browser verification untested when the runtime is unavailable."},
+    "playwright": {"kind": "external-test-tool", "status": "candidate", "source": "https://playwright.dev/", "stages": ["qa"], "purpose": "Extend browser journeys and capture matching viewport and state comparisons.", "fallback": "Run the available pinned Chrome fixture checks and document coverage gaps."},
+    "axe-core": {"kind": "external-test-tool", "status": "candidate", "source": "https://github.com/dequelabs/axe-core", "stages": ["qa"], "purpose": "Extend automated accessibility checks on approved targets.", "fallback": "Run available smoke tests and manual accessibility checks; leave untested coverage explicit."},
+    "review": {"kind": "local-method", "status": "available", "method": "review", "stages": ["qa", "handover"], "purpose": "Collect independent UI, UX and QA evidence and record the sign-off state."}
+  },
+  "externalApproval": "Require an owner-approved immutable revision, license and permissions review, and a synthetic host trial before enabling a candidate. No external capability is locked for execution."
+}

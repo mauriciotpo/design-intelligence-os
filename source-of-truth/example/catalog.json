@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "scope": "synthetic",
+  "defaultQuarter": "FY27-Q3",
+  "quarters": {
+    "FY27-Q3": {"selected": "fy27-q3-v1", "history": ["fy27-q3-v1"]},
+    "FY27-Q4": {"selected": "fy27-q4-v1", "history": ["fy27-q4-v1"]}
+  }
+}
