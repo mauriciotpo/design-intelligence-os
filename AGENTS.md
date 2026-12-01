@@ -6,7 +6,7 @@ Read [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md), and [policies/v1.md](poli
 
 For product journeys, use the [versioned source of truth](docs/SOURCE-OF-TRUTH.md). Pin the fiscal quarter, feature, and immutable snapshot in the brief. If the brief does not name a quarter, start from the verified As-Is view. Future plans require separate status and evidence.
 
-Open the feature's brief and [checkpoint](docs/CHECKPOINT.md). Run `npm run --silent bca -- context <previous-context.json>` on resumption. On first use, omit the file. Summarize changed inputs, stale evidence, and the first unfinished acceptance check before continuing. Use the checkpoint's accepted revision and owner decisions for that feature. Ask only for missing scope, authority, or acceptance evidence.
+Follow the [mandatory designer workflow](docs/DESIGNER-WORKFLOW.md) on every design task and whenever the chat, host or mode changes. Recover the accepted checkpoint, ask about consequential gaps before designing, verify skills and SuperCharge before use, and show evidence at handover. The agent owns setup and troubleshooting. Speak to the designer in plain language and ask them for product decisions or access only when needed.
 
 ## Route a normal design brief
 

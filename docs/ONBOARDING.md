@@ -13,6 +13,8 @@ Try this brief in a fresh chat:
 
 ## Start a real feature
 
+The agent follows the [mandatory designer workflow](DESIGNER-WORKFLOW.md). Expect it to look for web, tablet and mobile examples, then ask for missing references and decisions before designing. It handles setup and explains access problems in plain language.
+
 Provide the problem, audience, market, desired outcome, and PRD or reference if available. State whether you want a faithful reproduction or room to explore. The agent should recover rules from approved product sources and ask about unresolved decisions. It should pick its own relevant design, development and QA capabilities and report any fallback.
 
 Inspect the planned route with `npm run --silent bca -- route design fidelity`, `npm run --silent bca -- route develop`, or `npm run --silent bca -- route qa`. Review the [capability registry](../skills/registry.json) for Impeccable, Ponytail, Jakub’s skills, Taste, Playwright and axe-core. The local resolver, contract checks and Chrome checks can run on the fixture. The external entries are candidates with explicit fallbacks. Approval requires an exact revision, licence and permissions review, and a synthetic host trial. A suggested capability is not execution evidence.

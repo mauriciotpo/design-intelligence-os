@@ -9,6 +9,8 @@ Keep one versioned checkpoint per active feature in the approved private workspa
 | Decisions and learning | Accepted choice, rationale, rejected alternatives, evidence references, KPI and limitations |
 | Last completed work | Build, reviewed evidence and results, adoption or deferral of findings, exceptions and contributions |
 | Resume point | First unfinished acceptance check, expected outcome, owner and blockers |
+| Responsive references | Web, tablet and mobile links, missing references, approved adaptations and verification status by format |
+| Reuse and capability evidence | Component, variant, token and source references, skills actually run, approved fallbacks and unresolved access |
 | Context snapshot | Path to the saved machine-readable input hashes for this feature |
 
 Save a snapshot after an accepted milestone. Use a private path approved for the feature and keep the previous snapshot until you have recorded what changed.
