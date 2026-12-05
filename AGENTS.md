@@ -6,7 +6,7 @@ Read [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md), and [policies/v1.md](poli
 
 For product journeys, use the [versioned source of truth](docs/SOURCE-OF-TRUTH.md). Pin the fiscal quarter, feature, and immutable snapshot in the brief. If the brief does not name a quarter, start from the verified As-Is view. For orientation, read [the current product state](docs/PRODUCT-STATE.md); it is a design reference, not verified As-Is. Future plans require separate status and evidence.
 
-Open the feature's brief and [checkpoint](docs/CHECKPOINT.md). Run `npm run --silent bca -- context <previous-context.json>` on resumption. On first use, omit the file. Summarize changed inputs, stale evidence, and the first unfinished acceptance check before continuing. Use the checkpoint's accepted revision and owner decisions for that feature. Ask only for missing scope, authority, or acceptance evidence.
+Open the feature's brief and [checkpoint](docs/CHECKPOINT.md) under `features/<feature-slug>/`; start new ones from [the brief template](docs/FEATURE-BRIEF-TEMPLATE.md) and [the checkpoint template](docs/CHECKPOINT-TEMPLATE.md). Run `npm run --silent bca -- context <previous-context.json>` on resumption. On first use, omit the file. Summarize changed inputs, stale evidence, and the first unfinished acceptance check before continuing. Use the checkpoint's accepted revision and owner decisions for that feature. Ask only for missing scope, authority, or acceptance evidence.
 
 ## Route a normal design brief
 
@@ -23,7 +23,7 @@ In fidelity mode preserve approved hierarchy, layout, states, copy and motion. R
 
 Use [the capability registry](skills/registry.json) for selection and [the lock](skills/lock.json) for executable local methods. External candidates require maintainer-approved revisions and verified host activation before use. If a candidate is unavailable, run its listed fallback and record the actual method. Never infer execution from discovery. Record capability, version, reason, loaded/executed status, output and limitations.
 
-Check verified Storybook documentation and released package exports before Figma. To compose or review a page, use [the SuperCharge page composition guide](docs/SUPERCHARGE.md) for the shell, sections, tokens and component status. Resolve each requested component, layout and token against approved evidence. Leave unavailable mappings blocked and record a contribution proposal. Keep internal sources read-only and use approved local evidence.
+Check verified Storybook documentation and released package exports before Figma. To compose or review a page, use [the SuperCharge page composition guide](docs/SUPERCHARGE.md) for the shell, sections, tokens and component status, and run `npm run --silent bca -- components <comma-separated names>` for each component's registry status and next action. Resolve each requested component, layout and token against approved evidence. Leave unavailable mappings blocked and record a contribution proposal. Keep internal sources read-only and use approved local evidence.
 
 For user-facing changes, request independent UI and UX reviews as applicable. Give fresh QA the build identity and normal and boundary journeys. Record IDs, findings, dispositions, and passed, failed or untested checks. Keep release blocked pending independent evidence and owner sign-off.
 

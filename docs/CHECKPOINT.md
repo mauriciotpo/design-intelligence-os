@@ -1,6 +1,6 @@
 # Feature checkpoint
 
-Keep one versioned checkpoint per active feature in the approved private workspace. Store the accepted checkpoint alongside the matching feature brief. Use PR review and a release tag or commit to promote shared changes to product guidance, design rules, or the capability registry. Record the reason, affected checks and decision owner in the PR and checkpoint. The next agent should read this record before using any chat recap.
+Keep one versioned checkpoint per active feature in the approved private workspace. Start from [the checkpoint template](CHECKPOINT-TEMPLATE.md). Store the accepted checkpoint alongside the matching feature brief. Use PR review and a release tag or commit to promote shared changes to product guidance, design rules, or the capability registry. Record the reason, affected checks and decision owner in the PR and checkpoint. The next agent should read this record before using any chat recap.
 
 | Record | Capture |
 |---|---|

@@ -1,12 +1,38 @@
 import { spawn } from 'node:child_process';
+import { accessSync, constants } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { once } from 'node:events';
 import assert from 'node:assert/strict';
 import { render, hash } from './core.mjs';
 
-export const chromePath = process.env.BCA_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chromeCandidates = {
+  darwin: ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'],
+  linux: ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'],
+  win32: ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe']
+};
+
+function runnable(path) {
+  try { accessSync(path, constants.X_OK); return true; } catch { return false; }
+}
+
+// BCA_CHROME wins. Otherwise use the first installed candidate for this platform. When none is
+// installed, return the platform default so the browser gate reports a missing executable as blocked.
+export function findChrome(platform = process.platform, env = process.env, exists = runnable) {
+  if (env.BCA_CHROME) return env.BCA_CHROME;
+  const candidates = chromeCandidates[platform] ?? chromeCandidates.darwin;
+  const folders = (env.PATH ?? '').split(delimiter).filter(Boolean);
+  for (const candidate of candidates) {
+    const paths = candidate.includes('/') || candidate.includes('\\') ? [candidate] : folders.map(folder => join(folder, candidate));
+    const found = paths.find(path => exists(path));
+    if (found) return found;
+  }
+  return candidates[0];
+}
+
+export const chromePath = findChrome();
 export const scenarios = [
   {id: 'desktop-en', width: 1280, height: 800, locale: 'en'},
   {id: 'mobile-de', width: 360, height: 740, locale: 'de'}
