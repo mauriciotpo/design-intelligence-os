@@ -1,0 +1,281 @@
+{
+  "engine": "Chrome/158.0.8127.88/linux/x64",
+  "output": "/home/claude/design-intelligence-os/features/profit-estimator/evidence",
+  "status": "passed",
+  "results": [
+    {
+      "scenario": "desktop",
+      "width": 1440,
+      "checks": [
+        {
+          "name": "page: full VDP sections are present",
+          "status": "passed"
+        },
+        {
+          "name": "page: images and fonts loaded",
+          "status": "passed"
+        },
+        {
+          "name": "page: estimator follows the bid card",
+          "status": "passed"
+        },
+        {
+          "name": "initial: results hidden until a maximum is entered",
+          "status": "passed"
+        },
+        {
+          "name": "initial: field is labelled and described",
+          "status": "passed"
+        },
+        {
+          "name": "initial: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "keyboard: field shows a focus ring",
+          "status": "passed"
+        },
+        {
+          "name": "empty: nothing is calculated",
+          "status": "passed"
+        },
+        {
+          "name": "empty: error is shown and the field is invalid",
+          "status": "passed"
+        },
+        {
+          "name": "mask: letters are ignored and thousands are grouped with €",
+          "status": "passed"
+        },
+        {
+          "name": "mask: error clears while typing",
+          "status": "passed"
+        },
+        {
+          "name": "mask: deleting a digit regroups",
+          "status": "passed"
+        },
+        {
+          "name": "results: total and profit match the fixture",
+          "status": "passed"
+        },
+        {
+          "name": "results: focus moves to the card heading",
+          "status": "passed"
+        },
+        {
+          "name": "results: outcome is announced",
+          "status": "passed"
+        },
+        {
+          "name": "results: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: cost explanation opens on focus",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: Escape closes it",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: profit explanation opens on focus",
+          "status": "passed"
+        },
+        {
+          "name": "customise: disclosure expands",
+          "status": "passed"
+        },
+        {
+          "name": "customise: breakdown with BCA transport",
+          "status": "passed"
+        },
+        {
+          "name": "customise: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: switch is off and explained",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: totals use the buyer cost",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: masked as you type",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: edits recalculate",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: invalid cost is flagged and keeps the last estimate",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: letters stay out of the field",
+          "status": "passed"
+        },
+        {
+          "name": "BCA transport restored",
+          "status": "passed"
+        }
+      ],
+      "screenshots": {
+        "1-enter-maximum": "afdc983f3631d662fc900b4c8311b8a595142703c421c89da62683d9c4ee17da",
+        "1b-empty-error": "796ac433f4c0f592d1b8ffcf9cea761ab12faf36158372010bb0eb7c3417409e",
+        "1c-masked-input": "496704a5d8b002deb2ecf09b40849405ac559c83eaee5608b4e56e2d16655e2d",
+        "2-results": "a021f8934d0ebdad80a0bd851ce6e7bb93185ff984c13f91e0d7deda2b2c814b",
+        "2b-cost-tooltip": "c8c71aabd76857ba6c2637fd06ac3dc82a8e62bac816e4a88e4fe347f234155b",
+        "2c-profit-tooltip": "ef6cb2b124fee9161c2d8c86854248f0f7cb68b188d917ab38cc36095e328187",
+        "3-customise-bca-transport": "7b3b1641c3e41e4815d0ee992eec90c35703e79496e295f344e01cbd413fbbfd",
+        "3b-customise-own-transport": "889b4cd7e588c06c61154b435e69f4772f757a894d1f0ca069f8cb15a2b13e32",
+        "3c-own-transport-error": "ce2107d2b93db98f32133efd7b304c14e36101ad57417febd9c78ee3663410e4"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "width": 375,
+      "checks": [
+        {
+          "name": "page: full VDP sections are present",
+          "status": "passed"
+        },
+        {
+          "name": "page: images and fonts loaded",
+          "status": "passed"
+        },
+        {
+          "name": "page: estimator follows the bid card",
+          "status": "passed"
+        },
+        {
+          "name": "initial: results hidden until a maximum is entered",
+          "status": "passed"
+        },
+        {
+          "name": "initial: field is labelled and described",
+          "status": "passed"
+        },
+        {
+          "name": "initial: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "keyboard: field shows a focus ring",
+          "status": "passed"
+        },
+        {
+          "name": "empty: nothing is calculated",
+          "status": "passed"
+        },
+        {
+          "name": "empty: error is shown and the field is invalid",
+          "status": "passed"
+        },
+        {
+          "name": "mask: letters are ignored and thousands are grouped with €",
+          "status": "passed"
+        },
+        {
+          "name": "mask: error clears while typing",
+          "status": "passed"
+        },
+        {
+          "name": "mask: deleting a digit regroups",
+          "status": "passed"
+        },
+        {
+          "name": "results: total and profit match the fixture",
+          "status": "passed"
+        },
+        {
+          "name": "results: focus moves to the card heading",
+          "status": "passed"
+        },
+        {
+          "name": "results: outcome is announced",
+          "status": "passed"
+        },
+        {
+          "name": "results: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: cost explanation opens on focus",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: Escape closes it",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: profit explanation opens on focus",
+          "status": "passed"
+        },
+        {
+          "name": "customise: disclosure expands",
+          "status": "passed"
+        },
+        {
+          "name": "customise: breakdown with BCA transport",
+          "status": "passed"
+        },
+        {
+          "name": "customise: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: switch is off and explained",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: totals use the buyer cost",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: masked as you type",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: edits recalculate",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: invalid cost is flagged and keeps the last estimate",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: letters stay out of the field",
+          "status": "passed"
+        },
+        {
+          "name": "BCA transport restored",
+          "status": "passed"
+        }
+      ],
+      "screenshots": {
+        "1-enter-maximum": "c9336a37f6364a6d777154aad0c3d2d1a510309b355ccf7103db8c1c89071a98",
+        "1b-empty-error": "34460eee26da57bd844d91da51bea80e71559b9901c432b09ae59ea6e3599e40",
+        "1c-masked-input": "e83e740e8bb738d3a72d9962f5afa95a3f8173bca0a039d4e80db08537764432",
+        "2-results": "893908fcaeacaf2c0a134ea7896a9f2d492ecdef6d3f8b5531e2fd422de7c8ce",
+        "2b-cost-tooltip": "f4dcb349a5265a858fc3e84bf10a4dfab54d02e952c1c6f2941d0fa1c5ea0841",
+        "2c-profit-tooltip": "f5a969fd9d193b18169f626349a232fc83dc33aff1bb585e111a7da1ee3e28b3",
+        "3-customise-bca-transport": "2e996936d037179e59020e5883ab4d985d83fb7daa994c245e0261df90bd92ae",
+        "3b-customise-own-transport": "5a1e2e13568115ab6ab2542304e08cd1cc1bb0eefa5d6867c8e098b98be6a3a9",
+        "3c-own-transport-error": "d6807de5f6ff4c5078bd4c40a3ed7b1258f12b98598c0ee41e4946056dd8c375"
+      }
+    }
+  ]
+}

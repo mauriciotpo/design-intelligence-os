@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "synthetic",
+  "provenance": "Example values from the Profit Estimator Figma page (AF5B77RjJbFtEf9HY73Zkt, 5049:2), read 2026-12-05. None is a confirmed business rule.",
+  "lot": {
+    "title": "BMW Series 3",
+    "subtitle": "2018 Sedan Sport Edition",
+    "origin": "Germany",
+    "currentBidInclVat": 14900,
+    "bidExclVat": 11650,
+    "vat": 3250
+  },
+  "bcaFee": 150,
+  "defaultCountry": "PT",
+  "countries": {
+    "PT": {"name": "Portugal", "governmentFees": 220, "bcaTransport": 1200}
+  },
+  "resale": {"low": 20000, "high": 22000},
+  "ownTransportExample": 900
+}

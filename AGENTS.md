@@ -16,7 +16,7 @@ Extract the relevant intents from the brief and use [the capability workflow](do
 
 - **Discover** uses product context, consented evidence, and a measurable outcome.
 - **Design** resolves SuperCharge and applies the design checklist. Route interface critique and motion to their specific capabilities.
-- **Develop** uses the smallest working change, shared exports and tokens, and tests for affected behaviour. Record any contribution proposal.
+- **Develop** uses the smallest working change, shared exports and tokens, and tests for affected behaviour. Record any contribution proposal. Build [prototypes](docs/PROTOTYPES.md) as the full page in context, with the reference's real icons, images and input behaviour, runnable with `npm run prototypes:serve` and deployable as a static build.
 - **QA** runs versioned checks and independent reviews. Cover the normal journey and the affected boundaries.
 
 In fidelity mode preserve approved hierarchy, layout, states, copy and motion. Record proposed design improvements separately. Check exact references at matching viewports, states and data.

@@ -47,3 +47,4 @@ List each component with its registry status. Run `npm run --silent bca -- compo
 ## Acceptance
 
 - [ ] Acceptance criterion, each one testable.
+- [ ] The prototype shows the full page in context, with real icons and images, and runs with `npm run prototypes:serve` ([prototype rules](../docs/PROTOTYPES.md)).
