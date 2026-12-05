@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Prototypes are now always the full page in context. Added `docs/PROTOTYPES.md`, `npm run prototypes:build` and `npm run prototypes:serve` (static `dist/` served on localhost) and a `vercel.json` that deploys the same build. The Profit Estimator prototype is now the complete ESP VDP with the original Figma icons and images, Roboto, and a euro input that accepts digits only and formats as you type (`€60.000`).
+
 - Started the Profit Estimator feature in `features/profit-estimator/`: brief, checkpoint, design review, Tooltip contribution proposal, and a synthetic prototype with unit tests and a Chrome check (`npm run profit`) at desktop and mobile widths.
 
 - Added `sources` and `components` CLI commands. `sources` audits the registry and rejects a verified mapping without a verified package, export, story, Figma node, date and owner. `components` reports each requested component's status, Figma node, Storybook story and next action. Added Chrome detection for macOS, Linux and Windows, with `BCA_CHROME` still taking precedence. Added feature brief and checkpoint templates and a `features/` folder guide.

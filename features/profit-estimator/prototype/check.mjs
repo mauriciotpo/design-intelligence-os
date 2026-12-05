@@ -1,7 +1,8 @@
 // Chrome check for the Profit Estimator prototype. Usage:
 //   node features/profit-estimator/prototype/check.mjs [output-folder]
-// Runs the normal journey and boundaries at desktop 1440 and mobile 375 with keyboard input,
-// saves a PNG per state and prints a JSON summary. Exit code 1 means a check failed.
+// Builds the prototype site, serves it locally and runs the normal journey and boundaries on the full
+// VDP at desktop 1440 and mobile 375 with keyboard input. Saves a full-page PNG per key state and a
+// card PNG per detail state, and prints a JSON summary. Exit code 1 means a check failed.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { chromePath } from '../../../src/browser.mjs';
-import { render } from './page.mjs';
+import { build, serve } from '../../../scripts/prototypes.mjs';
 
 const out = resolve(process.argv[2] ?? join(tmpdir(), 'profit-estimator-check'));
 mkdirSync(out, {recursive: true});
@@ -19,9 +20,13 @@ const scenarios = [
   {id: 'mobile', width: 375, height: 812, mobile: true}
 ];
 
+const site = mkdtempSync(join(tmpdir(), 'pe-site-'));
+await build(site);
+const server = await serve(site, 0);
+const url = `http://127.0.0.1:${server.address().port}/profit-estimator/`;
 const profile = mkdtempSync(join(tmpdir(), 'pe-chrome-'));
 const chrome = spawn(chromePath, ['--headless', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
-  '--disable-background-networking', '--disable-sync', '--host-resolver-rules=MAP * ~NOTFOUND', '--no-proxy-server',
+  '--disable-background-networking', '--disable-sync', '--no-proxy-server',
   `--user-data-dir=${profile}`, 'about:blank'], {stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe']});
 const closed = once(chrome, 'close').catch(() => []);
 const pending = new Map();
@@ -68,10 +73,11 @@ try {
       for (const type of ['keyDown', 'keyUp']) {
         await page('Input.dispatchKeyEvent', {type, key: value, code: value === ' ' ? 'Space' : value, windowsVirtualKeyCode: code,
           ...(type === 'keyDown' && value === 'Enter' ? {text: '\r', unmodifiedText: '\r'} : {}),
-          ...(type === 'keyDown' && value === ' ' ? {text: ' ', unmodifiedText: ' '} : {})});
+          ...(type === 'keyDown' && value === ' ' ? {text: ' ', unmodifiedText: ' '} : {}),
+          ...(type === 'keyDown' && value === 'Backspace' ? {commands: ['deleteBackward']} : {})});
       }
     };
-    const tabTo = async (id, limit = 12) => {
+    const tabTo = async (id, limit = 250) => {
       for (let step = 0; step < limit; step += 1) {
         await key('Tab', 9);
         if (await evaluate(`document.activeElement?.id === ${JSON.stringify(id)}`)) return;
@@ -79,30 +85,38 @@ try {
       throw new Error(`Keyboard focus never reached #${id}`);
     };
     const shots = {};
-    const capture = async state => {
-      const {data} = await page('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true,
-        clip: await evaluate(`(() => { const r = document.querySelector('.side').getBoundingClientRect();
-          return {x: Math.max(0, r.x - 8), y: Math.max(0, r.y + scrollY - 8), width: Math.min(innerWidth, r.width + 16), height: r.height + 16, scale: 1}; })()`)});
+    const capture = async (state, scope = 'card') => {
+      const clip = await evaluate(scope === 'page' ? `({x: 0, y: 0, width: innerWidth, height: document.documentElement.scrollHeight, scale: 1})` :
+        `(() => { const r = document.querySelector('.pe').getBoundingClientRect();
+          return {x: Math.max(0, r.x - 12), y: Math.max(0, r.y + scrollY - 12), width: Math.min(innerWidth, r.width + 24), height: r.height + 24, scale: 1}; })()`);
+      const {data} = await page('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip});
       const image = Buffer.from(data, 'base64');
-      const file = join(out, `${scenario.id}-${state}.png`);
-      writeFileSync(file, image);
+      writeFileSync(join(out, `${scenario.id}-${state}.png`), image);
       shots[state] = createHash('sha256').update(image).digest('hex');
     };
-    const fits = `[...document.querySelectorAll('.pe *')].filter(el => el.getClientRects().length && !el.closest('[role=tooltip]'))
-      .every(el => { const b = el.getBoundingClientRect(); return b.left >= -0.5 && b.right <= innerWidth + 0.5; })
-      && document.documentElement.scrollWidth <= innerWidth
+    const fits = `document.documentElement.scrollWidth <= innerWidth
+      && [...document.querySelectorAll('.pe *')].filter(el => el.getClientRects().length && !el.closest('[role=tooltip]'))
+        .every(el => { const b = el.getBoundingClientRect(); return b.left >= -0.5 && b.right <= innerWidth + 0.5; })
       && [...document.querySelectorAll('.tile')].filter(el => el.getClientRects().length).every(tile => {
         const box = tile.getBoundingClientRect(), value = tile.querySelector('output');
         return value.scrollWidth <= value.clientWidth && value.getBoundingClientRect().right <= box.right - 4; })`;
+    const type = async text => { for (const character of text) await page('Input.insertText', {text: character}); };
 
     await page('Emulation.setDeviceMetricsOverride', {width: scenario.width, height: scenario.height, deviceScaleFactor: 1, mobile: scenario.mobile});
-    await evaluate(`document.open(); document.write(${JSON.stringify(render())}); document.close(); document.fonts.ready.then(() => true)`);
+    await page('Page.enable');
+    await page('Page.navigate', {url});
+    await evaluate(`new Promise(done => { const ready = () => document.fonts.ready.then(() => done(true)); document.readyState === 'complete' ? ready() : addEventListener('load', ready); })`);
 
+    await check('page: full VDP sections are present', `['.site-header', '.gallery', '.details', '.bid', '.pe', '.site-footer'].every(s => document.querySelector(s))
+      && document.querySelectorAll('.card').length >= 6`, true);
+    await check('page: images and fonts loaded', `[...document.images].every(img => img.complete && img.naturalWidth > 0) && document.fonts.check('700 16px Roboto')`, true);
+    await check('page: estimator follows the bid card', `(() => { const bid = document.querySelector('.bid').getBoundingClientRect(), pe = document.querySelector('.pe').getBoundingClientRect();
+      return pe.top >= bid.bottom - 1; })()`, true);
     await check('initial: results hidden until a maximum is entered', `document.getElementById('pe-results').hidden`, true);
     await check('initial: field is labelled and described', `document.getElementById('pe-max').labels[0].textContent + '|' +
       document.getElementById('pe-max').getAttribute('aria-describedby')`, 'Maximum you would pay|pe-question pe-help pe-max-error');
     await check('initial: fits the viewport', fits, true);
-    await capture('1-enter-maximum');
+    await capture('1-enter-maximum', 'page');
 
     await tabTo('pe-max');
     await check('keyboard: field shows a focus ring', `getComputedStyle(document.activeElement).outlineStyle !== 'none'`, true);
@@ -112,20 +126,21 @@ try {
       document.getElementById('pe-max').getAttribute('aria-invalid'), document.activeElement.id]`,
       ['Enter the most you would pay to see an estimate.', 'true', 'pe-max']);
     await capture('1b-empty-error');
-    await page('Input.insertText', {text: 'abc'});
+    await type('6a0b,0 0x0');
+    await check('mask: letters are ignored and thousands are grouped with €', `document.getElementById('pe-max').value`, '€60.000');
+    await check('mask: error clears while typing', `document.getElementById('pe-max').getAttribute('aria-invalid')`, null);
+    await key('Backspace', 8);
+    await check('mask: deleting a digit regroups', `document.getElementById('pe-max').value`, '€6.000');
+    await type('0');
+    await capture('1c-masked-input');
     await key('Enter', 13);
-    await check('invalid: letters are rejected', `document.getElementById('pe-results').hidden`, true);
-    await evaluate(`document.getElementById('pe-max').select()`);
-    await page('Input.insertText', {text: '60000'});
-    await key('Enter', 13);
-
     await check('results: total and profit match the fixture', `[document.getElementById('pe-total').textContent,
       document.getElementById('pe-profit').textContent]`, ['€16.470', '€3.5k ~ €5.5k']);
     await check('results: focus moves to the card heading', `document.activeElement.id`, 'pe-title');
     await check('results: outcome is announced', `document.getElementById('pe-status').textContent`,
       'Estimated total cost €16.470. Potential profit €3.5k to €5.5k.');
     await check('results: fits the viewport', fits, true);
-    await capture('2-results');
+    await capture('2-results', 'page');
 
     await key('Tab', 9);
     await check('tooltip: cost explanation opens on focus', `[document.activeElement.getAttribute('aria-describedby'),
@@ -157,18 +172,21 @@ try {
       document.getElementById('pe-profit').textContent, document.querySelector('[data-line=transport]').textContent]`,
       ['€16.170', '€3.8k ~ €5.8k', '€900.00']);
     await check('own transport: fits the viewport', fits, true);
-    await capture('3b-customise-own-transport');
+    await capture('3b-customise-own-transport', 'page');
 
     await tabTo('pe-own-cost');
     await evaluate(`document.getElementById('pe-own-cost').select()`);
-    await page('Input.insertText', {text: '1500'});
+    await type('1500');
+    await check('own transport: masked as you type', `document.getElementById('pe-own-cost').value`, '€1.500');
     await check('own transport: edits recalculate', `[document.getElementById('pe-total').textContent, document.getElementById('pe-profit').textContent]`,
       ['€16.770', '€3.2k ~ €5.2k']);
     await evaluate(`document.getElementById('pe-own-cost').select()`);
-    await page('Input.insertText', {text: 'x'});
+    await key('Backspace', 8);
     await check('own transport: invalid cost is flagged and keeps the last estimate', `[document.getElementById('pe-own-cost').getAttribute('aria-invalid'),
       document.getElementById('pe-own-error').textContent, document.getElementById('pe-total').textContent]`,
       ['true', 'Enter your transport cost in euros.', '€16.770']);
+    await type('x');
+    await check('own transport: letters stay out of the field', `document.getElementById('pe-own-cost').value`, '');
     await capture('3c-own-transport-error');
 
     await tabTo('pe-transport');
@@ -187,6 +205,8 @@ try {
 } finally {
   chrome.kill();
   await closed;
-  rmSync(profile, {recursive: true, force: true, maxRetries: 3});
+  server.close();
+  rmSync(site, {recursive: true, force: true});
+  try { rmSync(profile, {recursive: true, force: true, maxRetries: 10, retryDelay: 200}); } catch { /* Chrome may still be flushing its profile */ }
 }
 process.exitCode = failed ? 1 : 0;

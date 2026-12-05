@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { estimate, format, parseEuro, profitRange } from '../features/profit-estimator/prototype/estimate.mjs';
+import { estimate, format, maskEuro, parseEuro, profitRange } from '../features/profit-estimator/prototype/estimate.mjs';
 import { copy, fixture, render } from '../features/profit-estimator/prototype/page.mjs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { build } from '../scripts/prototypes.mjs';
 
 test('profit estimator reproduces the Figma example with BCA transport', () => {
   const result = estimate(fixture);
@@ -35,7 +39,7 @@ test('entered amounts accept common separators and reject everything else', () =
 
 test('formatters reproduce each number style in the reference', () => {
   assert.equal(format.amount(11650), '€11,650.00');
-  assert.equal(format.entered(60000), '€60,000');
+  assert.equal(format.entered(60000), '€60.000');
   assert.equal(format.headline(14900), '€14.900');
 });
 
@@ -48,4 +52,33 @@ test('the page uses the approved copy and labelled controls', () => {
   assert.match(html, /role="switch" id="pe-transport" aria-checked="true"/);
   assert.match(html, /aria-controls="pe-panel"/);
   assert.doesNotMatch(html, /export /);
+});
+
+test('the value mask keeps digits only, groups thousands and adds the euro prefix', () => {
+  assert.deepEqual(maskEuro('60000', 5), {text: '€60.000', caret: 7, value: 60000});
+  assert.equal(maskEuro('6a0b,0 0x0', 10).text, '€60.000');
+  assert.equal(maskEuro('€0012', 5).text, '€12');
+  assert.equal(maskEuro('1234567890123', 13).text, '€123.456.789');
+  assert.deepEqual(maskEuro('abc', 3), {text: '', caret: 0, value: null});
+  assert.equal(maskEuro('€6.000', 2).caret, 2, 'caret stays after the first digit');
+});
+
+test('the prototype is the full VDP with the estimator after the bid card', () => {
+  const html = render();
+  for (const section of ['class="site-header"', 'class="gallery"', 'class="card details"', 'Lot location', 'Service history', 'Inspections',
+    'Equipments Details', 'class="card bid"', 'class="pe"', 'class="site-footer"']) assert.ok(html.includes(section), section);
+  assert.ok(html.indexOf('class="card bid"') < html.indexOf('class="pe"'), 'estimator follows the bid card');
+  assert.match(html, /Current Bid<\/span><strong class="price">€14\.900/);
+  assert.doesNotMatch(html, /(?:src="|href="|url\()(?:https?:)?\/\//, 'no external requests');
+});
+
+test('the static build is self-contained for local serving and Vercel', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'pe-build-'));
+  try {
+    const {features} = await build(out);
+    assert.ok(features.includes('profit-estimator'));
+    const html = readFileSync(join(out, 'profit-estimator', 'index.html'), 'utf8');
+    for (const asset of html.matchAll(/assets\/([\w.-]+)/g)) assert.ok(existsSync(join(out, 'profit-estimator', 'assets', asset[1])), asset[1]);
+    assert.match(readFileSync(join(out, 'index.html'), 'utf8'), /href="profit-estimator\/"/);
+  } finally { rmSync(out, {recursive: true, force: true}); }
 });

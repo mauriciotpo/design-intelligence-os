@@ -28,13 +28,15 @@ Follow [the checkpoint procedure](../../docs/CHECKPOINT.md). Updated 2026-12-05.
 | 2026-12-05 | Use the Figma example values as a synthetic fixture | No rules source yet | Inventing rules | `prototype/fixture.json` | Designer |
 | 2026-12-05 | Estimate starts from the current bid incl. VAT, not from the entered maximum | The explanation variant reads "Bid incl. VAT €14.900", which equals the VDP current bid | Deriving a bid from the maximum | `5057:128`, `5063:3228` | Pending confirmation |
 | 2026-12-05 | Keep the reference's mixed number formats behind separate formatters | Fidelity; format is an owner decision | Unifying now | `prototype/estimate.mjs` | Pending decision |
+| 2026-12-05 | Show the prototype as the full VDP, with Figma icons and a masked euro input (`€60.000`) | Mauricio Oliveira: handover and stakeholders need the page in context | Card-only prototype | `prototype/page.mjs`, [PROTOTYPES.md](../../docs/PROTOTYPES.md) | Accepted by designer |
 
 ## Last completed work
 
-- **Build:** prototype in `prototype/`; unit tests in `test/profit-estimator.test.mjs`.
+- **Build:** full VDP prototype in `prototype/` (Figma icons and images, Roboto, masked euro input); unit tests in `test/profit-estimator.test.mjs`.
 - **Checks:**
-  - `node --test test/profit-estimator.test.mjs`: 7 of 7 passed.
-  - `npm run profit -- <folder>`: 23 of 23 checks at 1440×1000 and 23 of 23 at 375×812 on Chrome 158 linux/x64. Report and 16 screenshots in [evidence/](evidence/).
+  - `npm test`: 40 of 40 passed (10 for this feature).
+  - `npm run profit -- <folder>`: 30 of 30 checks at 1440×1000 and 30 of 30 at 375×812 on Chrome 158 linux/x64, against the built page served over HTTP. Report and 18 screenshots in [evidence/](evidence/).
+  - Run locally: `npm run prototypes:serve`, then `http://localhost:4173/profit-estimator/`. Deploy: `npx vercel deploy dist` after `npm run prototypes:build`.
   - Untested: screen readers, contrast measurement, 200% zoom, translations, Safari and Firefox, pixel comparison with Figma.
 - **Figma edits (2026-12-05):**
   - Potential profit with own transport corrected to "€3.8k ~ €5.8k" in five states: flow desktop and mobile 3b, mobile prototype, VDP desktop and VDP mobile "transport off".

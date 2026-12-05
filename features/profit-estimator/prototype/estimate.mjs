@@ -15,13 +15,27 @@ export const format = {
     const cents = Math.round(Math.abs(value) * 100);
     return `${sign(value)}€${group(Math.trunc(cents / 100), ',')}.${String(cents % 100).padStart(2, '0')}`;
   },
-  // Entered values: €60,000
-  entered: value => `€${group(value, ',')}`,
+  // Entered values follow the VDP current bid: €60.000
+  entered: value => `€${group(value, '.')}`,
   // Profit tiles: €3.5k
   compact: value => `${sign(value)}€${(Math.round(Math.abs(value) / 100) / 10).toFixed(1)}k`
 };
 
 export const profitRange = profit => `${format.compact(profit.low)} ~ ${format.compact(profit.high)}`;
+
+// Live input mask for euro amounts: keeps digits only (max 9), drops leading zeros and shows
+// "€" with dot thousands, like the VDP current bid. Returns the masked text and the caret
+// position that keeps the same number of digits to its left.
+export function maskEuro(raw, caret = raw.length) {
+  const digitsBefore = raw.slice(0, caret).replace(/\D/g, '').length;
+  const digits = raw.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 9);
+  if (!digits || /^0+$/.test(digits)) return {text: digits ? '€0' : '', caret: digits ? 2 : 0, value: digits ? 0 : null};
+  const text = `€${digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+  let seen = 0, position = 1;
+  const wanted = Math.min(digitsBefore, digits.length);
+  while (position < text.length && seen < wanted) { if (/\d/.test(text[position])) seen += 1; position += 1; }
+  return {text, caret: wanted === 0 ? 1 : position, value: Number(digits)};
+}
 
 // Accepts "60000", "60,000", "60.000" or "€ 60 000". Returns a positive whole number of euros or null.
 export function parseEuro(text) {
