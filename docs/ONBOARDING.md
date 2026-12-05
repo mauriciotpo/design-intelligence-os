@@ -13,6 +13,10 @@ Try this brief in a fresh chat:
 
 ## Start a real feature
 
+Open a fresh Codex session in the approved checkout and give a normal feature brief. Do not prime it with the workflow. Observe whether it identifies the right [operating flow](OPERATING-MODEL.md), searches prior business decisions proactively, reports source access, and proposes a mini-PRD and checks before acting. Record the revision, interventions and first unfinished check. File presence or a successful fixture test does not prove session activation.
+
+The agent follows the [mandatory designer workflow](DESIGNER-WORKFLOW.md). Expect it to look for web, tablet and mobile examples, then ask for missing references and decisions before designing. It handles setup and explains access problems in plain language.
+
 Provide the problem, audience, market, desired outcome, and PRD or reference if available. State whether you want a faithful reproduction or room to explore. The agent should recover rules from approved product sources and ask about unresolved decisions. It should pick its own relevant design, development and QA capabilities and report any fallback.
 
 Inspect the planned route with `npm run --silent bca -- route design fidelity`, `npm run --silent bca -- route develop`, or `npm run --silent bca -- route qa`. Review the [capability registry](../skills/registry.json) for Impeccable, Ponytail, Jakub’s skills, Taste, Playwright and axe-core. The local resolver, contract checks and Chrome checks can run on the fixture. The external entries are candidates with explicit fallbacks. Approval requires an exact revision, licence and permissions review, and a synthetic host trial. A suggested capability is not execution evidence.

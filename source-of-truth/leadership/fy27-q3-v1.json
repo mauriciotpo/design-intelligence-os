@@ -1,0 +1,27 @@
+{
+  "id": "fy27-q3-v1",
+  "quarter": "FY27-Q3",
+  "status": "verified",
+  "market": "Demo",
+  "baseline": "93b376bcc132efe21c51a95e150ab530de119630",
+  "evidence": "Synthetic fixture only",
+  "versions": {},
+  "routes": [
+    {
+      "id": "list",
+      "title": "Search results",
+      "body": "Browse the sample vehicle catalogue.",
+      "links": [
+        "detail"
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "Vehicle details",
+      "body": "Review the sample vehicle.",
+      "links": [
+        "list"
+      ]
+    }
+  ]
+}

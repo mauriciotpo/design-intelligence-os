@@ -7,8 +7,11 @@ Keep one versioned checkpoint per active feature in the approved private workspa
 | Feature and decision owner | Goal, audience, market, brief or PRD revision, fidelity or exploration, current stage |
 | Accepted baseline | Last accepted Git commit, release or replica revision, exact Figma and Storybook revisions, package versions and approval |
 | Decisions and learning | Accepted choice, rationale, rejected alternatives, evidence references, KPI and limitations |
+| Prior decision check | Sources searched, earlier feature, designer, decision date and approver, source revision, scope match, and any pending exception or rule change |
 | Last completed work | Build, reviewed evidence and results, adoption or deferral of findings, exceptions and contributions |
 | Resume point | First unfinished acceptance check, expected outcome, owner and blockers |
+| Responsive references | Web, tablet and mobile links, missing references, approved adaptations and verification status by format |
+| Reuse and capability evidence | Component, variant, token and source references, skills actually run, approved fallbacks and unresolved access |
 | Context snapshot | Path to the saved machine-readable input hashes for this feature |
 
 Save a snapshot after an accepted milestone. Use a private path approved for the feature and keep the previous snapshot until you have recorded what changed.

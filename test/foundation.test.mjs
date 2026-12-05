@@ -148,7 +148,8 @@ test('context CLI resumes a saved snapshot and links current check evidence', co
 
 test('inventory gives all 16 Jakub skills distinct criteria and intent-specific routes', () => {
   const {entries, count} = auditInventory();
-  assert.equal(count, 91);
+  assert.equal(count, 101);
+  assert.equal(entries.filter(entry => entry.kind === 'candidate' && entry.group === 'video-motion-3d').length, 10);
   assert.equal(entries.filter(entry => entry.group === 'jakub').length, 16);
   const layout = teamRoute('qa', 'fidelity', ['layout']).plan;
   assert.equal(layout.find(entry => entry.id === 'jakub.better-layout').execution, 'unverified');

@@ -8,6 +8,7 @@ import { adapters, probe } from './hosts.mjs';
 import { teamContext, teamRoute } from './team.mjs';
 import { auditInventory } from './inventory.mjs';
 import { deliveryPreflight, retrospective } from './delivery.mjs';
+import { decisionAlerts } from './decisions.mjs';
 
 const run = process.env.BCA_RUN_DIR ? pathToFileURL(absolutePath(process.env.BCA_RUN_DIR) + '/') : new URL('.run/', root);
 const work = name => new URL(name, run);
@@ -173,6 +174,12 @@ try {
     console.log(JSON.stringify(teamRoute(argument, rationale, routeIntents(intentList)), null, 2));
   } else if (command === 'inventory') {
     console.log(JSON.stringify(auditInventory(), null, 2));
+  } else if (command === 'precedents') {
+    if (!argument) throw new Error('Provide a private brief JSON path.');
+    const brief = JSON.parse(readFileSync(argument, 'utf8'));
+    const {records} = rationale ? JSON.parse(readFileSync(rationale, 'utf8')) : read('source-of-truth/decisions/catalog.json');
+    const alerts = decisionAlerts(records, brief);
+    console.log(JSON.stringify({searched: records.length, alerts}, null, 2));
   } else if (command === 'intake') {
     const project = load('project.json');
     const {stage, mode, intents, plan} = teamRoute(argument, rationale, routeIntents(intentList));
@@ -207,7 +214,7 @@ try {
       firstUnfinished: currentReport ? report.firstUnfinished : project ? 'Run affected checks' : 'Bootstrap the project'
     }, null, 2));
   } else {
-    throw new Error('Use bootstrap, capture, check, verify-trace, propose, probe, adapters, route, inventory, intake, context, delivery-preflight or retro');
+    throw new Error('Use bootstrap, capture, check, verify-trace, propose, probe, adapters, route, inventory, precedents, intake, context, delivery-preflight or retro');
   }
 } catch (error) {
   console.error(error.message);
