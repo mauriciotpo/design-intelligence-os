@@ -44,7 +44,8 @@ export function auditSources(registry = defaultRegistry, source = 'supercharge')
 const key = name => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export function componentStatus(names, registry = defaultRegistry, source = 'supercharge') {
-  const requested = [...new Set(names.map(name => name.trim()).filter(Boolean))];
+  const requested = names.map(name => name.trim()).filter(Boolean)
+    .filter((name, index, all) => all.findIndex(other => key(other) === key(name)) === index);
   if (!requested.length) throw new Error('Provide comma-separated component names, for example Button,Tooltip,Table');
   const entry = registry[source];
   const mappings = Object.entries(entry?.mappings ?? {});
