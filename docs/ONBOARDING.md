@@ -13,9 +13,9 @@ Try this brief in a fresh chat:
 
 ## Start a real feature
 
-Provide the problem, audience, market, desired outcome, and PRD or reference if available. State whether you want a faithful reproduction or room to explore. The agent should recover rules from approved product sources and ask about unresolved decisions. It should pick its own relevant design, development and QA capabilities and report any fallback.
+Create `features/<feature-slug>/BRIEF.md` from [the brief template](FEATURE-BRIEF-TEMPLATE.md), or give the agent the same information in a normal message. Provide the problem, audience, market, desired outcome, and PRD or reference if available. State whether you want a faithful reproduction or room to explore. The agent should recover rules from approved product sources and ask about unresolved decisions. It should pick its own relevant design, development and QA capabilities and report any fallback.
 
-Inspect the planned route with `npm run --silent bca -- route design fidelity`, `npm run --silent bca -- route develop`, or `npm run --silent bca -- route qa`. Review the [capability registry](../skills/registry.json) for Impeccable, Ponytail, Jakub’s skills, Taste, Playwright and axe-core. The local resolver, contract checks and Chrome checks can run on the fixture. The external entries are candidates with explicit fallbacks. Approval requires an exact revision, licence and permissions review, and a synthetic host trial. A suggested capability is not execution evidence.
+Check which components are ready with `npm run --silent bca -- components Button,Select,Tooltip`; design-only and unmapped ones need a contribution proposal. Inspect the planned route with `npm run --silent bca -- route design fidelity`, `npm run --silent bca -- route develop`, or `npm run --silent bca -- route qa`. Review the [capability registry](../skills/registry.json) for Impeccable, Ponytail, Jakub’s skills, Taste, Playwright and axe-core. The local resolver, contract checks and Chrome checks can run on the fixture. The external entries are candidates with explicit fallbacks. Approval requires an exact revision, licence and permissions review, and a synthetic host trial. A suggested capability is not execution evidence.
 
 | What the designer asks for | What the agent should reach for |
 |---|---|

@@ -6,6 +6,9 @@ Local starter for a versioned design delivery workflow. The first target is a sy
 |---|---|
 | Run your first design task | [Designer onboarding](docs/ONBOARDING.md) |
 | Understand the product or design rules | [Product context](PRODUCT.md) and [design context](DESIGN.md) |
+| Compose a page from SuperCharge | [Page composition guide](docs/SUPERCHARGE.md) |
+| See what the product looks like today | [Current product state](docs/PRODUCT-STATE.md) |
+| Start a feature | [Brief template](docs/FEATURE-BRIEF-TEMPLATE.md) and [checkpoint template](docs/CHECKPOINT-TEMPLATE.md) in `features/<feature-slug>/` |
 | Resume someone else's work | [Feature checkpoint](docs/CHECKPOINT.md) and [changelog](CHANGELOG.md) |
 | Return release learning to the hub | [Project start and release loop](docs/RELEASE-LOOP.md) |
 | Version and compare product journeys | [Versioned source of truth](docs/SOURCE-OF-TRUTH.md) |
@@ -15,7 +18,7 @@ Local starter for a versioned design delivery workflow. The first target is a sy
 
 ## Run locally
 
-Requires Node.js 22+ and npm. Browser checks use installed Chrome via a temporary profile. On macOS the default is Google Chrome in Applications. Set `BCA_CHROME` to an absolute executable path for other installations. The profile may require permission to launch Chrome. Installation uses the local fixture dependency and the repository's dependency lockfile.
+Requires Node.js 22+ and npm. Browser checks use installed Chrome via a temporary profile. The CLI finds Google Chrome in Applications on macOS, `google-chrome` or `chromium` on the `PATH` on Linux, and Chrome in Program Files on Windows. Set `BCA_CHROME` to an absolute executable path to override it. The profile may require permission to launch Chrome. Installation uses the local fixture dependency and the repository's dependency lockfile.
 
 ```sh
 npm ci --offline --ignore-scripts --no-audit --no-fund
@@ -34,6 +37,7 @@ The browser sends keyboard actions and checks empty, invalid, retry, eligible an
 
 - `sources/v1.json` records observations from the earlier workspace audit and links to Figma and Storybook. Designs and docs can be inspected with approved read-only access. Released package versions, exported types, Figma publication revision, mapping verification and parity remain open. The old playbook bundle provides a published distribution observation for one Button variant.
 - The fixture spec only permits exact per-slot package exports and per-role semantic tokens. A local substitute, unknown role, or unavailable source fails the relevant gate. Product integration requires an approved adapter bound to verified artifacts. Try the blocked path using `BCA_RUN_DIR=.run/supercharge npm run bca -- bootstrap supercharge` followed by `BCA_RUN_DIR=.run/supercharge npm run bca -- check`.
+- Run `npm run --silent bca -- components Button,Tooltip,Table` to see each component's registry status, Figma node, Storybook story and next action. Run `npm run --silent bca -- sources` to audit the registry; it fails when a mapping is marked verified without a verified package, export, story, Figma node, date and owner.
 - Use `npm run bca -- propose "Pattern" "Reason and impact"` to log a pending contribution. Record alternatives, scope, expiry and acceptance evidence during review. It grants no reuse override. See the [policy](policies/v1.md) and [workflow](workflows/v1.json) for source lineage, knowledge, KPI evidence, reviews and delivery.
 - Review entries in project state use `role`, `reviewer`, `build`, `status` and `evidence`. Only exact-build entries from three distinct reviewer IDs other than the fixture owner can satisfy the review gate. These are owner-maintained records. Reviewer identity and approval are not authenticated by this CLI. Release stays blocked in this starter.
 

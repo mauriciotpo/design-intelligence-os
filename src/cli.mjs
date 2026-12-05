@@ -8,6 +8,7 @@ import { adapters, probe } from './hosts.mjs';
 import { teamContext, teamRoute } from './team.mjs';
 import { auditInventory } from './inventory.mjs';
 import { deliveryPreflight, retrospective } from './delivery.mjs';
+import { auditSources, componentStatus } from './sources.mjs';
 
 const run = process.env.BCA_RUN_DIR ? pathToFileURL(absolutePath(process.env.BCA_RUN_DIR) + '/') : new URL('.run/', root);
 const work = name => new URL(name, run);
@@ -28,7 +29,7 @@ const save = (name, value, exclusive = false) => {
 
 function identity(project) {
   const {reviews, ...candidate} = project;
-  const inputs = ['src/core.mjs', 'src/browser.mjs', 'src/cli.mjs', 'src/team.mjs', 'src/inventory.mjs', 'src/delivery.mjs',
+  const inputs = ['src/core.mjs', 'src/browser.mjs', 'src/cli.mjs', 'src/team.mjs', 'src/inventory.mjs', 'src/delivery.mjs', 'src/sources.mjs',
     'skills/inventory.json', 'fixture/package/index.mjs', 'package-lock.json',
     'fixture/package/package.json', 'AGENTS.md', 'PRODUCT.md', 'DESIGN.md', 'sources/v1.json', 'policies/v1.md', 'workflows/v1.json', 'skills/lock.json', 'skills/registry.json'];
   return hash(JSON.stringify([candidate, ...inputs.map(path => hash(readFileSync(new URL(path, root)))),
@@ -171,6 +172,12 @@ try {
     adapters();
   } else if (command === 'route') {
     console.log(JSON.stringify(teamRoute(argument, rationale, routeIntents(intentList)), null, 2));
+  } else if (command === 'sources') {
+    const audit = auditSources();
+    console.log(JSON.stringify(audit, null, 2));
+    if (audit.status !== 'passed') process.exitCode = 1;
+  } else if (command === 'components') {
+    console.log(JSON.stringify(componentStatus((argument ?? '').split(',')), null, 2));
   } else if (command === 'inventory') {
     console.log(JSON.stringify(auditInventory(), null, 2));
   } else if (command === 'intake') {
@@ -207,7 +214,7 @@ try {
       firstUnfinished: currentReport ? report.firstUnfinished : project ? 'Run affected checks' : 'Bootstrap the project'
     }, null, 2));
   } else {
-    throw new Error('Use bootstrap, capture, check, verify-trace, propose, probe, adapters, route, inventory, intake, context, delivery-preflight or retro');
+    throw new Error('Use bootstrap, capture, check, verify-trace, propose, probe, adapters, route, inventory, sources, components, intake, context, delivery-preflight or retro');
   }
 } catch (error) {
   console.error(error.message);

@@ -11,7 +11,7 @@ Target `collection-request@1`, project revision 1. Build `8b373284672949ad0a81af
 | SuperCharge source gate | Failed as expected | Separate SuperCharge bootstrap stopped at `source-access`, with browser and reuse untested. |
 | Host adapters | Local probe passed | Three generated adapters current, canonical instructions present for Codex, manual route for ChatGPT. Fresh-session activation remains untested on all five. |
 
-Local run artifacts are under `.run/pilot/`. The Git repository has no configured remote.
+Local run artifacts are under `.run/pilot/`. The Git repository had no configured remote at the time of this record. It has since been published to GitHub; the records below stay as history for their builds.
 
 ## Independent reviews and changes
 

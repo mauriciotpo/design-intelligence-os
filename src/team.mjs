@@ -8,7 +8,7 @@ const groups = {
   operating: ['AGENTS.md', 'policies/v1.md', 'workflows/v1.json', 'docs/ONBOARDING.md', 'docs/CHECKPOINT.md', 'docs/PLAYBOOK.md'],
   capabilities: ['skills/registry.json', 'skills/lock.json', 'skills/inventory.json', 'src/inventory.mjs'],
   fixture: ['fixture/project.json', 'fixture/package/package.json', 'fixture/package/index.mjs', 'package-lock.json',
-    'src/core.mjs', 'src/browser.mjs', 'src/cli.mjs', 'src/hosts.mjs', 'src/team.mjs', 'src/delivery.mjs', 'src/release-handoff.mjs',
+    'src/core.mjs', 'src/browser.mjs', 'src/cli.mjs', 'src/hosts.mjs', 'src/team.mjs', 'src/delivery.mjs', 'src/release-handoff.mjs', 'src/sources.mjs',
     'src/source-of-truth.mjs']
 };
 const revisit = {

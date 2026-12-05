@@ -1,46 +1,244 @@
 {
   "schemaVersion": 1,
-  "fixture": {"access": "verified-local", "version": "1.0.0", "provenance": "Synthetic package authored for this starter."},
+  "fixture": {
+    "access": "verified-local",
+    "version": "1.0.0",
+    "provenance": "Synthetic package authored for this starter."
+  },
   "supercharge": {
     "access": "blocked",
     "blocker": "Approved private registry access, released versions and exact cross-source mappings have not been verified. The existing playbook records public registry 404s.",
-    "provenance": ["../content/playbook-v0.1.md", "../integration/supercharge/README.md", "../integration/supercharge/artifacts.json"],
-    "figma": {"url": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS", "version": null, "observation": "Prior audit recorded 112 pages and 691 variables. Publication and library revision are open."},
+    "provenance": [
+      "../content/playbook-v0.1.md",
+      "../integration/supercharge/README.md",
+      "../integration/supercharge/artifacts.json"
+    ],
+    "figma": {
+      "url": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS",
+      "version": null,
+      "observation": "Prior audit recorded 112 pages and 691 variables. Review on 2026-12-05 read the page list, foundations and the Buttons, Inputs, Select, Dropdowns, Checkboxes, Badges, Tooltips, Application navigation, Page headers, Tabs, Tables, Modals and Alerts pages. Team library 'Super Charge DS' assets last updated 2026-10-23. Publication revision is open. See docs/SUPERCHARGE.md.",
+      "library": {
+        "name": "Super Charge DS",
+        "source": "team",
+        "assetsUpdated": "2026-10-23"
+      },
+      "observedAt": "2026-12-05"
+    },
     "storybook": {
       "url": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/catalog--overview",
       "version": null,
-      "observation": "Prior review inspected 16 menu items and compared Button and Grid. Value parity remains open.",
+      "observation": "Prior review inspected 16 menu items and compared Button and Grid. Index v5 read on 2026-12-05: titles moved under Components/<group>/<name> while story IDs kept the web-base-* form. Value parity remains open.",
       "documentationPointers": {
         "gettingStarted": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/getting-started--overview",
         "provider": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/web-themeprovider-neutral-contract--overview",
         "themeContracts": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/foundations-contracts--theme-contracts",
         "spacing": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/story/foundations-spacing--spacing-scale",
         "radius": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-radius--docs",
-        "typography": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-typography--docs"
-      }
+        "typography": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-typography--docs",
+        "shadows": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-shadows--docs",
+        "grid": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-grid--docs"
+      },
+      "index": "https://d3q2zkirl4yn2c.cloudfront.net/index.json",
+      "observedAt": "2026-12-05"
     },
-    "package": {"version": null, "exportsVerified": false, "observation": "Playbook secondary Button uses a pinned Storybook distribution with an observed onPress contract."},
+    "package": {
+      "version": null,
+      "exportsVerified": false,
+      "observation": "Playbook secondary Button uses a pinned Storybook distribution with an observed onPress contract."
+    },
     "mappings": {
-      "Button": {"status": "unverified", "figmaNode": "3287:427074", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-button--docs", "open": ["loading", "icon-only", "destructive", "browser states"]},
-      "Grid": {"status": "unverified", "figmaNode": null, "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-grid--docs"},
-      "SemanticTokens": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-color-tokens--docs"},
-      "Input": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-input--docs"},
-      "Select": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-select--docs"},
-      "Toggle": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-toggle--docs"},
-      "Badge": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-badge--docs"},
-      "Header": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-components-header--docs"},
-      "Footer": {"status": "unverified", "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-components-footer--docs"},
-      "DocumentsIllustration": {"status": "design-only", "figmaNode": "1182:1949", "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1182-1949"}
+      "Button": {
+        "status": "unverified",
+        "figmaNode": "3287:427074",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-button--docs",
+        "open": [
+          "loading",
+          "icon-only",
+          "destructive",
+          "browser states",
+          "Link color and Link gray hierarchies"
+        ],
+        "figmaSet": "Buttons/Button"
+      },
+      "Grid": {
+        "status": "unverified",
+        "figmaNode": "5245:373008",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-grid--docs"
+      },
+      "SemanticTokens": {
+        "status": "unverified",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/foundations-color-tokens--docs"
+      },
+      "Input": {
+        "status": "unverified",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-input--docs",
+        "figmaNode": "1090:57817",
+        "figmaSet": "Input field",
+        "open": [
+          "Figma types beyond Default are undocumented in Storybook"
+        ]
+      },
+      "Select": {
+        "status": "unverified",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-select--docs",
+        "figmaNode": "3281:377673",
+        "figmaSet": "Select"
+      },
+      "Toggle": {
+        "status": "unverified",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-toggle--docs",
+        "figmaPage": "1102:4631"
+      },
+      "Badge": {
+        "status": "unverified",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-badge--docs",
+        "figmaNode": "1046:3819",
+        "figmaSet": "Badge",
+        "open": [
+          "12 Figma colours versus Storybook tones"
+        ]
+      },
+      "Header": {
+        "status": "unverified",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-components-header--docs",
+        "figmaNode": "1207:1678",
+        "figmaSet": "Header navigation",
+        "open": [
+          "Storybook layout contract versus Figma Simple, Dual-tier, Tabs and Centered types"
+        ]
+      },
+      "Footer": {
+        "status": "unverified",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-components-footer--docs",
+        "figmaPage": "278:13503"
+      },
+      "DocumentsIllustration": {
+        "status": "design-only",
+        "figmaNode": "1182:1949",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1182-1949"
+      },
+      "Textarea": {
+        "status": "unverified",
+        "figmaNode": "1238:278",
+        "figmaSet": "Textarea input field",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-textarea--docs"
+      },
+      "MultiSelect": {
+        "status": "unverified",
+        "figmaNode": "12206:577041",
+        "figmaSet": "Multi-select",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-multiselect--docs"
+      },
+      "Avatar": {
+        "status": "unverified",
+        "figmaPage": "18:1350",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-avatar--docs"
+      },
+      "Icon": {
+        "status": "unverified",
+        "figmaPage": "3463:407484",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-icon--docs",
+        "open": [
+          "Figma icon page is marked WIP"
+        ]
+      },
+      "Typography": {
+        "status": "unverified",
+        "figmaPage": "18:1951",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-typography--docs"
+      },
+      "Box": {
+        "status": "unverified",
+        "figmaNode": null,
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-base-box--docs"
+      },
+      "Logo": {
+        "status": "unverified",
+        "figmaPage": "1083:118533",
+        "story": "https://d3q2zkirl4yn2c.cloudfront.net/?path=/docs/web-components-logo--docs"
+      },
+      "Tooltip": {
+        "status": "design-only",
+        "figmaNode": "1052:485",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1052-485"
+      },
+      "Checkbox": {
+        "status": "design-only",
+        "figmaNode": "1097:63652",
+        "figmaSet": "Checkbox",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1097-63652"
+      },
+      "DropdownMenu": {
+        "status": "design-only",
+        "figmaNode": "3281:383083",
+        "figmaSet": "Dropdown menu",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=3281-383083"
+      },
+      "SidebarNavigation": {
+        "status": "design-only",
+        "figmaNode": "1158:90768",
+        "figmaSet": "Sidebar navigation",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1158-90768"
+      },
+      "PageHeader": {
+        "status": "design-only",
+        "figmaNode": "1239:122640",
+        "figmaSet": "Page header",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1239-122640"
+      },
+      "Tabs": {
+        "status": "design-only",
+        "figmaNode": "1118:69893",
+        "figmaSet": "Horizontal tabs",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1118-69893"
+      },
+      "Table": {
+        "status": "design-only",
+        "figmaNode": "1227:110587",
+        "figmaSet": "Table",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1227-110587"
+      },
+      "Modal": {
+        "status": "design-only",
+        "figmaNode": "4057:415205",
+        "figmaSet": "Modal",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=4057-415205"
+      },
+      "Alert": {
+        "status": "design-only",
+        "figmaNode": "1130:81134",
+        "figmaSet": "Alert",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1130-81134"
+      },
+      "Notification": {
+        "status": "design-only",
+        "figmaNode": "1135:618",
+        "figmaSet": "Notification",
+        "figmaUrl": "https://www.figma.com/design/pn269cUvy7p0SX2tRzltQQ/Super-Charge-DS?node-id=1135-618"
+      }
     }
   },
   "buyerWeb": {
     "access": "reference-only",
     "blocker": "Released journey, market, owner-confirmed business rules and stable As-Is revision are unavailable in this starter.",
-    "provenance": ["../content/web-source-of-truth-inventory-v0.1.md"],
+    "provenance": [
+      "../content/web-source-of-truth-inventory-v0.1.md"
+    ],
     "designReferences": {
       "search": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6219",
       "collection": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6266",
       "sales": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6302"
+    },
+    "observedAt": "2026-12-05",
+    "observation": "Q3 Roadmap page (dated 11-10-2026) maps Web and App journeys with design sign-off labels from 5 Mar to 25 Oct 2026. The Q3 Tasks Summary board was last updated 3 Sep 2026. Design sign-off is not release evidence. See docs/PRODUCT-STATE.md.",
+    "roadmap": {
+      "q1": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=7196-8201",
+      "q2": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11024-4512",
+      "q3": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11855-43283",
+      "q3TasksSummary": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=13172-249513",
+      "q3Proposals": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11866-117148",
+      "whitelabelBuyer": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11424-52668",
+      "whitelabelAdmin": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=13152-133488"
     }
   }
 }
