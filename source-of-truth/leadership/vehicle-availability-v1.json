@@ -1,0 +1,46 @@
+{
+  "id": "vehicle-availability",
+  "version": "v1",
+  "title": "Vehicle availability",
+  "market": "Demo",
+  "problem": "Buyers need to see availability before and after opening a vehicle.",
+  "touchpoints": [
+    {
+      "route": "list",
+      "change": "Show availability beside each vehicle."
+    },
+    {
+      "route": "detail",
+      "change": "Show the same availability beside vehicle details."
+    }
+  ],
+  "dependencies": [],
+  "milestones": {
+    "commitment": "2027-01-19",
+    "forecast": "2027-02-02",
+    "design": "2027-01-12",
+    "engineering": "2027-01-26"
+  },
+  "milestoneEvidence": {
+    "commitment": {
+      "source": "Synthetic fixture only"
+    },
+    "forecast": {
+      "source": "Synthetic fixture only"
+    },
+    "design": {
+      "source": "Synthetic fixture only"
+    },
+    "engineering": {
+      "source": "Synthetic fixture only"
+    }
+  },
+  "kpis": [
+    {
+      "name": "Availability comprehension",
+      "baseline": null,
+      "target": null,
+      "observed": null
+    }
+  ]
+}

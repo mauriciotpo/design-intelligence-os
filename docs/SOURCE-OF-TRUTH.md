@@ -16,6 +16,8 @@ If work slips from Q3 to Q4, add new snapshots and update the reviewed catalogue
 
 ## What runs today
 
+The local leadership fixture uses a separate product-wide resolver in `src/leadership.mjs`. Its Verified label describes a synthetic baseline, not a released Buyer Web build. The original CLI below remains compatible. Real market coverage, authoritative releases and hosted previews require independent evidence.
+
 `npm run --silent truth -- FY27-Q3` loads the full synthetic journey.
 
 `npm run --silent truth -- FY27-Q4 collection-window fy27-q4-v1` loads the pinned Q4 plan, retains the full path and highlights the selected feature. Trying `collection-window` in Q3 is rejected.

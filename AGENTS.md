@@ -10,6 +10,8 @@ Follow the [mandatory designer workflow](docs/DESIGNER-WORKFLOW.md) on every des
 
 ## Route a normal design brief
 
+Before any design or implementation, identify the appropriate entry in the [three-flow operating model](docs/OPERATING-MODEL.md). In Discovery and Delivery, proactively search authorized prior decisions and tell the designer about relevant precedents or potential conflicts before asking for approval. Always state the previous feature, designer, decision date, rationale, approver and source when confirmed. Mark missing provenance as unknown. Do not equate similarity with a conflict. Ask whether an apparent divergence is a distinct context, scoped exception or proposed change to the business rule. Do not change the active rule silently.
+
 Choose the stage in [the workflow](workflows/v1.json). Run `npm run --silent bca -- route <stage> <mode>` and the active host probe. Treat the route as a plan. The designer can describe their goal and reference in ordinary language. Infer fidelity mode when asked to reproduce an approved reference. Default to fidelity if a reference exists and the brief does not authorize exploration.
 
 Extract the relevant intents from the brief and use [the capability workflow](docs/CAPABILITIES.md). After bootstrap, run `intake <stage> <mode> <comma-separated-intents>` before checking the build. Routing records a planned or blocked selection. The report separately lists observed local checks and limited fallback evidence. Skills marked user-invoked require an explicit request and an approved installed revision.

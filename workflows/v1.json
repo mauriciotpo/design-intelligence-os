@@ -2,6 +2,11 @@
   "version": 1,
   "routes": {"bootstrap": ["source-access", "reuse", "documentation", "trace", "browser", "visual", "review"], "resume": "Run the first unfinished gate against the pinned project state."},
   "reviews": ["UI", "UX", "QA"],
+  "tracks": {
+    "discovery": {"entry": "Opportunity or unresolved product question", "horizon": "One quarter ahead", "decisions": ["Proceed", "Test further", "Pivot", "Cancel"], "proceed": ["PRD", "RICE", "Planning"]},
+    "delivery": {"entry": "Approved scope or authoritative PRD", "milestones": ["Design delivered", "Engineering delivered", "Release verified"]},
+    "leadership": {"entry": "Stakeholder, roadmap or product evolution question", "independent": true, "source": "Feature Record and pinned product snapshots"}
+  },
   "stages": {
     "discover": "Pin the problem, owner, sources, research and measure.",
     "define": "Pin the specification, business rules and states before implementation.",

@@ -9,7 +9,8 @@ const groups = {
   capabilities: ['skills/registry.json', 'skills/lock.json', 'skills/inventory.json', 'src/inventory.mjs'],
   fixture: ['fixture/project.json', 'fixture/package/package.json', 'fixture/package/index.mjs', 'package-lock.json',
     'src/core.mjs', 'src/browser.mjs', 'src/cli.mjs', 'src/hosts.mjs', 'src/team.mjs', 'src/delivery.mjs', 'src/release-handoff.mjs',
-    'src/source-of-truth.mjs']
+    'src/source-of-truth.mjs', 'src/decisions.mjs', 'src/feature-record.mjs', 'src/leadership.mjs', 'src/leadership-fixture.mjs',
+    'preview/leadership/index.html', 'preview/leadership/app.mjs', 'preview/leadership/styles.css', 'preview/leadership/serve.mjs']
 };
 const revisit = {
   product: 'Reconfirm the brief, business rules, acceptance criteria and KPI with Product.',
