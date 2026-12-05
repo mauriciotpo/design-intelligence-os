@@ -23,7 +23,7 @@ In fidelity mode preserve approved hierarchy, layout, states, copy and motion. R
 
 Use [the capability registry](skills/registry.json) for selection and [the lock](skills/lock.json) for executable local methods. External candidates require maintainer-approved revisions and verified host activation before use. If a candidate is unavailable, run its listed fallback and record the actual method. Never infer execution from discovery. Record capability, version, reason, loaded/executed status, output and limitations.
 
-Check verified Storybook documentation and released package exports before Figma. Resolve each requested component, layout and token against approved evidence. Leave unavailable mappings blocked and record a contribution proposal. Keep internal sources read-only and use approved local evidence.
+Check verified Storybook documentation and released package exports before Figma. To compose or review a page, use [the SuperCharge page composition guide](docs/SUPERCHARGE.md) for the shell, sections, tokens and component status. Resolve each requested component, layout and token against approved evidence. Leave unavailable mappings blocked and record a contribution proposal. Keep internal sources read-only and use approved local evidence.
 
 For user-facing changes, request independent UI and UX reviews as applicable. Give fresh QA the build identity and normal and boundary journeys. Record IDs, findings, dispositions, and passed, failed or untested checks. Keep release blocked pending independent evidence and owner sign-off.
 

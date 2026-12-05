@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the SuperCharge page composition guide from a read-only review of the Figma library and the Storybook index: semantic colour roles, type scale, spacing, radius, widths, containers, page anatomy, component status and page recipes. Expanded the `supercharge` source registry from 10 to 27 mappings, marking Tooltip, Modal, Table, Tabs, Alert, Checkbox, Page header and Sidebar navigation as design-only. Story IDs were rechecked and still match. Package exports and Figma–code parity remain unverified.
+
 - Added the shared GitHub release loop, an English handoff template and a PR check that verifies release records against changes to canonical product and design context.
 - Added the source-of-truth structure for fiscal quarters, feature focus and immutable revisions, with one synthetic journey to test the selection rules.
 
