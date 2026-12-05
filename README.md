@@ -1,10 +1,12 @@
 # BCA Design Intelligence OS
 
-Local starter for a versioned design delivery workflow. The first target is a synthetic collection request using a local fixture package. Internal sources enter as read-only evidence. The SuperCharge route stops at source access until approved package artifacts and exact mappings can be verified.
+Private operating core for Discovery / Research, Delivery / Design QA and Stakeholder Management. The existing synthetic collection fixture remains a regression target, not a required brief. Internal sources enter as read-only evidence. The SuperCharge route stops at source access until approved package artifacts and exact mappings can be verified.
 
 | If you want to… | Start here |
 |---|---|
 | Run your first design task | [Designer onboarding](docs/ONBOARDING.md) |
+| Decide which flow applies and check prior decisions | [Operating model](docs/OPERATING-MODEL.md) |
+| Try the roadmap and quarter-end snapshots locally | [Leadership preview](preview/leadership/README.md) |
 | Understand the product or design rules | [Product context](PRODUCT.md) and [design context](DESIGN.md) |
 | Resume someone else's work | [Feature checkpoint](docs/CHECKPOINT.md) and [changelog](CHANGELOG.md) |
 | Return release learning to the hub | [Project start and release loop](docs/RELEASE-LOOP.md) |
@@ -57,4 +59,4 @@ See [capability selection and evidence](docs/CAPABILITIES.md) for intent-specifi
 
 Maintainers can use the [private GitHub launch checklist](docs/GITHUB-LAUNCH.md) to verify the destination, review what will be shared, grant team access, and run the first designer pilot.
 
-Pilot one collection-request journey in a fresh Codex session with a normal design brief. Confirm automatic instruction loading, a verified released layout, field and action with their token roles, a product-owner business rule and one discovery KPI. Run desktop and localized mobile paths, compare with an approved reference and capture fresh review IDs before considering To-Be.
+For an activation trial, open a fresh Codex session at the revision under test. Bring a new feature in ordinary language without telling the agent which operating flow or checks to use. Check whether it chooses the entry flow, searches for prior decisions when relevant, distinguishes verified sources from gaps and asks for approval before execution. Use an uncoached brief, separate from the synthetic regression fixture.
