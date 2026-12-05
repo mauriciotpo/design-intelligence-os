@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Started the Profit Estimator feature in `features/profit-estimator/`: brief, checkpoint, design review, Tooltip contribution proposal, and a synthetic prototype with unit tests and a Chrome check (`npm run profit`) at desktop and mobile widths.
+
 - Added `sources` and `components` CLI commands. `sources` audits the registry and rejects a verified mapping without a verified package, export, story, Figma node, date and owner. `components` reports each requested component's status, Figma node, Storybook story and next action. Added Chrome detection for macOS, Linux and Windows, with `BCA_CHROME` still taking precedence. Added feature brief and checkpoint templates and a `features/` folder guide.
 
 - Added a current product state page from the product source-of-truth Figma file: surfaces, Q3 journeys and sign-off labels, domain vocabulary, annotated gaps and the Q3 2026 release board. It is a design reference and does not promote any As-Is snapshot. Linked it from AGENTS.md, README and the `buyerWeb` source entry.

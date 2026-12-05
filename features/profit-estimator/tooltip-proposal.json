@@ -1,0 +1,19 @@
+{
+  "id": "b844a38a-f6a8-4957-9969-f7b8530704c5",
+  "pattern": "Tooltip",
+  "rationale": "Profit Estimator needs an accessible tooltip for the total cost and profit explanations; SuperCharge has a Figma Tooltip (1052:485) but no Storybook story or released export.",
+  "project": "profit-estimator (synthetic fixture)",
+  "build": "054ce3154dee0200aabdcfbe279a592f30dbc6efb2300a7ac1656e213c35c44b",
+  "owner": "pending",
+  "status": "pending",
+  "destination": "DS contribution backlog",
+  "alternatives": [
+    "Native title attribute (not keyboard or touch accessible)",
+    "Inline disclosure text under each tile",
+    "Popover with a close button"
+  ],
+  "expiry": null,
+  "acceptanceEvidence": null,
+  "approval": null,
+  "note": "The CLI records proposals against its single fixture project; this copy rescopes it to the feature."
+}

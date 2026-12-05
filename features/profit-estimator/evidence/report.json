@@ -1,0 +1,223 @@
+{
+  "engine": "Chrome/158.0.8127.88/linux/x64",
+  "output": "features/profit-estimator/evidence",
+  "status": "passed",
+  "results": [
+    {
+      "scenario": "desktop",
+      "width": 1440,
+      "checks": [
+        {
+          "name": "initial: results hidden until a maximum is entered",
+          "status": "passed"
+        },
+        {
+          "name": "initial: field is labelled and described",
+          "status": "passed"
+        },
+        {
+          "name": "initial: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "keyboard: field shows a focus ring",
+          "status": "passed"
+        },
+        {
+          "name": "empty: nothing is calculated",
+          "status": "passed"
+        },
+        {
+          "name": "empty: error is shown and the field is invalid",
+          "status": "passed"
+        },
+        {
+          "name": "invalid: letters are rejected",
+          "status": "passed"
+        },
+        {
+          "name": "results: total and profit match the fixture",
+          "status": "passed"
+        },
+        {
+          "name": "results: focus moves to the card heading",
+          "status": "passed"
+        },
+        {
+          "name": "results: outcome is announced",
+          "status": "passed"
+        },
+        {
+          "name": "results: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: cost explanation opens on focus",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: Escape closes it",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: profit explanation opens on focus",
+          "status": "passed"
+        },
+        {
+          "name": "customise: disclosure expands",
+          "status": "passed"
+        },
+        {
+          "name": "customise: breakdown with BCA transport",
+          "status": "passed"
+        },
+        {
+          "name": "customise: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: switch is off and explained",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: totals use the buyer cost",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: edits recalculate",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: invalid cost is flagged and keeps the last estimate",
+          "status": "passed"
+        },
+        {
+          "name": "BCA transport restored",
+          "status": "passed"
+        }
+      ],
+      "screenshots": {
+        "1-enter-maximum": "6b4bd4c6c4e7043e1fbd63eb61a508d68eba7ba5cd27f1bc01d0b737e5162b65",
+        "1b-empty-error": "6c735968f2f93f58d97411e4a93942c2d6f6198317c62a4fb734d23d7fb2c8d4",
+        "2-results": "e146c0bb2fc90a84953ae741ce0c223f7f414fe580fcca80bbcbf93635a25428",
+        "2b-cost-tooltip": "3f95679b39fb001ebbcf98e3e362bb3e793974fe27116d143ac2dbecd4018437",
+        "2c-profit-tooltip": "2d6c8c0d95dc556e12ec7a307d69f02ddcca463e9f380a47e53bbe21437b1af9",
+        "3-customise-bca-transport": "4fd20fb5a68765f098d1c6d2ba8f80e46733a207cafaf29fe85306057824ce63",
+        "3b-customise-own-transport": "993bf1256ea82551e3abad09b26f3718ddf8eb8ece2428bd0ee99736765e3a16",
+        "3c-own-transport-error": "7d1dc664afbf30f52f8b76ca891b8930a13180aa8019d4a04958c09f9d25d54e"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "width": 375,
+      "checks": [
+        {
+          "name": "initial: results hidden until a maximum is entered",
+          "status": "passed"
+        },
+        {
+          "name": "initial: field is labelled and described",
+          "status": "passed"
+        },
+        {
+          "name": "initial: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "keyboard: field shows a focus ring",
+          "status": "passed"
+        },
+        {
+          "name": "empty: nothing is calculated",
+          "status": "passed"
+        },
+        {
+          "name": "empty: error is shown and the field is invalid",
+          "status": "passed"
+        },
+        {
+          "name": "invalid: letters are rejected",
+          "status": "passed"
+        },
+        {
+          "name": "results: total and profit match the fixture",
+          "status": "passed"
+        },
+        {
+          "name": "results: focus moves to the card heading",
+          "status": "passed"
+        },
+        {
+          "name": "results: outcome is announced",
+          "status": "passed"
+        },
+        {
+          "name": "results: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: cost explanation opens on focus",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: Escape closes it",
+          "status": "passed"
+        },
+        {
+          "name": "tooltip: profit explanation opens on focus",
+          "status": "passed"
+        },
+        {
+          "name": "customise: disclosure expands",
+          "status": "passed"
+        },
+        {
+          "name": "customise: breakdown with BCA transport",
+          "status": "passed"
+        },
+        {
+          "name": "customise: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: switch is off and explained",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: totals use the buyer cost",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: fits the viewport",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: edits recalculate",
+          "status": "passed"
+        },
+        {
+          "name": "own transport: invalid cost is flagged and keeps the last estimate",
+          "status": "passed"
+        },
+        {
+          "name": "BCA transport restored",
+          "status": "passed"
+        }
+      ],
+      "screenshots": {
+        "1-enter-maximum": "0ab208657f2a753a3c1c636f1b5255a8a95e501bac145f22c45e75927b5462fa",
+        "1b-empty-error": "5f081f6a1146f701e2e8ff4eba0c66d40eeb5ceecab5eacd7398fb3f834f0623",
+        "2-results": "ce98b9a300c073bf1bf9eaa90c20769d7bc2c485ec931319a8ec66ad2ee15c9c",
+        "2b-cost-tooltip": "44b9b55426b4ce12e8745835bc649b285fa7dd5a1916a890eb5fc4238f677749",
+        "2c-profit-tooltip": "d266892430efa84ed9bed29c81f0adc0772efa1eae7295972e7c180a2cfba7d9",
+        "3-customise-bca-transport": "727b10aa2329f0074bb7e47fad75262b19be079d06faf5bc6368045c07bc9adc",
+        "3b-customise-own-transport": "e9064ed8a71b7a063b4edd397a8ad7364a8a436645c251be5630ec3fa42d5239",
+        "3c-own-transport-error": "a7a1859e03495661a7ed3fd2b7ecb68a34186c2f0e06e6423a3ccb627fffbe31"
+      }
+    }
+  ]
+}
