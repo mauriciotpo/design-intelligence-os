@@ -228,6 +228,17 @@
       "search": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6219",
       "collection": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6266",
       "sales": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11083-6302"
+    },
+    "observedAt": "2026-12-05",
+    "observation": "Q3 Roadmap page (dated 11-10-2026) maps Web and App journeys with design sign-off labels from 5 Mar to 25 Oct 2026. The Q3 Tasks Summary board was last updated 3 Sep 2026. Design sign-off is not release evidence. See docs/PRODUCT-STATE.md.",
+    "roadmap": {
+      "q1": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=7196-8201",
+      "q2": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11024-4512",
+      "q3": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11855-43283",
+      "q3TasksSummary": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=13172-249513",
+      "q3Proposals": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11866-117148",
+      "whitelabelBuyer": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11424-52668",
+      "whitelabelAdmin": "https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=13152-133488"
     }
   }
 }

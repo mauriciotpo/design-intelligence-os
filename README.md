@@ -7,6 +7,7 @@ Local starter for a versioned design delivery workflow. The first target is a sy
 | Run your first design task | [Designer onboarding](docs/ONBOARDING.md) |
 | Understand the product or design rules | [Product context](PRODUCT.md) and [design context](DESIGN.md) |
 | Compose a page from SuperCharge | [Page composition guide](docs/SUPERCHARGE.md) |
+| See what the product looks like today | [Current product state](docs/PRODUCT-STATE.md) |
 | Resume someone else's work | [Feature checkpoint](docs/CHECKPOINT.md) and [changelog](CHANGELOG.md) |
 | Return release learning to the hub | [Project start and release loop](docs/RELEASE-LOOP.md) |
 | Version and compare product journeys | [Versioned source of truth](docs/SOURCE-OF-TRUTH.md) |

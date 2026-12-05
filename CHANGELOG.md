@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a current product state page from the product source-of-truth Figma file: surfaces, Q3 journeys and sign-off labels, domain vocabulary, annotated gaps and the Q3 2026 release board. It is a design reference and does not promote any As-Is snapshot. Linked it from AGENTS.md, README and the `buyerWeb` source entry.
+
 - Added the SuperCharge page composition guide from a read-only review of the Figma library and the Storybook index: semantic colour roles, type scale, spacing, radius, widths, containers, page anatomy, component status and page recipes. Expanded the `supercharge` source registry from 10 to 27 mappings, marking Tooltip, Modal, Table, Tabs, Alert, Checkbox, Page header and Sidebar navigation as design-only. Story IDs were rechecked and still match. Package exports and Figma–code parity remain unverified.
 
 - Added the shared GitHub release loop, an English handoff template and a PR check that verifies release records against changes to canonical product and design context.

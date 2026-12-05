@@ -4,7 +4,7 @@
 
 Read [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md), and [policies/v1.md](policies/v1.md). Use [the onboarding guide](docs/ONBOARDING.md) to start the repo. Use [the playbook map](docs/PLAYBOOK.md) for the adjacent website.
 
-For product journeys, use the [versioned source of truth](docs/SOURCE-OF-TRUTH.md). Pin the fiscal quarter, feature, and immutable snapshot in the brief. If the brief does not name a quarter, start from the verified As-Is view. Future plans require separate status and evidence.
+For product journeys, use the [versioned source of truth](docs/SOURCE-OF-TRUTH.md). Pin the fiscal quarter, feature, and immutable snapshot in the brief. If the brief does not name a quarter, start from the verified As-Is view. For orientation, read [the current product state](docs/PRODUCT-STATE.md); it is a design reference, not verified As-Is. Future plans require separate status and evidence.
 
 Open the feature's brief and [checkpoint](docs/CHECKPOINT.md). Run `npm run --silent bca -- context <previous-context.json>` on resumption. On first use, omit the file. Summarize changed inputs, stale evidence, and the first unfinished acceptance check before continuing. Use the checkpoint's accepted revision and owner decisions for that feature. Ask only for missing scope, authority, or acceptance evidence.
 
