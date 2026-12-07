@@ -1,4 +1,4 @@
-// Generates site/workflow.md (the "Download AI workflow" file) from site/assets/workflow.mjs.
+// Generates site/workflow.md (the "Download AI workflow" file) from site/assets/workflow.js.
 import { writeFileSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -6,10 +6,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 export async function workflowMarkdown() {
-  const {lanes, stages, edges, entries} = await import(pathToFileURL(join(root, 'site/assets/workflow.mjs')).href);
+  const {lanes, stages, edges, entries} = await import(pathToFileURL(join(root, 'site/assets/workflow.js')).href);
   const title = id => stages.find(s => s.id === id).title;
   const out = ['# BCA design workflow (AI-native, dual-track)', '',
-    'Generated from `site/assets/workflow.mjs`. Describe the moment to your AI; the `bca-design` router picks the playbook. Every playbook ends with a work report.', ''];
+    'Generated from `site/assets/workflow.js`. Describe the moment to your AI; the `bca-design` router picks the playbook. Every playbook ends with a work report.', ''];
   for (const lane of lanes) {
     out.push(`## ${lane.label}`, '');
     for (const s of stages.filter(s => s.lane === lane.id).sort((a, b) => a.col - b.col)) {

@@ -1,4 +1,4 @@
-import {lanes, stages, edges, entries} from './workflow.mjs';
+import {lanes, stages, edges, entries} from './workflow.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const ns = 'http://www.w3.org/2000/svg';
