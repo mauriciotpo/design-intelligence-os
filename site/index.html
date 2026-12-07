@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Workflow Explorer · BCA Design Intelligence OS</title>
+  <meta name="claude:search" content="An interactive map of the BCA design team's dual-track workflow with AI, from discovery through delivery, release and the source-of-truth review. Each stage opens a panel with the phrase to say, what the AI runs, who decides and what comes out. Dark node-graph diagram with pan, zoom and a linear view, similar to an n8n or flowchart explorer.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/bca.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +30,7 @@
     <div id="map-viewport" tabindex="0" aria-label="Workflow map. Drag to pan, use + and − to zoom, Home to fit.">
       <div id="map-world"><svg id="map-wires" aria-hidden="true"></svg></div>
     </div>
-    <p class="map-help">Drag to pan · Ctrl/⌘ + scroll to zoom · Click a stage for details · Source: <code>site/assets/workflow.mjs</code> in design-intelligence-os</p>
+    <p class="map-help">Drag to pan · Ctrl/⌘ + scroll to zoom · Click a stage for details · Source: <code>site/assets/workflow.js</code> in design-intelligence-os</p>
   </main>
   <dialog id="stage-detail" class="stage-detail"></dialog>
   <script type="module" src="assets/map.js"></script>

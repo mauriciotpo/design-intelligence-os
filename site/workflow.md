@@ -1,6 +1,6 @@
 # BCA design workflow (AI-native, dual-track)
 
-Generated from `site/assets/workflow.mjs`. Describe the moment to your AI; the `bca-design` router picks the playbook. Every playbook ends with a work report.
+Generated from `site/assets/workflow.js`. Describe the moment to your AI; the `bca-design` router picks the playbook. Every playbook ends with a work report.
 
 ## Discovery · innovate and decide
 

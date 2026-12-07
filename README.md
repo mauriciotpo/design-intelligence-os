@@ -73,7 +73,7 @@ scripts/             setup.sh, build-bundle.mjs, validate.mjs, install-toolkit.s
 
 ## Workflow Explorer
 
-`site/` is the interactive map of the dual-track workflow. Edit `site/assets/workflow.mjs` when a playbook changes, then run `npm run site` to regenerate `site/workflow.md`. A test fails if the two drift apart.
+`site/` is the interactive map of the dual-track workflow. Edit `site/assets/workflow.js` when a playbook changes, then run `npm run site` to regenerate `site/workflow.md`. A test fails if the two drift apart.
 
 ## Contributing
 

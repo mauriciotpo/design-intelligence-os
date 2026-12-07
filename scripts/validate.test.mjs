@@ -117,7 +117,7 @@ test('the timeline feed derives flags and flags work that needs the owner', asyn
 });
 
 test('the workflow explorer data is consistent and its markdown is current', async () => {
-  const {stages, edges, lanes} = await import('../site/assets/workflow.mjs');
+  const {stages, edges, lanes} = await import('../site/assets/workflow.js');
   const ids = new Set(stages.map(s => s.id));
   for (const [from, to] of edges) assert.ok(ids.has(from) && ids.has(to), `edge ${from} → ${to}`);
   const skills = new Set(checkSkills(repo).names);
