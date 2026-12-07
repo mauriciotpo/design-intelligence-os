@@ -1,0 +1,51 @@
+---
+name: bca-design
+description: Entry point for ANY design, UX, UI, research, discovery, product-design, Figma, prototype, handoff, QA, post-release or design-presentation work at BCA (dual-track agile). Use it first, whenever a designer describes what they are doing or about to do ("research this competitor", "starting a new feature", "is this ready?", "vou entregar pro dev", "preciso apresentar pra diretoria", "terminei o layout", "o dev já subiu em staging"), even if they name no skill. It works out the moment the designer is in and runs the matching BCA playbook or skill, so nobody has to remember skill names.
+---
+
+# BCA design: start here
+
+Designers describe *what they are doing*, not which skill they want. Your job is to recognise the **moment**, run the right playbook end to end, and only ask for what you cannot find yourself.
+
+**Knowledge root**: the folder that contains `AGENTS.md` and `context/`. That is the repository root, or the plugin root when this skill was installed as a plugin. If you can't find it, ask the user for the path to their local clone of `design-intelligence-os`. Every playbook and skill below lives in `skills/<name>/SKILL.md` under that root. **Read the chosen one fully before acting.**
+
+## 1. Recognise the track and the moment
+
+BCA works in **dual-track agile**: discovery (innovate and decide) runs alongside delivery (quality and consistency), and post-release analysis feeds new ideas back into discovery.
+
+| Track | The designer says something like… | Run |
+|---|---|---|
+| **Discovery** | "new opportunity", "research this", "competitor analysis", "comecei um projeto", "estudo", "hipótese" | `discovery` |
+| Discovery: decision time | "the test finished", "chegou o prazo da hipótese", "validamos?" | `hypothesis` (Review mode), then `design-decision` |
+| **Delivery**: checking | "is this ready?", "feedback", "tá pronto?", "terminei o layout" | `design-check` |
+| **Delivery**: handing over | "hand over to dev", "vou entregar pro dev", "fechar a entrega" | `ship-to-dev` |
+| **Delivery**: build | "it's on staging", "subiu em staging", "vamos lançar", "lançou" | `verify-and-release` |
+| **Post-release** | "how did it perform?", "resultados da release", "análise pós-lançamento" | `post-release` |
+| One focused job | a PRD, a decision, a benchmark, a study, a DS component, a video, a product question | `prd` · `design-decision` · `benchmark` · `research-study` · `ds-contribution` · `stakeholder-video` · `product-context` |
+
+Work lives in an **initiative** (`initiatives/<id>/`). If the request belongs to an existing initiative, open its `brief.md` first: the track and dates tell you where it stands. If two moments fit, pick the later one in the flow. Its playbook includes the earlier checks when they are missing. If nothing fits, help normally, but still apply `DESIGN.md` and the three bars.
+
+**Playbooks are the default path, not a cage.** If the designer asks for a different skill or tool (a community skill, their own, another plugin), or a better external skill clearly fits the job, use it. Keep the BCA standards around it (SuperCharge, the three bars, initiative files, the work report) and say in the report what was used instead of the default.
+
+## 2. Say the plan in one short message, then act
+
+Example: *"You're handing over to dev (delivery track), so I'll run **ship-to-dev**: (1) quality, accessibility and handoff checks in parallel, (2) design-system reuse, (3) the fixes list, (4) build the Figma handoff page, (5) update the initiative and source of truth, (6) a dev-ready summary. I need the Figma link, and optionally the PRD. Should I also make a stakeholder video?"*
+
+Ask **once** for all the missing inputs, with defaults the user can accept by saying "go". Then run without stopping, except before anything that writes outside this chat (Figma edits, pull requests, messages to other people). Those need a yes.
+
+## 3. How to run playbooks
+
+- **Parallel when possible.** If your tool has subagents (Claude Code: `design-critic`, `accessibility-auditor`, `benchmark-researcher`, `handoff-builder`, `qa-inspector`), dispatch independent checks at the same time. Give each subagent the inputs, the knowledge-root path and the exact output format. They don't see this conversation.
+- **No subagents** (claude.ai chat, some IDEs): do the same steps one after another. The result must be identical, just slower.
+- **External skills** (Impeccable, Jakub, Emil, Figma, Playwright, HyperFrames) are used when installed. When one is missing, use the fallback the playbook names, and list what was missing at the end.
+- **One consolidated answer.** Merge the subagent outputs, remove duplicates, resolve conflicts (SuperCharge and BCA rules win over generic advice) and lead with what to do next.
+
+## 4. Always finish with a work report
+Every playbook, every skill run end to end and every phase change ends with the **work report** in `context/standards/work-report.md`, in its exact structure:
+- the skills used (BCA and external, and which were missing with the fallback used);
+- what was done step by step, and **why**, each step citing the BCA standard it followed;
+- outputs and links, assumptions and decisions;
+- what needs a human and what was not done or tested;
+- hub updates and the next moment.
+
+Small refinements get a one-line confirmation instead.

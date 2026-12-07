@@ -1,7 +1,0 @@
-# Playbook and executable starter
-
-This repository is the executable starter. It runs with Node and shares no build dependency with the playbook. `src/cli.mjs` enters the CLI, `src/core.mjs` resolves sources and renders the synthetic fixture, and `src/browser.mjs` drives Chrome and compares PNGs. The release fixture is described in `fixture/project.json`. Generated evidence stays in `.run/`.
-
-The existing playbook is a separate workspace website. In the full workspace, open its `index.html`. Use `journey.html` for the designer journey, `guide.html` for reference guidance, `architecture.html` for the operating model and `smart-control.html` for the illustrative case. Its build is `python3 build.py` from the playbook workspace. The build reads `content/playbook-v0.1.md`, the feature-delivery Markdown and journey inputs, and writes the generated website and `content/designer-journey-v0.4.md`. The latter is the feature-delivery journey reference for this workspace. The repo owner must supply an approved playbook URL or workspace access for team clones.
-
-The journey runs from understanding, discovery and definition through exploration, prototyping and testing. Then come the quality gate, source-of-truth update, delivery, release and measurement. The starter groups these into discovery, design, development, QA and handover routing. It provides one executable fixture and leaves production replication and deployment gated separately.

@@ -1,3 +1,5 @@
-# Release handoffs
+# Release learnings
 
-Add one English Markdown record per release using the [release handoff template](../docs/RELEASE-HANDOFF-TEMPLATE.md). Use a lowercase file name such as `collection-request-v1.md`. Keep merged records as history. Add a new record that references the original if a correction is needed.
+One record per shipped release: `YYYY-MM-<feature>.md`, written with the `release-learning` skill from [_template.md](_template.md). Records are append-only.
+
+A record is how a shipped project feeds the next one. It notes what changed in the product, what we learned, and which context pages were updated as a result.

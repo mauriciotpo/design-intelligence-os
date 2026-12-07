@@ -1,6 +1,7 @@
-.run/
 node_modules/
 .env
 .env.*
 !.env.example
 .DS_Store
+context/inbox/processed/
+dist/

@@ -1,9 +1,17 @@
 {
-  "name": "bca-design-intelligence-os",
-  "version": "0.1.0",
+  "name": "bca-design-intelligence",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
-  "scripts": {"test": "node --test", "bca": "node src/cli.mjs", "handoff": "node src/release-handoff.mjs", "truth": "node src/source-of-truth.mjs"},
-  "dependencies": {"@fixture/design-system": "file:fixture/package"}
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test scripts/validate.test.mjs",
+    "toolkit": "bash scripts/install-toolkit.sh",
+    "bundle": "node scripts/build-bundle.mjs",
+    "setup": "bash scripts/setup.sh",
+    "initiatives": "node scripts/export-initiatives.mjs"
+  }
 }

@@ -1,0 +1,12 @@
+{
+  "name": "bca-design",
+  "description": "BCA design team plugins",
+  "owner": { "name": "BCA Design" },
+  "plugins": [
+    {
+      "name": "bca-design-intelligence",
+      "source": "./",
+      "description": "Skills and shared context for the BCA design team"
+    }
+  ]
+}

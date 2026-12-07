@@ -1,0 +1,20 @@
+{
+  "description": "Load the BCA design-intelligence router at session start, and point design requests to the bca-design skill",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/session-context.sh", "timeout": 10 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/prompt-router.sh", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}
