@@ -16,13 +16,17 @@ You need access to this GitHub repository. Then:
 
 ## Daily use: describe the moment
 
-| You're… | Say something like | The AI runs |
+We work in **dual-track agile**. You don't need to say which track you're in. Describe what you're doing.
+
+| Track | You say something like | The AI runs |
 |---|---|---|
-| Starting something | "Starting the saved-search alerts feature. Notes: …" | **kickoff**: what we know, benchmarks (Apple/Uber, Amazon/eBay/Zillow, AUTO1), problem framing, PRD draft, decisions to make |
-| Checking your work | "Is this ready? <Figma link>" | **design-check**: critique, accessibility and benchmarks in parallel, one scored fix list |
-| Handing over | "Vou entregar pro dev: <Figma link>, PRD <link>" | **ship-to-dev**: checks, blocker fixes, Figma handoff page in the standard structure, prototype check, source-of-truth update, optional video, dev summary |
-| After the build | "Subiu em staging: <URL>" / "It shipped" | **verify-and-release**: design QA loop, then release learnings back into the hub |
-| Anything single | "Write a PRD…", "Help us choose A or B", "Make a 60s video for leadership", "How does collection work in DE?" | The matching skill |
+| **Discovery** | "Research how buyers pick transport. AUTO1 and eBay too." / "Comecei a discovery de alertas" | **discovery**: initiative folder, what we know, benchmarks across the three bars, studies, synthesis, hypotheses with KPI and time-box, go/no-go |
+| Discovery · decision | "O teste terminou, validamos?" | **hypothesis review**: applies the decision rule we set in advance, then records the decision |
+| **Delivery** · check | "Is this ready? <Figma link>" | **design-check**: critique, accessibility and benchmarks in parallel, one scored fix list |
+| **Delivery** · handover | "Vou entregar pro dev: <Figma>, PRD <link>" | **ship-to-dev**: checks, design-system reuse and contribution docs, Figma handoff in the standard structure, prototype check, initiative update, optional video, dev summary |
+| **Delivery** · build | "Subiu em staging: <URL>" / "Lançou" | **verify-and-release**: design QA loop, initiative marked released |
+| **Post-release** | "Como performou o checkout depois de um mês?" | **post-release**: KPIs against the hypotheses, learnings into the hub, new ideas back into discovery |
+| Anything single | "Write a PRD…", "Help us choose A or B", "Document this new component", "Make a 60s video for leadership" | The matching skill |
 
 The AI asks **once** for what's missing (with defaults you can accept by saying "go"), then works. It asks again only before writing outside the chat, such as editing Figma or opening a pull request.
 

@@ -1,6 +1,6 @@
 # Work report standard
 
-Every **major piece of work** ends with a work report in this exact structure. Major work means any playbook (`kickoff`, `design-check`, `ship-to-dev`, `verify-and-release`), any BCA skill run end to end (PRD, handoff, QA, video, decision, benchmark, ingest), or the end of a phase. Small refinements ("make this button smaller", "reword this line") don't need one. A one-line confirmation is enough for those.
+Every **major piece of work** ends with a work report in this exact structure. Major work means any playbook (`discovery`, `design-check`, `ship-to-dev`, `verify-and-release`, `post-release`), any BCA skill run end to end (PRD, handoff, QA, video, decision, benchmark, ingest), or the end of a phase. Small refinements ("make this button smaller", "reword this line") don't need one. A one-line confirmation is enough for those.
 
 The report is for the designer and for whoever picks the work up next. It explains **what was done, how, and why it was done that way**.
 

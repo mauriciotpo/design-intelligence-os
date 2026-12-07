@@ -18,15 +18,16 @@ Read the [team guide](TEAM-GUIDE.md). In short:
 
 ## Skills
 
-**Router and playbooks** (what designers trigger by describing the moment):
+**Router and playbooks** (dual-track agile; designers trigger them by describing the moment):
 
-| Skill | Moment |
+| Skill | Track · moment |
 |---|---|
-| `bca-design` | Entry point: recognises the moment and runs the right playbook or skill |
-| `kickoff` | Starting a feature |
-| `design-check` | Checking a design |
-| `ship-to-dev` | Delivering to engineering |
-| `verify-and-release` | Build on staging, then shipped |
+| `bca-design` | Entry point: recognises the track and moment and runs the right playbook or skill |
+| `discovery` | Discovery: research, competitors, studies, hypotheses with KPIs and a time-box, go/no-go |
+| `design-check` | Delivery: checking a design |
+| `ship-to-dev` | Delivery: handing over, including design-system reuse and contributions |
+| `verify-and-release` | Delivery: build on staging, then shipped |
+| `post-release` | Post-release: results against the hypotheses, new ideas back into discovery |
 
 **Single skills** (used by the playbooks, or directly):
 
@@ -34,6 +35,9 @@ Read the [team guide](TEAM-GUIDE.md). In short:
 |---|---|
 | `product-context` | Ask how the product works, ingest documents dropped in [context/inbox/](context/inbox/README.md), find knowledge gaps |
 | `benchmark` | Compare against Apple, Uber, Amazon, eBay, Zillow and AUTO1 with dated evidence |
+| `research-study` | Plan, run and synthesise desk, data, competitor, interview and usability studies |
+| `hypothesis` | Write and review time-boxed hypotheses with KPIs and decision rules |
+| `ds-contribution` | Audit SuperCharge reuse and document new components for the DS team |
 | `design-decision` | Choose between options with the three bars and scorecard, then record the decision |
 | `design-review` | Get a scored critique with prioritised, concrete fixes |
 | `prd` | Write or review a PRD in the standard template |
@@ -49,7 +53,8 @@ AGENTS.md            entry point for every agent (CLAUDE.md imports it)
 PRODUCT.md           one-page product summary
 DESIGN.md            SuperCharge tokens + rules (Google DESIGN.md format)
 TOOLKIT.md           curated external skills and connectors
-context/             product, design, benchmarks, decisions, inbox
+context/             product, design, benchmarks, decisions, standards, inbox
+initiatives/         one folder per opportunity: brief (track, quarter, flag), discovery, delivery
 skills/              router, playbooks and BCA skills (also linked from .claude/skills and .agents/skills)
 agents/              subagents for parallel checks (Claude Code)
 hooks/               SessionStart + prompt hooks that load the router automatically

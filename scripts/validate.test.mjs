@@ -67,7 +67,7 @@ test('decision records need date, status and an index entry; releases need secti
 
 test('playbooks may only reference skills and agents that exist', () => {
   const root = copyRepo();
-  writeFileSync(join(root, 'skills/kickoff/SKILL.md'), '---\nname: kickoff\ndescription: x\n---\nRun `skills/ghost-skill` with `design-critic`.\n');
+  writeFileSync(join(root, 'skills/discovery/SKILL.md'), '---\nname: discovery\ndescription: x\n---\nRun `skills/ghost-skill` with `design-critic`.\n');
   const names = checkSkills(root).names;
   assert.ok(checkAgentsAndHooks(root, names).some(e => e.includes('missing skill "ghost-skill"')));
 });
@@ -78,4 +78,19 @@ test('the bundle router points at kb/ and keeps the frontmatter', () => {
   assert.match(text, /the `kb\/` folder next to this file/);
   assert.doesNotMatch(text, /repository root, or the plugin root/);
   assert.match(text, /commit `abc123`/);
+});
+
+test('initiative briefs are checked and exported for the timeline app', async () => {
+  const {readInitiatives, checkInitiatives} = await import('./export-initiatives.mjs');
+  const root = copyRepo();
+  mkdirSync(join(root, 'initiatives/saved-search-alerts'));
+  writeFileSync(join(root, 'initiatives/saved-search-alerts/brief.md'), '---\nid: saved-search-alerts\ntitle: Alerts\ntrack: delivery\nquarter: FY27-Q4\nrelease: 2027-04-15\nflag: buyer-web.saved-search-alerts\npages: /search, /account/alerts\n---\n');
+  assert.deepEqual(checkInitiatives(root), []);
+  const [item] = readInitiatives(root);
+  assert.deepEqual(item.pages, ['/search', '/account/alerts']);
+  writeFileSync(join(root, 'initiatives/saved-search-alerts/brief.md'), '---\nid: other\ntrack: delivery\nquarter: Q4\n---\n');
+  const errors = checkInitiatives(root);
+  assert.ok(errors.some(e => e.includes('id must equal')));
+  assert.ok(errors.some(e => e.includes('quarter must look like')));
+  assert.ok(errors.some(e => e.includes('need flag and release')));
 });

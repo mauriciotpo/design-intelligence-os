@@ -1,6 +1,6 @@
 ---
 name: bca-design
-description: Entry point for ANY design, UX, UI, product-design, Figma, prototype, handoff, QA or design-presentation work at BCA. Use it first, whenever a designer describes what they are doing or about to do ("starting a new feature", "is this ready?", "vou entregar pro dev", "preciso apresentar pra diretoria", "terminei o layout", "o dev já subiu em staging"), even if they name no skill. It works out the moment the designer is in and runs the matching BCA playbook or skill, so nobody has to remember skill names.
+description: Entry point for ANY design, UX, UI, research, discovery, product-design, Figma, prototype, handoff, QA, post-release or design-presentation work at BCA (dual-track agile). Use it first, whenever a designer describes what they are doing or about to do ("research this competitor", "starting a new feature", "is this ready?", "vou entregar pro dev", "preciso apresentar pra diretoria", "terminei o layout", "o dev já subiu em staging"), even if they name no skill. It works out the moment the designer is in and runs the matching BCA playbook or skill, so nobody has to remember skill names.
 ---
 
 # BCA design: start here
@@ -9,21 +9,27 @@ Designers describe *what they are doing*, not which skill they want. Your job is
 
 **Knowledge root**: the folder that contains `AGENTS.md` and `context/`. That is the repository root, or the plugin root when this skill was installed as a plugin. If you can't find it, ask the user for the path to their local clone of `design-intelligence-os`. Every playbook and skill below lives in `skills/<name>/SKILL.md` under that root. **Read the chosen one fully before acting.**
 
-## 1. Recognise the moment
+## 1. Recognise the track and the moment
 
-| The designer says something like… | Moment | Run |
+BCA works in **dual-track agile**: discovery (innovate and decide) runs alongside delivery (quality and consistency), and post-release analysis feeds new ideas back into discovery.
+
+| Track | The designer says something like… | Run |
 |---|---|---|
-| "new feature", "starting X", "we need to solve…", "comecei um projeto", "tenho um problema novo" | Starting | `kickoff` |
-| "is this good?", "ready for review", "feedback", "tá pronto?", "terminei o layout", "o que melhorar" | Checking | `design-check` |
-| "hand over to dev", "send to engineering", "ready for dev", "vou entregar pro dev", "fechar a entrega" | Delivering | `ship-to-dev` |
-| "it's on staging", "dev finished", "check the build", "vamos lançar", "subiu em staging", "shipped" | Verifying / releasing | `verify-and-release` |
-| A single focused job: a PRD, a decision between options, a benchmark, a video, a product question | One task | `prd` · `design-decision` · `benchmark` · `stakeholder-video` · `product-context` |
+| **Discovery** | "new opportunity", "research this", "competitor analysis", "comecei um projeto", "estudo", "hipótese" | `discovery` |
+| Discovery: decision time | "the test finished", "chegou o prazo da hipótese", "validamos?" | `hypothesis` (Review mode), then `design-decision` |
+| **Delivery**: checking | "is this ready?", "feedback", "tá pronto?", "terminei o layout" | `design-check` |
+| **Delivery**: handing over | "hand over to dev", "vou entregar pro dev", "fechar a entrega" | `ship-to-dev` |
+| **Delivery**: build | "it's on staging", "subiu em staging", "vamos lançar", "lançou" | `verify-and-release` |
+| **Post-release** | "how did it perform?", "resultados da release", "análise pós-lançamento" | `post-release` |
+| One focused job | a PRD, a decision, a benchmark, a study, a DS component, a video, a product question | `prd` · `design-decision` · `benchmark` · `research-study` · `ds-contribution` · `stakeholder-video` · `product-context` |
 
-If two moments fit, pick the later one in the flow (Starting → Checking → Delivering → Verifying). Its playbook includes the earlier checks when they are missing. If nothing fits, help normally, but still apply `DESIGN.md` and the three bars.
+Work lives in an **initiative** (`initiatives/<id>/`). If the request belongs to an existing initiative, open its `brief.md` first: the track and dates tell you where it stands. If two moments fit, pick the later one in the flow. Its playbook includes the earlier checks when they are missing. If nothing fits, help normally, but still apply `DESIGN.md` and the three bars.
+
+**Playbooks are the default path, not a cage.** If the designer asks for a different skill or tool (a community skill, their own, another plugin), or a better external skill clearly fits the job, use it. Keep the BCA standards around it (SuperCharge, the three bars, initiative files, the work report) and say in the report what was used instead of the default.
 
 ## 2. Say the plan in one short message, then act
 
-Example: *"You're handing over to dev, so I'll run the **ship-to-dev** playbook: (1) quality, accessibility and handoff checks in parallel, (2) the fixes list, (3) build the Figma handoff page, (4) update the source of truth, (5) a dev-ready summary. I need the Figma link, and optionally the PRD. Should I also make a stakeholder video?"*
+Example: *"You're handing over to dev (delivery track), so I'll run **ship-to-dev**: (1) quality, accessibility and handoff checks in parallel, (2) design-system reuse, (3) the fixes list, (4) build the Figma handoff page, (5) update the initiative and source of truth, (6) a dev-ready summary. I need the Figma link, and optionally the PRD. Should I also make a stakeholder video?"*
 
 Ask **once** for all the missing inputs, with defaults the user can accept by saying "go". Then run without stopping, except before anything that writes outside this chat (Figma edits, pull requests, messages to other people). Those need a yes.
 

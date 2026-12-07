@@ -9,16 +9,22 @@ This repository is the BCA design team's shared brain: what we build, how our de
 3. Pull deeper context only when the task needs it: [context/](context/README.md).
 4. If the knowledge you need is missing, say so, make a reasonable assumption, label it, and propose an update with the `product-context` skill at the end.
 
-## Designers describe moments, you pick the playbook
+## Dual-track agile: designers describe moments, you pick the playbook
 
-Designers should not have to know skill names. Start every design request with the `bca-design` skill: it recognises the moment and runs the right playbook.
+BCA works in two parallel tracks, plus a loop back:
+- **Discovery** innovates and decides: research, competitors, studies, benchmarks, then hypotheses with KPIs and a time-box, ending in a go/no-go.
+- **Delivery** ships with quality: consistency, the right flow, handover, design-system reuse and contributions.
+- **Post-release** analysis measures results and turns them into new discovery ideas.
 
-| Moment (what the designer says) | Playbook | It orchestrates |
+Designers should not have to know skill names. Start every design request with the `bca-design` skill: it recognises the track and moment and runs the right playbook. All work for one opportunity lives in [initiatives/](initiatives/README.md).
+
+| Track · moment | Playbook | It orchestrates |
 |---|---|---|
-| Starting a feature ("new feature", "comecei um projeto") | `kickoff` | `product-context`, `benchmark` ×3 in parallel, `prd`, decisions to make |
-| Checking a design ("is this ready?", "tá pronto?") | `design-check` | `design-review`, accessibility, `benchmark`, `design-decision` |
-| Delivering to dev ("vou entregar pro dev") | `ship-to-dev` | the checks above, `figma-handoff`, prototype check, source-of-truth update, optional `stakeholder-video`, dev summary |
-| Build on staging / shipped ("subiu em staging", "lançou") | `verify-and-release` | `design-qa` loop, accessibility, `release-learning` |
+| Discovery ("research this", "comecei um projeto", "hipótese") | `discovery` | `product-context`, `benchmark` ×3 in parallel, `research-study`, `hypothesis`, `design-decision`, then `prd` on persevere |
+| Delivery · checking ("tá pronto?") | `design-check` | `design-review`, accessibility, `benchmark`, `design-decision` |
+| Delivery · handing over ("vou entregar pro dev") | `ship-to-dev` | the checks above, `ds-contribution`, `figma-handoff`, prototype check, initiative and source-of-truth update, optional `stakeholder-video`, dev summary |
+| Delivery · build ("subiu em staging", "lançou") | `verify-and-release` | `design-qa` loop, accessibility, initiative marked released |
+| Post-release ("resultados da release") | `post-release` | KPI analysis against the hypotheses, `release-learning`, new ideas into discovery |
 
 Single jobs go straight to their skill:
 
@@ -26,6 +32,9 @@ Single jobs go straight to their skill:
 |---|---|---|
 | Understand the product, ingest docs, update what we know | `product-context` | – |
 | Compare with Apple, Uber, Amazon, eBay, Zillow, AUTO1 | `benchmark` | Playwright CLI, Mobbin MCP |
+| Plan, run or synthesise a study (desk, data, competitor, interviews, usability) | `research-study` | Anthropic design plugin `user-research`, `research-synthesis` |
+| Write or review hypotheses with KPIs and a time-box | `hypothesis` | – |
+| Check design-system reuse, document a new component | `ds-contribution` | Figma MCP `search_design_system`, `figma-use` |
 | Choose between options, record a decision | `design-decision` | – |
 | Critique a screen or flow | `design-review` | Impeccable `critique`/`audit`, Jakub `better-interface`, Emil `apple-design` |
 | Write or review a PRD | `prd` | – |

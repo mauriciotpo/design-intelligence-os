@@ -11,6 +11,7 @@
     "test": "node --test scripts/validate.test.mjs",
     "toolkit": "bash scripts/install-toolkit.sh",
     "bundle": "node scripts/build-bundle.mjs",
-    "setup": "bash scripts/setup.sh"
+    "setup": "bash scripts/setup.sh",
+    "initiatives": "node scripts/export-initiatives.mjs"
   }
 }

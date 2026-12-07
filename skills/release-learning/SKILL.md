@@ -5,6 +5,8 @@ description: Close a release by recording what shipped and what was learned, and
 
 # Release learning
 
+This skill is usually run inside the `post-release` playbook, which adds the KPI analysis and feeds new ideas back to discovery.
+
 **Knowledge root**: the folder that contains `AGENTS.md` and `context/`. That is the repository root, or the plugin root when this skill was installed as a plugin. If you can't find it, ask the user for the path to their local clone of `design-intelligence-os`. Use the template at `releases/_template.md`.
 
 ## Steps

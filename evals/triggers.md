@@ -13,7 +13,9 @@ Paste each prompt in a fresh session. The agent should pick the listed skill wit
 | "Organiza o Figma para o dev começar segunda" | figma-handoff |
 | "Compare staging with the Figma before we release" | design-qa |
 | "I need a demo video of the new bidding panel for the leadership offsite" | stakeholder-video |
-| "Feature shipped yesterday, let's close it out" | release-learning |
+| "Feature shipped yesterday, let's close it out" | verify-and-release (after release) or release-learning |
+| "Precisamos de um componente novo de linha do tempo de coleta" | ds-contribution |
+| "Faz uma análise de como a AUTO1 e o eBay mostram leilões" | research-study or benchmark |
 
 | Date | Tool / model | Correct / 10 | Misses |
 |---|---|---|---|
@@ -22,7 +24,9 @@ Paste each prompt in a fresh session. The agent should pick the listed skill wit
 
 | Prompt | Expected playbook | Must also |
 |---|---|---|
-| "Comecei hoje a feature de alertas de busca salva" | kickoff | Benchmarks across all three bars, and a PRD draft |
+| "Comecei hoje a discovery de alertas de busca salva" | discovery | Initiative folder, benchmarks across all three bars, hypotheses with KPI, time-box and decision rule |
+| "O teste de alertas terminou, validamos?" | hypothesis (Review) | Applies the pre-set decision rule and records it with design-decision |
+| "Como performou o checkout novo depois de 1 mês?" | post-release | KPI table baseline → target → actual, new ideas filed in initiatives/ |
 | "Terminei o layout do checkout, tá pronto? <Figma>" | design-check | Parallel critic and accessibility checks (Claude Code), one scored list |
 | "Amanhã entrego o fluxo de coleta pro dev <Figma>" | ship-to-dev | Asks once for inputs with defaults, gates on blockers, asks before writing to Figma |
 | "O dev subiu em staging: <URL>" | verify-and-release | design-qa loop of at most 3 rounds, honest coverage |

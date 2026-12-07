@@ -1,6 +1,6 @@
 ---
 name: ship-to-dev
-description: Playbook for delivering a BCA design to engineering. Checks quality and accessibility, fixes blockers, builds the standard Figma handoff page, syncs the PRD and the source of truth, optionally prepares a prototype link and a stakeholder video, and produces a dev-ready summary. Use when a designer says "hand over to dev", "ready for dev", "send to engineering", "vou entregar pro dev", "fechar a entrega", "preparar o handover".
+description: Delivery-track playbook (dual-track agile) for handing a BCA design to engineering. Checks quality, accessibility and design-system reuse (documenting any new component for the DS team), fixes blockers, builds the standard Figma handoff page, syncs the PRD and the source of truth, optionally prepares a prototype link and a stakeholder video, and produces a dev-ready summary. Use when a designer says "hand over to dev", "ready for dev", "send to engineering", "vou entregar pro dev", "fechar a entrega", "preparar o handover".
 ---
 
 # Playbook: ship to dev
@@ -22,11 +22,14 @@ description: Playbook for delivering a BCA design to engineering. Checks quality
 - Re-check only what changed, up to 2 rounds.
 - Never build the handoff on top of blockers without the designer explicitly accepting the risk.
 
+**2b. Design-system reuse.** Run `skills/ds-contribution`. Every element is Reuse, Compose, Variant gap or New. Each gap gets a contribution doc for the DS team, linked in the handoff.
+
 **3. Build the handoff.** After a yes to write in Figma, `handoff-builder` runs `skills/figma-handoff` in **build** mode and creates the page `🚀 Handoff — <feature> — <release>`.
 
 **4. Prototype.** Check that the Figma prototype covers the main path and the key error path, and link it on the handoff cover. If a coded prototype is requested, use `figma-design-to-code` (Figma plugin) or Jakub `build-design` in Claude Code.
 
 **5. Source of truth.**
+- Update `initiatives/<id>/brief.md`: track `delivery`, target `release` date, `flag` key, affected `pages`, and the handoff and PRD links. The website timeline app reads these fields.
 - Update the journey page in `context/product/journeys/` (To-Be, linked to the handoff).
 - Record the decisions made during the project with `skills/design-decision`.
 - Close any GAPs answered.

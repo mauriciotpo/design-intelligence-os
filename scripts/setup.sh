@@ -45,7 +45,7 @@ if command -v codex >/dev/null 2>&1 || [ -d "$HOME/.cursor" ]; then
 
 <!-- BEGIN bca-design -->
 ## BCA design work
-For any design, UX, Figma, PRD, handoff, QA or stakeholder-video request, use the `bca-design` skill first. It finds the moment (kickoff, design-check, ship-to-dev, verify-and-release) and runs the BCA playbook, then ends with the BCA work report.
+For any design, research, discovery, UX, Figma, PRD, handoff, QA, post-release or stakeholder-video request, use the `bca-design` skill first. It finds the moment (discovery, design-check, ship-to-dev, verify-and-release, post-release) and runs the BCA playbook, then ends with the BCA work report.
 <!-- END bca-design -->
 BLOCK
       echo "   Added the bca-design pointer to $codex_home/AGENTS.md"

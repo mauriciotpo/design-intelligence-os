@@ -40,6 +40,10 @@ Install everything with `scripts/install-toolkit.sh core` (plus `video` for vide
 | Figma Code Connect | Agents get production component code from Figma frames | GAP: check with the DS team whether mappings exist |
 | Mobbin MCP | Real screens from Amazon, eBay, Zillow, Uber… for `benchmark` | Optional, needs a Mobbin account |
 
+## Bringing in other skills
+
+Anyone can try any skill (community, a colleague's, their own). The BCA playbooks will use it if you ask, and the work report will say so. When a skill proves useful to more than one person, add it to this file through a pull request, noting which tier it belongs in and which BCA skill should call it. That is how it becomes the team default.
+
 ## Reviewed and not adopted
 
 - **continuous-learning-v2** (everything-claude-code): hooks that auto-apply learned "instincts". Its security review flags that imported instincts can change behaviour automatically. Our learning loop goes through `release-learning` and pull requests instead.

@@ -8,3 +8,5 @@ Agents read this folder before proposing something the team may already have set
 |---|---|---|---|
 | [0001](0001-restructure-design-intelligence.md) | Restructure design intelligence around skills and context | 2026-12-07 | Accepted |
 | [0002](0002-moments-router-and-work-report.md) | Designers trigger playbooks by moment; every major step ends with a work report | 2026-12-07 | Accepted |
+| [0003](0003-dual-track-agile.md) | Organise the playbooks around dual-track agile | 2026-12-07 | Accepted |
+| [0004](0004-website-timeline-separate-app.md) | The end-to-end website timeline is a separate app fed by the initiatives board | 2026-12-07 | Proposed |

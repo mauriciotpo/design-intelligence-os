@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checkInitiatives } from './export-initiatives.mjs';
 
 const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DESIGN_SECTIONS = ['Overview', 'Colors', 'Typography', 'Layout', 'Elevation & Depth', 'Shapes',
@@ -168,7 +169,7 @@ export function checkAgentsAndHooks(root, skillNames) {
 
 export function validate(root) {
   const skills = checkSkills(root);
-  const errors = [...skills.errors, ...checkLinks(root), ...checkDesign(root), ...checkRecords(root), ...checkPlugin(root), ...checkAgentsAndHooks(root, skills.names)];
+  const errors = [...skills.errors, ...checkLinks(root), ...checkDesign(root), ...checkRecords(root), ...checkPlugin(root), ...checkAgentsAndHooks(root, skills.names), ...checkInitiatives(root)];
   return {errors, skills: skills.names, gaps: gaps(root)};
 }
 
