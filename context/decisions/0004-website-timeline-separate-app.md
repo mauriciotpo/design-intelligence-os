@@ -24,6 +24,9 @@ Proposed shape of the app (to be confirmed before building):
 - **Compare**: before/after for any page between two dates. Playwright screenshots per quarter feed reviews and `stakeholder-video`.
 - **Snapshots**: a git tag at each quarter close freezes the "As-Is" for that quarter.
 
+## Update 2026-12-07: the design source already behaves like a timeline
+The Figma file *DA vs. Source of truth* has one page per quarter snapshot (Q1 21-07-2026, Q2 14-09-2026, Q3 11-10-2026, Q3 proposals), with NEW, REMOVED and sign-off labels per step. The app should use these pages as its design reference: each NEW or REMOVED label becomes a flagged change in the replica, and each quarter page becomes a snapshot date. The Q2 maps are in `context/product/journeys/buyer-web-q2-2026.md` and `buyer-app-q2-2026.md`.
+
 ## Consequences
 - Delivery adds one step: keep `flag`, `release` and `pages` current in the brief, and implement the change in the replica.
 - Open questions: the hosting and access model, whether the released SuperCharge web package can be used, and who maintains the replica code (design engineering or front-end).
