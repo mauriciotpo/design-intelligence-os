@@ -3,7 +3,7 @@
 - **Use when**: listing vehicles a buyer can act on (sale catalog, search results, favourites).
 - **Don't use when**: showing purchased vehicles. MyBCA *My vehicles* uses a status-oriented row.
 - **Built from** (SuperCharge): Card, Badge (status, grades, metadata), Favourite button, Incremental button (bid stepper), Button (primary), Action button (note edit), Country flag.
-- **Figma**: [Sale catalog, Q2](-17487) · [White-label variant](-46057)
+- **Figma**: [Sale catalog, Q2](https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11024-17487) · [White-label variant](https://www.figma.com/design/gtMkrU90f8M09uMAqyWrfV/DA---VS.--Source-of-truth?node-id=11291-46057)
 - **Benchmarks**: Amazon search results and buy box (price and one action on the card); eBay auction listing (time left, current bid, watchlist). See [pattern-bar.md](../../benchmarks/pattern-bar.md).
 - **Decision**: GAP: no decision record yet. The design was signed off on 05 Mar and 20 May 2026.
 
