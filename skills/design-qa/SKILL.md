@@ -34,3 +34,5 @@ Not tested (and why): …
 ```
 
 Say plainly what was not tested. A QA report that hides gaps is worse than none.
+
+End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

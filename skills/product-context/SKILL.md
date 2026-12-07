@@ -50,3 +50,5 @@ Check for statements without sources, pages over ~150 lines, broken links, As-Is
 - Pages stay short and skimmable. Link instead of copying.
 - English in files. Answer the user in their language.
 - Never store personal data, credentials or raw customer exports.
+
+End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

@@ -1,0 +1,48 @@
+---
+name: ship-to-dev
+description: Playbook for delivering a BCA design to engineering. Checks quality and accessibility, fixes blockers, builds the standard Figma handoff page, syncs the PRD and the source of truth, optionally prepares a prototype link and a stakeholder video, and produces a dev-ready summary. Use when a designer says "hand over to dev", "ready for dev", "send to engineering", "vou entregar pro dev", "fechar a entrega", "preparar o handover".
+---
+
+# Playbook: ship to dev
+
+**Knowledge root**: the folder that contains `AGENTS.md` and `context/`. That is the repository root, or the plugin root when this skill was installed as a plugin. If you can't find it, ask the user for the path to their local clone of `design-intelligence-os`.
+
+**Inputs, asked for in one message** (defaults in brackets): the Figma file or page link, the PRD link [none: draft one from the designs], the target release, the markets [current], a stakeholder video [no], and a prototype link check [yes].
+
+## Steps
+
+**1. Readiness, in parallel** (subagents if available, otherwise sequentially):
+- `design-critic` runs `skills/design-review`.
+- `accessibility-auditor` runs the a11y checks on the frames.
+- `handoff-builder` runs `skills/figma-handoff` in **audit** mode against the handoff anatomy (breakpoints, states, components, naming).
+- You compare the designs with the PRD: every PRD state and requirement is drawn, and copy matches. Without a PRD, extract the requirements from the designs and mark them for confirmation.
+
+**2. Gate.** Merge the findings.
+- If there are **Blockers**, show one fix list and offer to fix them in Figma (after a yes) or wait for the designer.
+- Re-check only what changed, up to 2 rounds.
+- Never build the handoff on top of blockers without the designer explicitly accepting the risk.
+
+**3. Build the handoff.** After a yes to write in Figma, `handoff-builder` runs `skills/figma-handoff` in **build** mode and creates the page `🚀 Handoff — <feature> — <release>`.
+
+**4. Prototype.** Check that the Figma prototype covers the main path and the key error path, and link it on the handoff cover. If a coded prototype is requested, use `figma-design-to-code` (Figma plugin) or Jakub `build-design` in Claude Code.
+
+**5. Source of truth.**
+- Update the journey page in `context/product/journeys/` (To-Be, linked to the handoff).
+- Record the decisions made during the project with `skills/design-decision`.
+- Close any GAPs answered.
+- Prepare one pull request to the hub, and open it after a yes.
+
+**6. Video (only if asked).** Run `skills/stakeholder-video`: storyboard first and approval before rendering. Rendering needs Claude Code with HyperFrames.
+
+**7. Dev-ready summary.** Paste-ready for Slack or Jira:
+```
+<Feature> is ready for dev — <release>
+Handoff: <Figma page link> · PRD: <link> · Prototype: <link>
+Scope: 3 bullets · States covered: x/y · Breakpoints: 1440/768/360
+Accessibility notes: … · DS gaps raised: …
+Open questions (owner): …
+```
+
+
+## Work report
+When this playbook finishes, end with the **work report** defined in `context/standards/work-report.md`: skills used (BCA and external, including the ones missing), each step with the standard it followed and why, outputs, assumptions, what needs a human, what wasn't done, hub updates and the next moment.

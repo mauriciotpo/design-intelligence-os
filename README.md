@@ -9,22 +9,26 @@ The shared brain of the BCA design team. Open it in your AI tool and it already 
 
 It works with Claude (Code, desktop and web via plugin), Codex, Cursor and Copilot, because it uses open formats: `AGENTS.md`, `DESIGN.md` and Agent Skills (`SKILL.md`).
 
-## Start in 5 minutes
+## Start
 
-1. Clone this repository and open the folder in your AI tool.
-2. Install the external toolkit once: `scripts/install-toolkit.sh core` (add `video` if you make videos). See [TOOLKIT.md](TOOLKIT.md).
-3. Restart the session and ask in plain words, in English or Portuguese:
-   - "Review this screen against our quality bar: <Figma link>"
-   - "How do Amazon, eBay and AUTO1 handle total cost before bidding?"
-   - "Help us decide between these two filter layouts"
-   - "Write a PRD from these notes"
-   - "Prepare the Figma handoff for collection requests"
-   - "QA staging against the handoff"
-   - "Make a 60-second video to sell the new checkout to leadership"
-
-**Using it outside this folder.** In Claude Code, add it as a plugin: `/plugin marketplace add mauriciotpo/design-intelligence-os`, then `/plugin install bca-design-intelligence@bca-design`. Organisation admins can sync the marketplace for everyone. In plugin mode the skills and context travel together, but `AGENTS.md` is not auto-loaded, so name the skill when it matters ("use design-review"). In other tools, keep a clone and point the agent to it.
+Read the [team guide](TEAM-GUIDE.md). In short:
+1. Run `bash scripts/setup.sh --with-toolkit` once. It installs the Claude Code plugin (skills, subagents, hooks) and the single-skill bundle for Codex and Cursor, and prints the zip to upload to the Claude app.
+2. Restart your tool and describe the **moment** you're in: "starting the watchlist feature", "is this ready? <Figma>", "vou entregar pro dev", "subiu em staging". The `bca-design` router picks the playbook.
+3. Read the work report at the end of each big step: skills used, what was done and why, and what needs you.
 
 ## Skills
+
+**Router and playbooks** (what designers trigger by describing the moment):
+
+| Skill | Moment |
+|---|---|
+| `bca-design` | Entry point: recognises the moment and runs the right playbook or skill |
+| `kickoff` | Starting a feature |
+| `design-check` | Checking a design |
+| `ship-to-dev` | Delivering to engineering |
+| `verify-and-release` | Build on staging, then shipped |
+
+**Single skills** (used by the playbooks, or directly):
 
 | Skill | Use it to… |
 |---|---|
@@ -46,10 +50,13 @@ PRODUCT.md           one-page product summary
 DESIGN.md            SuperCharge tokens + rules (Google DESIGN.md format)
 TOOLKIT.md           curated external skills and connectors
 context/             product, design, benchmarks, decisions, inbox
-skills/              BCA skills (also linked from .claude/skills and .agents/skills)
+skills/              router, playbooks and BCA skills (also linked from .claude/skills and .agents/skills)
+agents/              subagents for parallel checks (Claude Code)
+hooks/               SessionStart + prompt hooks that load the router automatically
+TEAM-GUIDE.md        how designers set up and use it
 releases/            one learning record per shipped release
 evals/               test prompts that keep skills honest
-scripts/             validate.mjs, install-toolkit.sh
+scripts/             setup.sh, build-bundle.mjs, validate.mjs, install-toolkit.sh
 .claude-plugin/      plugin + marketplace manifests
 ```
 

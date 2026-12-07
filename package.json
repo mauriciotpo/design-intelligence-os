@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "test": "node --test scripts/validate.test.mjs",
-    "toolkit": "bash scripts/install-toolkit.sh"
+    "toolkit": "bash scripts/install-toolkit.sh",
+    "bundle": "node scripts/build-bundle.mjs",
+    "setup": "bash scripts/setup.sh"
   }
 }

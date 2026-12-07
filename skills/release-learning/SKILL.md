@@ -25,3 +25,5 @@ description: Close a release by recording what shipped and what was learned, and
 ## Rules
 - Release records are append-only. Corrections go in a new record that links the old one.
 - No personal data, and no unreleased financial figures without approval.
+
+End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

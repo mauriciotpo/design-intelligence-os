@@ -1,23 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, cpSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validate, frontmatter, markdownLinks, checkSkills, checkLinks, checkRecords } from './validate.mjs';
+import { validate, frontmatter, markdownLinks, checkSkills, checkLinks, checkRecords, checkAgentsAndHooks } from './validate.mjs';
+import { bundleSkill } from './build-bundle.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 function copyRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'bca-di-'));
-  cpSync(repo, dir, {recursive: true, verbatimSymlinks: true, filter: src => !src.includes(`${repo}/.git`) && !src.includes('node_modules')});
+  cpSync(repo, dir, {recursive: true, verbatimSymlinks: true, filter: src => !src.includes(`${repo}/.git`) && !src.includes('node_modules') && !src.includes(`${repo}/dist`)});
   return dir;
 }
 
 test('the repository itself passes', () => {
   const {errors, skills} = validate(repo);
   assert.deepEqual(errors, []);
-  assert.ok(skills.length >= 9);
+  assert.ok(skills.length >= 14);
+  assert.ok(skills.includes('bca-design'));
 });
 
 test('frontmatter parses name and description', () => {
@@ -61,4 +63,19 @@ test('decision records need date, status and an index entry; releases need secti
   assert.ok(errors.some(e => e.includes('needs Date and Status')));
   assert.ok(errors.some(e => e.includes('add 0002-something.md to the index')));
   assert.ok(errors.some(e => e.includes('missing "## What we learned"')));
+});
+
+test('playbooks may only reference skills and agents that exist', () => {
+  const root = copyRepo();
+  writeFileSync(join(root, 'skills/kickoff/SKILL.md'), '---\nname: kickoff\ndescription: x\n---\nRun `skills/ghost-skill` with `design-critic`.\n');
+  const names = checkSkills(root).names;
+  assert.ok(checkAgentsAndHooks(root, names).some(e => e.includes('missing skill "ghost-skill"')));
+});
+
+test('the bundle router points at kb/ and keeps the frontmatter', () => {
+  const text = bundleSkill(readFileSync(join(repo, 'skills/bca-design/SKILL.md'), 'utf8'), 'abc123');
+  assert.match(text, /^---\nname: bca-design\n/);
+  assert.match(text, /the `kb\/` folder next to this file/);
+  assert.doesNotMatch(text, /repository root, or the plugin root/);
+  assert.match(text, /commit `abc123`/);
 });

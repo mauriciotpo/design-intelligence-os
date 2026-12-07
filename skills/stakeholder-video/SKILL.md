@@ -40,3 +40,5 @@ Every BCA video follows the same standard: [references/video-standard.md](refere
 - Real UI only. Never invent features that aren't designed. Mark concepts as "Concept".
 - Captions always on: stakeholders watch muted.
 - No stock music with vocals, and no voice clones of real people. Voice-over only if the user provides or approves it.
+
+End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

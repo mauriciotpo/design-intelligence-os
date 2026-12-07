@@ -7,3 +7,4 @@ Agents read this folder before proposing something the team may already have set
 | # | Decision | Date | Status |
 |---|---|---|---|
 | [0001](0001-restructure-design-intelligence.md) | Restructure design intelligence around skills and context | 2026-12-07 | Accepted |
+| [0002](0002-moments-router-and-work-report.md) | Designers trigger playbooks by moment; every major step ends with a work report | 2026-12-07 | Accepted |

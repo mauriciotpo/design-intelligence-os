@@ -38,3 +38,5 @@ description: Compare a BCA screen, flow or problem against our three bars (quali
 - Borrow conventions, never visual identity. Rebuild with SuperCharge.
 - Every claim about a competitor links a dated capture, or is marked `Unverified`.
 - Respect site terms. Capture only what a normal logged-in user can see, blur personal data, and never scrape at volume.
+
+End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

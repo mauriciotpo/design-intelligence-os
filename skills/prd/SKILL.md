@@ -27,3 +27,5 @@ description: Write, complete or review a BCA PRD (product requirements document 
 
 ## Reviewing an existing PRD
 Score it against the self-check, list missing sections from the template, and propose concrete text for the top 5 gaps. Don't rewrite the whole document unless asked.
+
+End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

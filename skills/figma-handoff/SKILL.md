@@ -31,3 +31,5 @@ description: Prepare or audit a design handover in Figma so it always has the sa
 - Link the handoff page in the PRD.
 - Raise DS gaps found (custom or detached components) in the report.
 - Remind the team that `design-qa` uses this page as the source of truth after build.
+
+End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

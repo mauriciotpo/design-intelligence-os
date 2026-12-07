@@ -50,3 +50,5 @@ Score: <total>/35  (Clarity x · Effort x · Certainty x · Status x · Familiar
 ```
 
 Keep each issue to one or two lines, with a concrete fix: name the token, component or exact copy. Offer to apply the fixes (in Figma via `figma-use`, or in code) and to log any decision with `design-decision`.
+
+End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

@@ -8,7 +8,7 @@ const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DESIGN_SECTIONS = ['Overview', 'Colors', 'Typography', 'Layout', 'Elevation & Depth', 'Shapes',
   'Motion & Micro-interaction', 'Voice & Content Strategy', 'Components', "Do's and Don'ts"];
 const RELEASE_SECTIONS = ['What shipped', 'What we learned', 'Context updated', 'Follow-ups'];
-const IGNORED_DIRS = new Set(['.git', 'node_modules', '.claude', '.agents']);
+const IGNORED_DIRS = new Set(['.git', 'node_modules', '.claude', '.agents', 'dist']);
 
 export function frontmatter(text) {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -131,9 +131,44 @@ export function gaps(root) {
   return counts.sort((a, b) => b[1] - a[1]);
 }
 
+export function checkAgentsAndHooks(root, skillNames) {
+  const errors = [];
+  const agentsDir = join(root, 'agents');
+  const agentNames = existsSync(agentsDir) ? readdirSync(agentsDir).filter(n => n.endsWith('.md')).map(n => n.slice(0, -3)) : [];
+  for (const name of agentNames) {
+    const meta = frontmatter(readFileSync(join(agentsDir, `${name}.md`), 'utf8'));
+    if (!meta?.name || meta.name !== name) errors.push(`agents/${name}.md: frontmatter name must be "${name}"`);
+    if (!meta?.description) errors.push(`agents/${name}.md: description is required`);
+    if (!existsSync(join(root, '.claude/agents', `${name}.md`))) errors.push(`.claude/agents/${name}.md: link missing (ln -s ../../agents/${name}.md .claude/agents/)`);
+  }
+  // Every skill path and agent name mentioned by a skill must exist.
+  for (const skill of skillNames) {
+    const text = readFileSync(join(root, 'skills', skill, 'SKILL.md'), 'utf8');
+    for (const [, ref] of text.matchAll(/`skills\/([a-z0-9-]+)/g)) {
+      if (!skillNames.includes(ref)) errors.push(`skills/${skill}/SKILL.md: references missing skill "${ref}"`);
+    }
+    for (const [, ref] of text.matchAll(/`(design-critic|accessibility-auditor|benchmark-researcher|handoff-builder|qa-inspector)`/g)) {
+      if (!agentNames.includes(ref)) errors.push(`skills/${skill}/SKILL.md: references missing agent "${ref}"`);
+    }
+  }
+  const hooksFile = join(root, 'hooks/hooks.json');
+  if (existsSync(hooksFile)) {
+    try {
+      const hooks = JSON.parse(readFileSync(hooksFile, 'utf8')).hooks;
+      for (const groups of Object.values(hooks)) for (const group of groups) for (const hook of group.hooks) {
+        const script = hook.command?.match(/\/(hooks\/[\w.-]+\.sh)/)?.[1];
+        if (script && !(existsSync(join(root, script)) && (statSync(join(root, script)).mode & 0o111))) errors.push(`hooks/hooks.json: ${script} must exist and be executable`);
+      }
+    } catch (error) {
+      errors.push(`hooks/hooks.json: ${error.message}`);
+    }
+  }
+  return errors;
+}
+
 export function validate(root) {
   const skills = checkSkills(root);
-  const errors = [...skills.errors, ...checkLinks(root), ...checkDesign(root), ...checkRecords(root), ...checkPlugin(root)];
+  const errors = [...skills.errors, ...checkLinks(root), ...checkDesign(root), ...checkRecords(root), ...checkPlugin(root), ...checkAgentsAndHooks(root, skills.names)];
   return {errors, skills: skills.names, gaps: gaps(root)};
 }
 
