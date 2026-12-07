@@ -1,0 +1,64 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validate, frontmatter, markdownLinks, checkSkills, checkLinks, checkRecords } from './validate.mjs';
+
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+function copyRepo() {
+  const dir = mkdtempSync(join(tmpdir(), 'bca-di-'));
+  cpSync(repo, dir, {recursive: true, verbatimSymlinks: true, filter: src => !src.includes(`${repo}/.git`) && !src.includes('node_modules')});
+  return dir;
+}
+
+test('the repository itself passes', () => {
+  const {errors, skills} = validate(repo);
+  assert.deepEqual(errors, []);
+  assert.ok(skills.length >= 9);
+});
+
+test('frontmatter parses name and description', () => {
+  assert.deepEqual(frontmatter('---\nname: prd\ndescription: Write PRDs\n---\nbody'), {name: 'prd', description: 'Write PRDs'});
+  assert.equal(frontmatter('no frontmatter'), null);
+});
+
+test('links inside code are ignored', () => {
+  assert.deepEqual(markdownLinks('[a](x.md) `[b](y.md)`\n```\n[c](z.md)\n```'), ['x.md']);
+});
+
+test('a skill whose name does not match its folder, or is missing from AGENTS.md, fails', () => {
+  const root = copyRepo();
+  mkdirSync(join(root, 'skills/new-skill'));
+  writeFileSync(join(root, 'skills/new-skill/SKILL.md'), '---\nname: other\ndescription: x\n---\n');
+  const {errors} = checkSkills(root);
+  assert.ok(errors.some(e => e.includes('must match folder')));
+  assert.ok(errors.some(e => e.includes('does not mention `new-skill`')));
+  assert.ok(errors.some(e => e.includes('discovery link missing')));
+});
+
+test('a skill without description fails', () => {
+  const root = copyRepo();
+  mkdirSync(join(root, 'skills/bare'));
+  writeFileSync(join(root, 'skills/bare/SKILL.md'), '---\nname: bare\n---\n');
+  assert.ok(checkSkills(root).errors.some(e => e.includes('description is required')));
+});
+
+test('broken relative links are reported', () => {
+  const root = copyRepo();
+  writeFileSync(join(root, 'context/broken.md'), 'See [missing](nowhere.md) and [web](https://example.com).');
+  const errors = checkLinks(root);
+  assert.equal(errors.filter(e => e.includes('broken.md')).length, 1);
+});
+
+test('decision records need date, status and an index entry; releases need sections', () => {
+  const root = copyRepo();
+  writeFileSync(join(root, 'context/decisions/0002-something.md'), '# 0002 — something\n');
+  writeFileSync(join(root, 'releases/2026-12-x.md'), '# X\n## What shipped\n');
+  const errors = checkRecords(root);
+  assert.ok(errors.some(e => e.includes('needs Date and Status')));
+  assert.ok(errors.some(e => e.includes('add 0002-something.md to the index')));
+  assert.ok(errors.some(e => e.includes('missing "## What we learned"')));
+});

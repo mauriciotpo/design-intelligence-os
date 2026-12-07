@@ -1,16 +1,43 @@
 # Product context
 
-BCA Design Intelligence OS helps the design team spend less time rebuilding known patterns and more time on discovery, validation and impact. The primary user is a designer bringing a product problem, an existing PRD, or an unfinished feature.
+> The one-page summary every session reads. Deeper material is in [context/product/](context/product/README.md).
+> Lines marked `GAP:` are knowledge we still need. The `product-context` skill fills them. `npm run validate` counts them.
 
-## Current scope
+## What BCA builds
 
-- **Buyer Web** is the proposed first product pilot. The synthetic collection request exercises the workflow without relying on real product data.
-- The fixture accepts `DEMO-42`, explains invalid input and prevents another submission in the same page session. Real eligibility, duplicate handling, customer copy, market rules and KPI baselines require product-owner evidence.
-- The playbook site is the reference for the 11-stage designer journey. The executable starter has its own local CLI, fixture and verification report. See the [playbook map](docs/PLAYBOOK.md).
-- The existing Buyer Web design inventory provides references for search, sales and collection in [the source registry](sources/v1.json). Treat these as design references. Released behaviour and market rules still need an owner and an approved source revision.
+BCA runs a B2B used-vehicle marketplace. Professional buyers (dealers and traders) find, evaluate, buy and collect vehicles that sellers remarket through BCA.
 
-## Authority and feature knowledge
+GAP: Confirm the one-sentence positioning, the markets in scope and the business model (fees, auction and buy-now mix) with the product lead.
 
-As-Is comes from the released journey and owner-confirmed rules, pinned to a revision and market. To-Be is an owner-approved target with acceptance criteria. Experimental work identifies its parent and isolates synthetic fixtures. A fixture cannot promote an As-Is or To-Be revision.
+## Products and surfaces
 
-Maintain a private, versioned feature brief and checkpoint. Capture the audience, intended outcome, PRD revision, research observations, hypothesis, constraints, normal and boundary cases, decisions and approval. For each KPI record definition, source, owner, baseline, target and measurement window. Leave unobserved values pending and feed measured learning back into the feature record.
+| Surface | Who uses it | Status in this repo |
+|---|---|---|
+| **Buyer Web** | Professional buyers | First pilot. Design references for search, sales and collection are in [context/product/journeys/](context/product/journeys/README.md). |
+| SuperCharge design system | Designers and engineers across BCA brands | Tokens and components are in [DESIGN.md](DESIGN.md). |
+
+GAP: List the other surfaces (seller tools, mobile apps, internal back-office) and who owns each.
+
+## Primary users
+
+- **Professional buyer**: buys stock to resell. Cares about the right car, a fair total price, trust in the condition report, speed, and logistics that just work.
+
+GAP: Add segments (independent dealer, franchise group, exporter…), their volumes and their top three jobs. Link the research.
+
+## What "good" means for us
+
+Our quality ambition is Apple or Uber clarity. Our pattern vocabulary is what buyers already know from Amazon, eBay and Zillow. Our competitive floor is AUTO1. See [context/benchmarks/](context/benchmarks/README.md).
+
+## Metrics we steer by
+
+| KPI | Definition | Baseline | Target | Owner | Source |
+|---|---|---|---|---|---|
+| GAP: | | | | | |
+
+For every KPI, record its definition, source, owner, baseline, target and measurement window. Leave unknown values as `GAP:` and never invent numbers.
+
+## Knowledge sources the agent can use
+
+- Decisions so far: [context/decisions/](context/decisions/README.md)
+- Release learnings: [releases/](releases/README.md)
+- Glossary: [context/product/glossary.md](context/product/glossary.md)

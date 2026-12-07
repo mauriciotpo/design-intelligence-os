@@ -1,30 +1,39 @@
-# BCA Design Intelligence OS
+# BCA Design Intelligence
 
-## Intake and resume
+This repository is the BCA design team's shared brain: what we build, how our design system works, what "good" looks like, and the step-by-step way we do recurring work. Every agent session (Claude, Codex, Cursor, Copilot) starts here.
 
-Read [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md), and [policies/v1.md](policies/v1.md). Use [the onboarding guide](docs/ONBOARDING.md) to start the repo. Use [the playbook map](docs/PLAYBOOK.md) for the adjacent website.
+## Before any design or product task
 
-For product journeys, use the [versioned source of truth](docs/SOURCE-OF-TRUTH.md). Pin the fiscal quarter, feature, and immutable snapshot in the brief. If the brief does not name a quarter, start from the verified As-Is view. Future plans require separate status and evidence.
+1. Read [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md). They are short on purpose.
+2. Find the skill for the task in the table below and **use it**. Skills hold the procedure, templates and checklists. Do not improvise a format that a skill already defines.
+3. Pull deeper context only when the task needs it: [context/](context/README.md).
+4. If the knowledge you need is missing, say so, make a reasonable assumption, label it, and propose an update with the `product-context` skill at the end.
 
-Open the feature's brief and [checkpoint](docs/CHECKPOINT.md). Run `npm run --silent bca -- context <previous-context.json>` on resumption. On first use, omit the file. Summarize changed inputs, stale evidence, and the first unfinished acceptance check before continuing. Use the checkpoint's accepted revision and owner decisions for that feature. Ask only for missing scope, authority, or acceptance evidence.
+## Which skill for which task
 
-## Route a normal design brief
+| When the designer wants to… | Use this BCA skill | It may call these external skills (see [TOOLKIT.md](TOOLKIT.md)) |
+|---|---|---|
+| Understand the product, add docs, "learn about X", update what we know | `product-context` | – |
+| See how Apple, Uber, Amazon, eBay, Zillow or AUTO1 solve something, or capture references | `benchmark` | Playwright CLI, Mobbin MCP |
+| Choose between options, settle a debate, "which is better", record a decision | `design-decision` | – |
+| Critique a screen, flow, prototype or Figma frame against our quality bar | `design-review` | Impeccable `critique`/`audit`, Jakub `better-interface`, Emil `apple-design` |
+| Write or improve a PRD / feature spec | `prd` | – |
+| Prepare a design handover in Figma for engineering | `figma-handoff` | Figma plugin skills (`figma-use`, `figma-code-connect`) |
+| Check a built UI or prototype against the design before release | `design-qa` | Playwright CLI, Jakub `better-accessibility`, Impeccable `polish` |
+| Make a promo, pitch or demo video for stakeholders | `stakeholder-video` | HyperFrames, GSAP |
+| Close a release and feed what we learned back into this repo | `release-learning` | – |
 
-Choose the stage in [the workflow](workflows/v1.json). Run `npm run --silent bca -- route <stage> <mode>` and the active host probe. Treat the route as a plan. The designer can describe their goal and reference in ordinary language. Infer fidelity mode when asked to reproduce an approved reference. Default to fidelity if a reference exists and the brief does not authorize exploration.
+External skills are **allowed and encouraged** when installed. If one is missing, the BCA skill tells you the fallback. Never block work because a tool is absent; say which tool was missing.
 
-Extract the relevant intents from the brief and use [the capability workflow](docs/CAPABILITIES.md). After bootstrap, run `intake <stage> <mode> <comma-separated-intents>` before checking the build. Routing records a planned or blocked selection. The report separately lists observed local checks and limited fallback evidence. Skills marked user-invoked require an explicit request and an approved installed revision.
+## Golden rules
 
-- **Discover** uses product context, consented evidence, and a measurable outcome.
-- **Design** resolves SuperCharge and applies the design checklist. Route interface critique and motion to their specific capabilities.
-- **Develop** uses the smallest working change, shared exports and tokens, and tests for affected behaviour. Record any contribution proposal.
-- **QA** runs versioned checks and independent reviews. Cover the normal journey and the affected boundaries.
+- **Use SuperCharge first.** Reuse components, variants and semantic tokens from [DESIGN.md](DESIGN.md) before inventing anything. If something is missing, flag it as a DS gap. Do not quietly hand-roll it.
+- **Judge against three bars**, as defined in [context/benchmarks/](context/benchmarks/README.md): the quality bar (Apple, Uber), the pattern bar (Amazon, eBay, Zillow) and the competitive bar (AUTO1).
+- **Separate facts from guesses.** Mark anything not backed by data, research or an owner decision as *Assumption* or *Hypothesis*.
+- **Decisions are written down.** Any choice that someone may question later becomes a record in [context/decisions/](context/decisions/README.md).
+- **Write for busy people.** Lead with the answer, keep artefacts skimmable, and use English for anything shared (Portuguese is fine in chat).
 
-In fidelity mode preserve approved hierarchy, layout, states, copy and motion. Record proposed design improvements separately. Check exact references at matching viewports, states and data.
+## Keep this repository healthy
 
-Use [the capability registry](skills/registry.json) for selection and [the lock](skills/lock.json) for executable local methods. External candidates require maintainer-approved revisions and verified host activation before use. If a candidate is unavailable, run its listed fallback and record the actual method. Never infer execution from discovery. Record capability, version, reason, loaded/executed status, output and limitations.
-
-Check verified Storybook documentation and released package exports before Figma. Resolve each requested component, layout and token against approved evidence. Leave unavailable mappings blocked and record a contribution proposal. Keep internal sources read-only and use approved local evidence.
-
-For user-facing changes, request independent UI and UX reviews as applicable. Give fresh QA the build identity and normal and boundary journeys. Record IDs, findings, dispositions, and passed, failed or untested checks. Keep release blocked pending independent evidence and owner sign-off.
-
-At release, turn shipped decisions into a [release handoff](docs/RELEASE-LOOP.md) on a `release/` branch and submit it back to the shared hub. Update `PRODUCT.md` and `DESIGN.md` in the same PR where their guidance changes. Record the reason when either stays unchanged. Treat only reviewed changes merged into the hub as shared context for the next project.
+- Change knowledge through pull requests. Run `npm run validate` before opening one.
+- When a skill gives a bad result, fix the skill, add the case to [evals/](evals/README.md), and mention it in the PR.

@@ -1,60 +1,61 @@
-# BCA Design Intelligence OS
+# BCA Design Intelligence
 
-Local starter for a versioned design delivery workflow. The first target is a synthetic collection request using a local fixture package. Internal sources enter as read-only evidence. The SuperCharge route stops at source access until approved package artifacts and exact mappings can be verified.
+The shared brain of the BCA design team. Open it in your AI tool and it already knows:
 
-| If you want to… | Start here |
+- **our product**: who buys, which journeys, the rules, the metrics ([PRODUCT.md](PRODUCT.md), [context/product/](context/product/README.md))
+- **our design system**: SuperCharge tokens and components, read from Figma ([DESIGN.md](DESIGN.md))
+- **what good looks like**: the quality bar (Apple, Uber), the pattern bar (Amazon, eBay, Zillow) and the competitive bar (AUTO1) ([context/benchmarks/](context/benchmarks/README.md))
+- **how we do recurring work**, step by step, the same way every time: the [skills](#skills)
+
+It works with Claude (Code, desktop and web via plugin), Codex, Cursor and Copilot, because it uses open formats: `AGENTS.md`, `DESIGN.md` and Agent Skills (`SKILL.md`).
+
+## Start in 5 minutes
+
+1. Clone this repository and open the folder in your AI tool.
+2. Install the external toolkit once: `scripts/install-toolkit.sh core` (add `video` if you make videos). See [TOOLKIT.md](TOOLKIT.md).
+3. Restart the session and ask in plain words, in English or Portuguese:
+   - "Review this screen against our quality bar: <Figma link>"
+   - "How do Amazon, eBay and AUTO1 handle total cost before bidding?"
+   - "Help us decide between these two filter layouts"
+   - "Write a PRD from these notes"
+   - "Prepare the Figma handoff for collection requests"
+   - "QA staging against the handoff"
+   - "Make a 60-second video to sell the new checkout to leadership"
+
+**Using it outside this folder.** In Claude Code, add it as a plugin: `/plugin marketplace add mauriciotpo/design-intelligence-os`, then `/plugin install bca-design-intelligence@bca-design`. Organisation admins can sync the marketplace for everyone. In plugin mode the skills and context travel together, but `AGENTS.md` is not auto-loaded, so name the skill when it matters ("use design-review"). In other tools, keep a clone and point the agent to it.
+
+## Skills
+
+| Skill | Use it to… |
 |---|---|
-| Run your first design task | [Designer onboarding](docs/ONBOARDING.md) |
-| Understand the product or design rules | [Product context](PRODUCT.md) and [design context](DESIGN.md) |
-| Resume someone else's work | [Feature checkpoint](docs/CHECKPOINT.md) and [changelog](CHANGELOG.md) |
-| Return release learning to the hub | [Project start and release loop](docs/RELEASE-LOOP.md) |
-| Version and compare product journeys | [Versioned source of truth](docs/SOURCE-OF-TRUTH.md) |
-| Contribute a change | [Contribution guide](CONTRIBUTING.md) |
-| Understand how the playbook site fits | [Playbook map](docs/PLAYBOOK.md) |
-| Launch the private team repo | [GitHub launch checklist](docs/GITHUB-LAUNCH.md) |
+| `product-context` | Ask how the product works, ingest documents dropped in [context/inbox/](context/inbox/README.md), find knowledge gaps |
+| `benchmark` | Compare against Apple, Uber, Amazon, eBay, Zillow and AUTO1 with dated evidence |
+| `design-decision` | Choose between options with the three bars and scorecard, then record the decision |
+| `design-review` | Get a scored critique with prioritised, concrete fixes |
+| `prd` | Write or review a PRD in the standard template |
+| `figma-handoff` | Audit or build the standard handoff page in Figma |
+| `design-qa` | Check a build against the handoff, looping until blockers are fixed |
+| `stakeholder-video` | Produce a pitch or demo video following the BCA video standard |
+| `release-learning` | Feed what shipped and what we learned back into this repository |
 
-## Run locally
+## Layout
 
-Requires Node.js 22+ and npm. Browser checks use installed Chrome via a temporary profile. On macOS the default is Google Chrome in Applications. Set `BCA_CHROME` to an absolute executable path for other installations. The profile may require permission to launch Chrome. Installation uses the local fixture dependency and the repository's dependency lockfile.
-
-```sh
-npm ci --offline --ignore-scripts --no-audit --no-fund
-npm test
-npm run bca -- bootstrap fixture
-npm run bca -- capture
-npm run bca -- check
-npm run bca -- verify-trace
+```
+AGENTS.md            entry point for every agent (CLAUDE.md imports it)
+PRODUCT.md           one-page product summary
+DESIGN.md            SuperCharge tokens + rules (Google DESIGN.md format)
+TOOLKIT.md           curated external skills and connectors
+context/             product, design, benchmarks, decisions, inbox
+skills/              BCA skills (also linked from .claude/skills and .agents/skills)
+releases/            one learning record per shipped release
+evals/               test prompts that keep skills honest
+scripts/             validate.mjs, install-toolkit.sh
+.claude-plugin/      plugin + marketplace manifests
 ```
 
-`check` exits 2 when requested fixture checks pass and release remains blocked. Exit 1 indicates a requested check failed or was blocked. Use `check --static` for the non-browser gates. Use `BCA_RUN_DIR=.run/another-run` consistently across commands to isolate runs. Bootstrap and capture refuse to overwrite existing project state or baseline metadata. After edits, increment `revision` in the project state and rerun `check`. The report identifies the first unfinished gate and binds trace events and review entries to the build hash.
+## Contributing
 
-The browser sends keyboard actions and checks empty, invalid, retry, eligible and duplicate paths in desktop English and 360px German. Reload starts a new synthetic session. The visual check compares four exact PNG hashes against the explicitly captured fixture baseline on the same Chrome/platform. It detects fixture drift and leaves Figma fidelity and assistive-technology testing pending. Review the PNGs before promoting a new baseline. A browser pass here exercises Chrome at two widths and a limited accessibility subset.
-
-## Source and reuse
-
-- `sources/v1.json` records observations from the earlier workspace audit and links to Figma and Storybook. Designs and docs can be inspected with approved read-only access. Released package versions, exported types, Figma publication revision, mapping verification and parity remain open. The old playbook bundle provides a published distribution observation for one Button variant.
-- The fixture spec only permits exact per-slot package exports and per-role semantic tokens. A local substitute, unknown role, or unavailable source fails the relevant gate. Product integration requires an approved adapter bound to verified artifacts. Try the blocked path using `BCA_RUN_DIR=.run/supercharge npm run bca -- bootstrap supercharge` followed by `BCA_RUN_DIR=.run/supercharge npm run bca -- check`.
-- Use `npm run bca -- propose "Pattern" "Reason and impact"` to log a pending contribution. Record alternatives, scope, expiry and acceptance evidence during review. It grants no reuse override. See the [policy](policies/v1.md) and [workflow](workflows/v1.json) for source lineage, knowledge, KPI evidence, reviews and delivery.
-- Review entries in project state use `role`, `reviewer`, `build`, `status` and `evidence`. Only exact-build entries from three distinct reviewer IDs other than the fixture owner can satisfy the review gate. These are owner-maintained records. Reviewer identity and approval are not authenticated by this CLI. Release stays blocked in this starter.
-
-## Runtime support
-
-Run `npm run bca -- probe <host>` with `chatgpt`, `codex`, `claude`, `cursor` or `copilot`. This checks adapter presence or drift and local binary availability. Each host's fresh-session activation, shell, browser and delegation require separate evidence.
-
-| Host | Entry route |
-|---|---|
-| ChatGPT | Attach canonical instructions and relevant policy manually. Confirm available tools and source permissions for the session. |
-| Codex | Canonical `AGENTS.md`. CLI and delegation were exercised during development. Fresh-session loading of this starter remains to be tested. |
-| Claude | Generated `CLAUDE.md` for Claude Code. Other Claude surfaces require separate validation. |
-| Cursor | Generated project rule under `.cursor/rules/`. Validate its activation in the chosen mode. |
-| Copilot | Generated repository instructions under `.github/`. Validate support and activation in the chosen client and feature. |
-
-Regenerate adapters after canonical edits with `npm run bca -- adapters`. Use `npm run --silent bca -- route <stage> <mode>` to inspect capability routing, including external candidates and local fallbacks. Locked local method versions appear in run evidence. Host adapters do not grant any capability or install external skills.
-
-See [capability selection and evidence](docs/CAPABILITIES.md) for intent-specific routing, build-linked intake, synthetic video preflight, and a retrospective from recorded gates.
-
-## Publish and pilot
-
-Maintainers can use the [private GitHub launch checklist](docs/GITHUB-LAUNCH.md) to verify the destination, review what will be shared, grant team access, and run the first designer pilot.
-
-Pilot one collection-request journey in a fresh Codex session with a normal design brief. Confirm automatic instruction loading, a verified released layout, field and action with their token roles, a product-owner business rule and one discovery KPI. Run desktop and localized mobile paths, compare with an approved reference and capture fresh review IDs before considering To-Be.
+- Drop raw material in `context/inbox/` and ask the agent to *"use product-context to ingest the inbox"*.
+- Change knowledge or skills through a pull request. `npm run validate` must pass (CI runs it). It also lists the open `GAP` lines, which form our knowledge to-do list.
+- If a skill gives a bad result, add the case to [evals/](evals/README.md) and fix the skill in the same PR.
+- The first version of this repository (a verification CLI) is preserved in Git history at commit `93b376b`. See [decision 0001](context/decisions/0001-restructure-design-intelligence.md).
