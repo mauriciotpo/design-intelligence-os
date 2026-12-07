@@ -13,6 +13,7 @@
     "bundle": "node scripts/build-bundle.mjs",
     "setup": "bash scripts/setup.sh",
     "initiatives": "node scripts/export-initiatives.mjs",
-    "feed": "node scripts/export-initiatives.mjs"
+    "feed": "node scripts/export-initiatives.mjs",
+    "site": "node scripts/build-site.mjs"
   }
 }

@@ -115,3 +115,14 @@ test('the timeline feed derives flags and flags work that needs the owner', asyn
   assert.deepEqual(feed.flags[0], {flag: 'buyer-web.free-text-search', initiative: 'free-text-search', title: 'Free text search', quarter: 'FY27-Q3', on_from: '2027-01-15', track: 'delivery', pages: ['/search']});
   assert.ok(feed.attention.some(a => a.reason.includes('no source-of-truth proposal yet')));
 });
+
+test('the workflow explorer data is consistent and its markdown is current', async () => {
+  const {stages, edges, lanes} = await import('../site/assets/workflow.mjs');
+  const ids = new Set(stages.map(s => s.id));
+  for (const [from, to] of edges) assert.ok(ids.has(from) && ids.has(to), `edge ${from} → ${to}`);
+  const skills = new Set(checkSkills(repo).names);
+  for (const s of stages) for (const k of s.skills) assert.ok(skills.has(k), `${s.id} references unknown skill ${k}`);
+  for (const s of stages) assert.ok(lanes.some(l => l.id === s.lane));
+  const {workflowMarkdown} = await import('./build-site.mjs');
+  assert.equal(readFileSync(join(repo, 'site/workflow.md'), 'utf8'), await workflowMarkdown());
+});

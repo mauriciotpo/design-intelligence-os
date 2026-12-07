@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow Explorer · BCA Design Intelligence OS</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/bca.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/explorer.css">
+</head>
+<body>
+  <header class="mast"><nav aria-label="Product">
+    <strong><img src="assets/bca.svg" width="48" alt="BCA">Design Intelligence OS</strong>
+    <a href="workflow.md" download>↓ Download AI workflow (.md)</a>
+  </nav></header>
+  <main>
+    <header class="map-heading"><div>
+      <h1>Workflow Explorer</h1>
+      <p>Dual-track agile with AI. Designers describe the moment ("comecei a discovery", "o PO mandou o PRD", "vou entregar pro dev") and the <code>bca-design</code> router runs the playbook. Open a stage to see what to say, what the AI does and who decides.</p>
+      <ul class="legend">
+        <li><span></span>Main flow</li>
+        <li><span class="dash"></span>Decision or loop</li>
+        <li>Every playbook ends with a work report</li>
+      </ul>
+    </div></header>
+    <div id="map-tools"></div>
+    <div id="map-viewport" tabindex="0" aria-label="Workflow map. Drag to pan, use + and − to zoom, Home to fit.">
+      <div id="map-world"><svg id="map-wires" aria-hidden="true"></svg></div>
+    </div>
+    <p class="map-help">Drag to pan · Ctrl/⌘ + scroll to zoom · Click a stage for details · Source: <code>site/assets/workflow.mjs</code> in design-intelligence-os</p>
+  </main>
+  <dialog id="stage-detail" class="stage-detail"></dialog>
+  <script type="module" src="assets/map.js"></script>
+</body>
+</html>
