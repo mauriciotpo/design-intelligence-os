@@ -20,6 +20,7 @@ BCA works in **dual-track agile**: discovery (innovate and decide) runs alongsid
 | **Delivery**: checking | "is this ready?", "feedback", "tá pronto?", "terminei o layout" | `design-check` |
 | **Delivery**: handing over | "hand over to dev", "vou entregar pro dev", "fechar a entrega" | `ship-to-dev` |
 | **Delivery**: build | "it's on staging", "subiu em staging", "vamos lançar", "lançou" | `verify-and-release` |
+| Source of truth | "update the source of truth", "coloca no SoT" (designer) · "revisar propostas do SoT", "new quarter page" (owner) | `sot-update` · `sot-review` |
 | **Post-release** | "how did it perform?", "resultados da release", "análise pós-lançamento" | `post-release` |
 | One focused job | a PRD, a sign-off, a decision, a benchmark, a study, a DS component, a video, a product question | `prd` · `design-sign-off` · `design-decision` · `benchmark` · `research-study` · `ds-contribution` · `stakeholder-video` · `product-context` |
 

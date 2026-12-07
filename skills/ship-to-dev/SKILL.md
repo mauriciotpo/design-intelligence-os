@@ -24,7 +24,7 @@ description: Delivery-track playbook (dual-track agile) for handing a BCA design
 
 **2b. Design-system reuse.** Run `skills/ds-contribution`. Every element is Reuse, Compose, Variant gap or New. Each gap gets a contribution doc for the DS team, linked in the handoff.
 
-**2c. Sign-off.** Run `skills/design-sign-off` to produce the sign-off post (status `🔁 Waiting Sign Off`). Build the handover once it is signed off, or earlier if the designer explicitly says to proceed in parallel. Record the decision in the work report.
+**2c. Sign-off.** Run `skills/design-sign-off` to produce the sign-off post (status `🔁 Waiting Sign Off`). This is the director's final approval, after the review meetings. Build the handover once it is signed off, or earlier if the designer explicitly says to proceed in parallel. Record the decision in the work report.
 
 **3. Build the handoff.** After a yes to write in Figma, `handoff-builder` runs `skills/figma-handoff` in **build** mode. It completes the feature's handover file (`<Feature> | Source of truth (Q<n>)`): Overview phase bands matching the PRD 07 rollout phases, Prototype, Components & Specs, Documentation links and Cover status.
 
@@ -32,7 +32,7 @@ description: Delivery-track playbook (dual-track agile) for handing a BCA design
 
 **5. Source of truth.**
 - Update `initiatives/<id>/brief.md`: track `delivery`, target `release` date, `flag` key, affected `pages`, and the handoff and PRD links. The website timeline app reads these fields.
-- Update the journey page in `context/product/journeys/` (To-Be, linked to the handoff).
+- Once signed off, run `skills/sot-update`. It prepares the master source-of-truth change as a Figma branch plus a hub PR, for the source-of-truth owner to review. **Never edit the master file directly.**
 - Record the decisions made during the project with `skills/design-decision`.
 - Close any GAPs answered.
 - Prepare one pull request to the hub, and open it after a yes.

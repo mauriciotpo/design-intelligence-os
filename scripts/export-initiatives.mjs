@@ -46,3 +46,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   writeFileSync(join(root, 'dist', 'initiatives.json'), JSON.stringify({generated: new Date().toISOString(), initiatives: items}, null, 2) + '\n');
   console.log(`Wrote dist/initiatives.json (${items.length} initiatives)`);
 }
+
+export const PROPOSAL_STATUSES = ['proposed', 'changes-requested', 'merged', 'rejected'];
+export function checkProposals(root) {
+  const errors = [];
+  const base = join(root, 'source-of-truth', 'proposals');
+  if (!existsSync(base)) return errors;
+  for (const quarter of readdirSync(base, {withFileTypes: true}).filter(e => e.isDirectory())) {
+    for (const name of readdirSync(join(base, quarter.name)).filter(n => n.endsWith('.md') && !n.startsWith('_'))) {
+      const where = `source-of-truth/proposals/${quarter.name}/${name}`;
+      const meta = frontmatter(readFileSync(join(base, quarter.name, name), 'utf8')) || {};
+      if (meta.initiative !== name.slice(0, -3)) errors.push(`${where}: initiative must equal the file name`);
+      if (meta.quarter !== quarter.name) errors.push(`${where}: quarter must equal the folder "${quarter.name}"`);
+      if (!['ADD', 'UPDATE', 'REMOVE', 'GO LIVE'].includes(meta.change)) errors.push(`${where}: change must be ADD, UPDATE, REMOVE or GO LIVE`);
+      if (!PROPOSAL_STATUSES.includes(meta.status)) errors.push(`${where}: status must be one of ${PROPOSAL_STATUSES.join(', ')}`);
+      if (['ADD', 'UPDATE'].includes(meta.change) && !/^\d{4}-\d{2}-\d{2}$/.test(meta.signed_off || '')) errors.push(`${where}: ADD/UPDATE need a signed_off date (director sign-off)`);
+    }
+  }
+  return errors;
+}

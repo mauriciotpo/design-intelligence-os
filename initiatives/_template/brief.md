@@ -16,7 +16,9 @@ figma:
 prd:
 handoff:
 prototype:
+monday:
 epic:
+sot:
 ---
 
 # <Title>

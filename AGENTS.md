@@ -39,6 +39,8 @@ Single jobs go straight to their skill:
 | Critique a screen or flow | `design-review` | Impeccable `critique`/`audit`, Jakub `better-interface`, Emil `apple-design` |
 | Write or review a PRD | `prd` | – |
 | Write the design sign-off post, track approval | `design-sign-off` | Figma `get_screenshot` for before/after |
+| Propose a change to the master source of truth (Figma branch plus PR) | `sot-update` | Figma `create_branch`, `figma-use` |
+| Review and merge source-of-truth proposals (owner only) | `sot-review` | – |
 | Audit or build the Figma handoff | `figma-handoff` | Figma plugin (`figma-use`, `figma-code-connect`) |
 | QA a build against the design | `design-qa` | Playwright CLI, Jakub `better-accessibility`, Impeccable `polish` |
 | Make a stakeholder video | `stakeholder-video` | HyperFrames, GSAP |
@@ -53,6 +55,7 @@ External skills are **allowed and encouraged** when installed. If one is missing
 - **Use SuperCharge first.** Reuse components, variants and semantic tokens from [DESIGN.md](DESIGN.md) before inventing anything. If something is missing, flag it as a DS gap. Do not quietly hand-roll it.
 - **Judge against three bars**, as defined in [context/benchmarks/](context/benchmarks/README.md): the quality bar (Apple, Uber), the pattern bar (Amazon, eBay, Zillow) and the competitive bar (AUTO1).
 - **Separate facts from guesses.** Mark anything not backed by data, research or an owner decision as *Assumption* or *Hypothesis*.
+- **The master source of truth changes only through proposals.** Never edit the master Figma file directly. Use `sot-update`, and the owner merges with `sot-review` ([standard](context/standards/source-of-truth.md)).
 - **Decisions are written down.** Any choice that someone may question later becomes a record in [context/decisions/](context/decisions/README.md).
 - **Always report major work.** Every playbook, skill run end to end, or phase change ends with the [work report](context/standards/work-report.md): skills used, what was done and why (citing the standard), outputs, assumptions, what needs a human, and the next moment. Small tweaks get one line.
 - **Write for busy people.** Lead with the answer, keep artefacts skimmable, and use English for anything shared (Portuguese is fine in chat).

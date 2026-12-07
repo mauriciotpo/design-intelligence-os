@@ -4,7 +4,7 @@ This mirrors the team's one-page PRD (source: the example PRD shared by the desi
 
 ```markdown
 # Product Requirements Document
-[EPIC link](<Azure DevOps work item>) | [Miro link](<miro>)                    Initiative status: Draft | In review | **Signed off**
+[EPIC link](<from the PO>) | [Miro link](<miro>)                    Initiative status: Draft | In review | **Signed off**
 
 | Initiative name | Author | Date created |
 |---|---|---|

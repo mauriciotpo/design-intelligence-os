@@ -16,7 +16,8 @@ description: Playbook for checking whether a BCA design (Figma frames, flow or p
    - `benchmark-researcher`: **only if** `context/benchmarks/` has no evidence for this journey stage.
 2. **Consolidate** into one report: verdict, score, Fix first / Improve next / Polish. Remove duplicates. SuperCharge and BCA rules win over generic advice.
 3. **Decisions**: if the critique reveals real trade-offs (not mistakes), frame them with `skills/design-decision` and ask the designer to choose. Record each choice made.
-4. **Offer to fix**: apply the fixes in Figma (with the Figma plugin's `figma-use`, after a yes), or leave them as a checklist.
+4. **Review meeting.** If a design review meeting is coming up, prepare a one-page pre-read: what changed since the last review, the score, the decisions needed (with options), and open questions. Afterwards, log the meeting's outcome as decisions and fixes.
+5. **Offer to fix**: apply the fixes in Figma (with the Figma plugin's `figma-use`, after a yes), or leave them as a checklist.
 
 ## Output
 ```
@@ -24,7 +25,7 @@ description: Playbook for checking whether a BCA design (Figma frames, flow or p
 Fix first … · Improve next … · Polish …
 Accessibility: pass/fail per item
 Decisions needed: …
-Next moment: when fixed, say "ship it to dev".
+Next moment: the next review meeting, or the sign-off when the director's feedback is resolved ("vou entregar pro dev").
 ```
 
 ## Work report

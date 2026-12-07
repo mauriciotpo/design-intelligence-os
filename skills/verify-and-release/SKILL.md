@@ -18,7 +18,8 @@ description: Playbook for when a BCA feature is built: QA the build against the 
 
 ## After release (when the user says it shipped)
 4. Set `track: released` and the real `release` date in `initiatives/<id>/brief.md`. If the website timeline app is used, flip the feature to `released` there too (see `initiatives/README.md`).
-5. Write a short As-Is note now, using `skills/release-learning` steps 1–3. The full analysis comes later, at the end of the measurement window, with `post-release`. Tell the user the date it is due.
+5. Run `skills/sot-update` with change **GO LIVE** (live screenshots replace the design frames in the quarter page, through the owner's review).
+6. Write a short As-Is note now, using `skills/release-learning` steps 1–3. The full analysis comes later, at the end of the measurement window, with `post-release`. Tell the user the date it is due.
 
 ## Output
 QA verdict (Pass / Pass with minors / Fail) with coverage, then, after shipping, the updated initiative and the post-release due date.
