@@ -24,6 +24,8 @@
 | Claim | A post-purchase dispute about a vehicle, filed and tracked in MyBCA | Q2: Claims **NEW** |
 | Vendor portal | Sellers' view of their vehicles, documents and process history | Q2: **NEW** |
 | VRN | Vehicle registration number | |
+| New Buyer Experience (NBE) | The new buyer web platform that legacy pages (for example Account Settings) are migrating into, on SuperCharge | From the sign-off example |
+| Design sign-off | Approval post for a design before handover. Status 🔁 Waiting Sign Off → ✅ Signed Off. The date appears as "Signed off at" in Figma | See `design-sign-off` |
 | White label | SuperCharge-based buyer and admin flows for partner brands (for example BYD) | |
 
 GAP: reserve price, fees per market, and the exact wording of the auction rules per market.

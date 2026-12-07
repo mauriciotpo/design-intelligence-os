@@ -49,3 +49,6 @@ Rules:
 - Every "Why" points to a real standard in this repository (a skill, DESIGN.md, a benchmark bar, a decision record), not to general taste.
 - Keep it skimmable: one line per step, with links instead of long explanations.
 - Offer to save the report as Markdown next to the project files when the user wants a record.
+
+## Team tools referenced in reports
+Epics and requirements live in **Azure DevOps**, planning in **Monday**, workshops in **Miro**, and designs in **Figma** (one `<Feature> | Source of truth (Q<n>)` file per feature). Link to them; don't copy their content.

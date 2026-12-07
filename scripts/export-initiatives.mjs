@@ -31,7 +31,7 @@ export function checkInitiatives(root) {
     if (item.id !== item.folder) errors.push(`${where}: id must equal the folder name "${item.folder}"`);
     if (!TRACKS.includes(item.track)) errors.push(`${where}: track must be one of ${TRACKS.join(', ')}`);
     if (item.quarter && !/^(FY)?\d{2,4}-Q[1-4]$/.test(item.quarter)) errors.push(`${where}: quarter must look like FY27-Q4`);
-    for (const key of ['start', 'decision_date', 'release']) {
+    for (const key of ['start', 'decision_date', 'signed_off', 'release']) {
       if (item[key] && !/^\d{4}-\d{2}-\d{2}$/.test(item[key])) errors.push(`${where}: ${key} must be YYYY-MM-DD`);
     }
     if (['delivery', 'released'].includes(item.track) && (!item.flag || !item.release)) errors.push(`${where}: delivery and released initiatives need flag and release (the timeline app depends on them)`);

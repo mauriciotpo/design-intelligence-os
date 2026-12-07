@@ -41,7 +41,8 @@ Read the [team guide](TEAM-GUIDE.md). In short:
 | `design-decision` | Choose between options with the three bars and scorecard, then record the decision |
 | `design-review` | Get a scored critique with prioritised, concrete fixes |
 | `prd` | Write or review a PRD in the standard template |
-| `figma-handoff` | Audit or build the standard handoff page in Figma |
+| `figma-handoff` | Audit or build the standard handover file in Figma (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover) |
+| `design-sign-off` | Write the sign-off post (context, goals, KPIs, before/after, flow, links) and track the approval |
 | `design-qa` | Check a build against the handoff, looping until blockers are fixed |
 | `stakeholder-video` | Produce a pitch or demo video following the BCA video standard |
 | `release-learning` | Feed what shipped and what we learned back into this repository |

@@ -22,7 +22,7 @@ Designers should not have to know skill names. Start every design request with t
 |---|---|---|
 | Discovery ("research this", "comecei um projeto", "hipótese") | `discovery` | `product-context`, `benchmark` ×3 in parallel, `research-study`, `hypothesis`, `design-decision`, then `prd` on persevere |
 | Delivery · checking ("tá pronto?") | `design-check` | `design-review`, accessibility, `benchmark`, `design-decision` |
-| Delivery · handing over ("vou entregar pro dev") | `ship-to-dev` | the checks above, `ds-contribution`, `figma-handoff`, prototype check, initiative and source-of-truth update, optional `stakeholder-video`, dev summary |
+| Delivery · handing over ("vou entregar pro dev") | `ship-to-dev` | the checks above, `ds-contribution`, `design-sign-off`, `figma-handoff`, prototype check, initiative and source-of-truth update, optional `stakeholder-video`, dev summary |
 | Delivery · build ("subiu em staging", "lançou") | `verify-and-release` | `design-qa` loop, accessibility, initiative marked released |
 | Post-release ("resultados da release") | `post-release` | KPI analysis against the hypotheses, `release-learning`, new ideas into discovery |
 
@@ -38,6 +38,7 @@ Single jobs go straight to their skill:
 | Choose between options, record a decision | `design-decision` | – |
 | Critique a screen or flow | `design-review` | Impeccable `critique`/`audit`, Jakub `better-interface`, Emil `apple-design` |
 | Write or review a PRD | `prd` | – |
+| Write the design sign-off post, track approval | `design-sign-off` | Figma `get_screenshot` for before/after |
 | Audit or build the Figma handoff | `figma-handoff` | Figma plugin (`figma-use`, `figma-code-connect`) |
 | QA a build against the design | `design-qa` | Playwright CLI, Jakub `better-accessibility`, Impeccable `polish` |
 | Make a stakeholder video | `stakeholder-video` | HyperFrames, GSAP |
