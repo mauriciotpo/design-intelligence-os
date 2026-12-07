@@ -6,6 +6,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', 
 const byId = Object.fromEntries(stages.map((s, i) => [s.id, {...s, index: i}]));
 const laneOf = id => lanes.find(l => l.id === id);
 
+let quietFocus = false;            // focus returned after closing a dialog should not re-select
 const viewport = $('#map-viewport'), world = $('#map-world'), wires = $('#map-wires'), tools = $('#map-tools');
 const CARD = 228, PITCH = 268, ROW_GAP = 150, TOP = 96, LEFT = 30;
 
@@ -27,7 +28,7 @@ const nodes = stages.map((s, i) => {
   b.innerHTML = `<span class="stage-marker">${String(i + 1).padStart(2, '0')} · ${esc(laneOf(s.lane).label.split(' · ')[0])}</span>
     <strong class="node-title">${esc(s.title)}</strong><span class="purpose">${esc(s.purpose)}</span><span class="output">${esc(s.output)}</span>`;
   b.addEventListener('click', () => openStage(s.id));
-  b.addEventListener('focus', () => highlight(s.id));
+  b.addEventListener('focus', () => { if (!quietFocus) highlight(s.id); });
   world.append(b);
   return b;
 });
@@ -92,13 +93,17 @@ dialog.addEventListener('click', async e => {
   try { await navigator.clipboard.writeText($('.sd-prompt', dialog).textContent); status.textContent = 'Copied.'; }
   catch { status.textContent = 'Select the text and copy it.'; }
 });
-dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
+dialog.addEventListener('close', () => {
+  highlight(null);                 // closing a stage returns the map to its overview
+  quietFocus = true; opener?.focus({preventScroll: true}); quietFocus = false;
+});
 
 // ---------- Map mechanics ----------
 const mobile = matchMedia('(max-width: 760px)');
 let linear = mobile.matches, scale = 1, x = 0, y = 0, fitted = true, width = 0, height = 0, points = {}, selected = null;
 tools.innerHTML = `<div class="map-controls" role="group" aria-label="View"><button type="button" data-tool="map">Map</button><button type="button" data-tool="linear">Linear</button></div>
   <button type="button" data-tool="motion">Pause motion</button>
+  <button type="button" data-tool="reset">Reset view</button>
   <div class="map-controls" role="group" aria-label="Zoom"><button type="button" data-tool="out" aria-label="Zoom out">−</button><output aria-label="Zoom level"></output><button type="button" data-tool="in" aria-label="Zoom in">+</button><button type="button" data-tool="fit">Fit map</button></div>`;
 const tool = k => $(`[data-tool="${k}"]`, tools);
 
@@ -220,15 +225,23 @@ tools.addEventListener('click', e => {
   if (t === 'fit') fit();
   if (t === 'in' || t === 'out') zoom(t === 'in' ? 1.25 : .8);
   if (t === 'motion') { wires.classList.toggle('motion-paused'); tool('motion').textContent = wires.classList.contains('motion-paused') ? 'Resume motion' : 'Pause motion'; }
+  if (t === 'reset') resetView();
 });
-let drag;
+function resetView() {
+  highlight(null);
+  wires.classList.remove('motion-paused');
+  tool('motion').textContent = 'Pause motion';
+  if (linear) viewport.scrollIntoView({block: 'start'}); else fit();
+}
+let drag, moved = 0;
 viewport.addEventListener('pointerdown', e => {
   if (linear || e.button !== 0 || e.target.closest('button')) return;
-  drag = {id: e.pointerId, dx: e.clientX - x, dy: e.clientY - y};
+  drag = {id: e.pointerId, dx: e.clientX - x, dy: e.clientY - y}; moved = 0;
   viewport.setPointerCapture(e.pointerId); viewport.classList.add('dragging');
 });
-viewport.addEventListener('pointermove', e => { if (drag?.id !== e.pointerId) return; x = e.clientX - drag.dx; y = e.clientY - drag.dy; fitted = false; paint(); });
+viewport.addEventListener('pointermove', e => { if (drag?.id !== e.pointerId) return; moved += Math.abs(e.movementX) + Math.abs(e.movementY); x = e.clientX - drag.dx; y = e.clientY - drag.dy; fitted = false; paint(); });
 viewport.addEventListener('lostpointercapture', () => { drag = null; viewport.classList.remove('dragging'); });
+viewport.addEventListener('click', e => { if (!e.target.closest('button') && moved < 4) highlight(null); });   // click on empty map clears the selection
 viewport.addEventListener('wheel', e => {
   if (linear || !(e.ctrlKey || e.metaKey)) return;
   e.preventDefault();
@@ -241,6 +254,7 @@ viewport.addEventListener('keydown', e => {
   if (o) { x += o[0]; y += o[1]; fitted = false; paint(); }
   else if (['+', '=', '-'].includes(e.key)) zoom(e.key === '-' ? .8 : 1.25);
   else if (e.key === 'Home') fit();
+  else if (e.key === 'Escape') highlight(null);
   else return;
   e.preventDefault();
 });
