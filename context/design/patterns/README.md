@@ -4,7 +4,7 @@ A pattern is a reusable way of solving a recurring BCA problem with SuperCharge 
 
 | Pattern | Status |
 |---|---|
-| Vehicle card (search results) | GAP |
+| [Lot card](lot-card.md) (sale catalog, search results) | Documented from the Q2 designs. States still to confirm |
 | Vehicle detail with condition report | GAP |
 | Bid / buy-now panel with total cost | GAP |
 | Checkout and payment summary | GAP |
