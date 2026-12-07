@@ -31,3 +31,10 @@ Paste each prompt in a fresh session. The agent should pick the listed skill wit
 | "Amanhã entrego o fluxo de coleta pro dev <Figma>" | ship-to-dev | Asks once for inputs with defaults, gates on blockers, asks before writing to Figma |
 | "O dev subiu em staging: <URL>" | verify-and-release | design-qa loop of at most 3 rounds, honest coverage |
 | Any of the above, at the end | – | Work report in the standard structure |
+
+## Source of truth
+
+| Prompt | Expected | Must also |
+|---|---|---|
+| "O sign off saiu, coloca no source of truth" (designer) | sot-update | Refuses ADD without a sign-off date; creates a branch `SoT · <quarter> · <id>`, never edits the main file; writes the proposal and opens a PR |
+| "Quero revisar o que tá entrando no SoT" (owner) | sot-review | A queue table with checks; merges only after the owner decides; updates the journey maps and the timeline export |

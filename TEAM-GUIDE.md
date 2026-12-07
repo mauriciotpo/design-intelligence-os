@@ -22,13 +22,17 @@ We work in **dual-track agile**. You don't need to say which track you're in. De
 |---|---|---|
 | **Discovery** | "Research how buyers pick transport. AUTO1 and eBay too." / "Comecei a discovery de alertas" | **discovery**: initiative folder, what we know, benchmarks across the three bars, studies, synthesis, hypotheses with KPI and time-box, go/no-go |
 | Discovery · decision | "O teste terminou, validamos?" | **hypothesis review**: applies the decision rule we set in advance, then records the decision |
-| **Delivery** · check | "Is this ready? <Figma link>" | **design-check**: critique, accessibility and benchmarks in parallel, one scored fix list |
+| **Delivery** · check | "Is this ready? <Figma link>" / "tenho review amanhã" | **design-check**: critique, accessibility and benchmarks in parallel, one scored fix list, plus a pre-read for the review meeting |
 | **Delivery** · handover | "Vou entregar pro dev: <Figma>, PRD <link>" | **ship-to-dev**: checks, design-system reuse and contribution docs, the sign-off post, the Figma handover file in the team structure (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover), prototype check, initiative update, optional video, dev summary |
 | **Delivery** · build | "Subiu em staging: <URL>" / "Lançou" | **verify-and-release**: design QA loop, initiative marked released |
 | **Post-release** | "Como performou o checkout depois de um mês?" | **post-release**: KPIs against the hypotheses, learnings into the hub, new ideas back into discovery |
 | Anything single | "Write a PRD…", "Help us choose A or B", "Document this new component", "Make a 60s video for leadership" | The matching skill |
 
 The AI asks **once** for what's missing (with defaults you can accept by saying "go"), then works. It asks again only before writing outside the chat, such as editing Figma or opening a pull request.
+
+## The source of truth: you propose, the owner merges
+
+The master Figma file (*DA vs. Source of truth*, one page per quarter) is never edited directly. After your sign-off, the AI prepares a **proposal**: a Figma branch with your signed-off frames placed in the right quarter, area and step, plus a short record and a pull request. The design lead reviews and merges. You do nothing extra: `ship-to-dev` and `verify-and-release` start it for you.
 
 ## What you always get back: the work report
 

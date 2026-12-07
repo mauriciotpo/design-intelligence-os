@@ -51,4 +51,4 @@ Rules:
 - Offer to save the report as Markdown next to the project files when the user wants a record.
 
 ## Team tools referenced in reports
-Epics and requirements live in **Azure DevOps**, planning in **Monday**, workshops in **Miro**, and designs in **Figma** (one `<Feature> | Source of truth (Q<n>)` file per feature). Link to them; don't copy their content.
+Design and POs plan and track in **Monday.com**. That is the design team's tool for status, tasks and sign-off tracking. Developers and POs keep epics in **Azure DevOps**: designers only paste the Epic link the PO provides. Workshops happen in **Miro**, and designs live in **Figma** (one `<Feature> | Source of truth (Q<n>)` file per feature). Link to them; don't copy their content.

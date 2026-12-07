@@ -42,6 +42,8 @@ Read the [team guide](TEAM-GUIDE.md). In short:
 | `design-review` | Get a scored critique with prioritised, concrete fixes |
 | `prd` | Write or review a PRD in the standard template |
 | `figma-handoff` | Audit or build the standard handover file in Figma (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover) |
+| `sot-update` | Propose a change to the master Figma source of truth (branch plus PR) |
+| `sot-review` | Owner: review the queue, then merge, update the journey maps and refresh the timeline export |
 | `design-sign-off` | Write the sign-off post (context, goals, KPIs, before/after, flow, links) and track the approval |
 | `design-qa` | Check a build against the handoff, looping until blockers are fixed |
 | `stakeholder-video` | Produce a pitch or demo video following the BCA video standard |
@@ -55,6 +57,7 @@ PRODUCT.md           one-page product summary
 DESIGN.md            SuperCharge tokens + rules (Google DESIGN.md format)
 TOOLKIT.md           curated external skills and connectors
 context/             product, design, benchmarks, decisions, standards, inbox
+source-of-truth/     queue of proposals to the master Figma source of truth
 initiatives/         one folder per opportunity: brief (track, quarter, flag), discovery, delivery
 skills/              router, playbooks and BCA skills (also linked from .claude/skills and .agents/skills)
 agents/              subagents for parallel checks (Claude Code)

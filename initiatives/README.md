@@ -33,7 +33,10 @@ Start one by copying `_template/`, or ask: *"start discovery for <opportunity>"*
 | `release` | Planned (or actual, once released) release date | `2027-04-15` |
 | `flag` | Feature-flag key, which must match the website timeline app and, if possible, the real flag | `buyer-web.saved-search-alerts` |
 | `pages` | Site routes or areas affected | `/search, /account/alerts` |
-| `figma` · `prd` · `handoff` · `prototype` · `epic` | Links (`epic` = Azure DevOps work item) | |
+| `figma` · `prd` · `handoff` · `prototype` | Links | |
+| `monday` | The design team's Monday item, which is where status is tracked | |
+| `epic` | Requirements link provided by the PO (Azure DevOps). Optional for design | |
+| `sot` | Source-of-truth state: `proposed`, `merged` or empty | `merged` |
 
 ## Contract with the website timeline app
 

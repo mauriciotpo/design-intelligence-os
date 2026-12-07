@@ -30,7 +30,7 @@ Source: the team's sign-off post *Account Settings Redesign [Design Sign-Off]*, 
 
 🔗 **Links**
 Figma file: [<file name>](<figma link>)
-Requirements: [Epic](<Azure DevOps work item link>)
+Requirements: [Epic](<link provided by the PO>)
 ```
 
 Status values: `🔁 Waiting Sign Off` · `✏️ Changes requested` · `✅ Signed Off`. GAP: confirm the last two match what the team uses.
@@ -39,4 +39,4 @@ Status values: `🔁 Waiting Sign Off` · `✏️ Changes requested` · `✅ Sig
 **Account Settings Redesign [Design Sign-Off]**: Account Settings moves into the New Buyer Experience on the current Design System.
 - KPIs are verifiable criteria: no regression, DS patterns applied consistently, accessibility maintained or improved.
 - Flow: *User accesses Account Settings → manages language, currency, notifications, or T&C history → changes saved using existing business rules and integrations*.
-- Links: the Figma file *User settings NBE | Source of truth (Q4)* and the Epic in Azure DevOps.
+- Links: the Figma file *User settings NBE | Source of truth (Q4)* and the Epic (provided by the PO).

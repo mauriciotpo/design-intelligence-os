@@ -94,3 +94,13 @@ test('initiative briefs are checked and exported for the timeline app', async ()
   assert.ok(errors.some(e => e.includes('quarter must look like')));
   assert.ok(errors.some(e => e.includes('need flag and release')));
 });
+
+test('source-of-truth proposals need a sign-off date for ADD/UPDATE', async () => {
+  const {checkProposals} = await import('./export-initiatives.mjs');
+  const root = copyRepo();
+  mkdirSync(join(root, 'source-of-truth/proposals/FY27-Q3'), {recursive: true});
+  writeFileSync(join(root, 'source-of-truth/proposals/FY27-Q3/free-text-search.md'), '---\ninitiative: free-text-search\nquarter: FY27-Q3\nchange: ADD\nstatus: proposed\n---\n');
+  assert.ok(checkProposals(root).some(e => e.includes('need a signed_off date')));
+  writeFileSync(join(root, 'source-of-truth/proposals/FY27-Q3/free-text-search.md'), '---\ninitiative: free-text-search\nquarter: FY27-Q3\nchange: ADD\nstatus: proposed\nsigned_off: 2026-11-20\n---\n');
+  assert.deepEqual(checkProposals(root), []);
+});
