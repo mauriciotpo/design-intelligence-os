@@ -17,6 +17,7 @@ BCA works in **dual-track agile**: discovery (innovate and decide) runs alongsid
 |---|---|---|
 | **Discovery** | "new opportunity", "research this", "competitor analysis", "comecei um projeto", "estudo", "hipótese" | `discovery` |
 | Discovery: decision time | "the test finished", "chegou o prazo da hipótese", "validamos?" | `hypothesis` (Review mode), then `design-decision` |
+| **Delivery**: starting from a PRD | "o PO mandou o PRD", "recebi o PRD", "cria as telas desse PRD", "tem informação suficiente?" | `prd-to-design` |
 | **Delivery**: checking | "is this ready?", "feedback", "tá pronto?", "terminei o layout" | `design-check` |
 | **Delivery**: handing over | "hand over to dev", "vou entregar pro dev", "fechar a entrega" | `ship-to-dev` |
 | **Delivery**: build | "it's on staging", "subiu em staging", "vamos lançar", "lançou" | `verify-and-release` |

@@ -21,6 +21,7 @@ Designers should not have to know skill names. Start every design request with t
 | Track · moment | Playbook | It orchestrates |
 |---|---|---|
 | Discovery ("research this", "comecei um projeto", "hipótese") | `discovery` | `product-context`, `benchmark` ×3 in parallel, `research-study`, `hypothesis`, `design-decision`, then `prd` on persevere |
+| Delivery · starting from a PRD ("o PO mandou o PRD") | `prd-to-design` | `prd` intake (readiness and questions back to the designer), journey and pattern context, FLOW draft, first-draft screens in Figma with SuperCharge in the handover structure, light `design-check` |
 | Delivery · checking ("tá pronto?") | `design-check` | `design-review`, accessibility, `benchmark`, `design-decision` |
 | Delivery · handing over ("vou entregar pro dev") | `ship-to-dev` | the checks above, `ds-contribution`, `design-sign-off`, `figma-handoff`, prototype check, initiative and source-of-truth update, optional `stakeholder-video`, dev summary |
 | Delivery · build ("subiu em staging", "lançou") | `verify-and-release` | `design-qa` loop, accessibility, initiative marked released |

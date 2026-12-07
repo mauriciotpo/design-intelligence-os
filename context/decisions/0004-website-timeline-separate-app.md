@@ -27,6 +27,9 @@ Proposed shape of the app (to be confirmed before building):
 ## Update 2026-12-07: the design source already behaves like a timeline
 The Figma file *DA vs. Source of truth* has one page per quarter snapshot (Q1 21-07-2026, Q2 14-09-2026, Q3 11-10-2026, Q3 proposals), with NEW, REMOVED and sign-off labels per step. The app should use these pages as its design reference: each NEW or REMOVED label becomes a flagged change in the replica, and each quarter page becomes a snapshot date. The Q2 maps are in `context/product/journeys/buyer-web-q2-2026.md` and `buyer-app-q2-2026.md`.
 
+## Update 2026-12-07: hosting and feed
+Hosting is **Vercel**. The connection is the timeline feed (`context/standards/timeline-feed.md`), published as a GitHub release asset on every merge to main, plus a Vercel deploy hook. The feed's `attention` list is how the owner learns that a new feature needs to reach the source of truth.
+
 ## Consequences
 - Delivery adds one step: keep `flag`, `release` and `pages` current in the brief, and implement the change in the replica.
 - Open questions: the hosting and access model, whether the released SuperCharge web package can be used, and who maintains the replica code (design engineering or front-end).

@@ -10,7 +10,7 @@ description: For the source-of-truth owner (design lead). Reviews the queue of s
 You assist the **source-of-truth owner**. You prepare everything, and they decide. Read `context/standards/source-of-truth.md`.
 
 ## 1. Build the queue
-List the open proposals: files in `source-of-truth/proposals/*/` with `status: proposed`, plus the matching open pull requests. Show one table, sorted by quarter and then area:
+Run `npm run feed` and start from its **attention** list. It names the initiatives signed off without a proposal (new features that still need to reach the source of truth), the released ones not yet marked live, and the proposals waiting for review. Then list the open proposals: files in `source-of-truth/proposals/*/` with `status: proposed`, plus the matching open pull requests. Show one table, sorted by quarter and then area:
 
 | Initiative | Quarter | Area · steps | Change | Signed off | Conflicts | Checks |
 |---|---|---|---|---|---|---|
