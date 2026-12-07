@@ -66,9 +66,14 @@ hooks/               SessionStart + prompt hooks that load the router automatica
 TEAM-GUIDE.md        how designers set up and use it
 releases/            one learning record per shipped release
 evals/               test prompts that keep skills honest
+site/                Workflow Explorer (static, deployed on Vercel with Root Directory = site)
 scripts/             setup.sh, build-bundle.mjs, validate.mjs, install-toolkit.sh
 .claude-plugin/      plugin + marketplace manifests
 ```
+
+## Workflow Explorer
+
+`site/` is the interactive map of the dual-track workflow. Edit `site/assets/workflow.mjs` when a playbook changes, then run `npm run site` to regenerate `site/workflow.md`. A test fails if the two drift apart.
 
 ## Contributing
 
