@@ -12,4 +12,4 @@ Everything an agent may need beyond `PRODUCT.md` and `DESIGN.md`. Read only what
 
 How knowledge grows: raw material goes into `inbox/`. The `product-context` skill turns it into short, linked pages here. Each release adds learnings through `release-learning`. Lines starting `GAP:` mark what we still don't know.
 
-Standards that apply to every output: [standards/work-report.md](standards/work-report.md) and [standards/source-of-truth.md](standards/source-of-truth.md).
+Standards that apply to every output: [standards/work-report.md](standards/work-report.md) , [standards/source-of-truth.md](standards/source-of-truth.md) and [standards/timeline-feed.md](standards/timeline-feed.md).

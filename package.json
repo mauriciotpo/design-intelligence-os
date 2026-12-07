@@ -12,6 +12,7 @@
     "toolkit": "bash scripts/install-toolkit.sh",
     "bundle": "node scripts/build-bundle.mjs",
     "setup": "bash scripts/setup.sh",
-    "initiatives": "node scripts/export-initiatives.mjs"
+    "initiatives": "node scripts/export-initiatives.mjs",
+    "feed": "node scripts/export-initiatives.mjs"
   }
 }

@@ -38,15 +38,15 @@ Start one by copying `_template/`, or ask: *"start discovery for <opportunity>"*
 | `epic` | Requirements link provided by the PO (Azure DevOps). Optional for design | |
 | `sot` | Source-of-truth state: `proposed`, `merged` or empty | `merged` |
 
-## Contract with the website timeline app
+## Contract with the website timeline app (Vercel)
 
 The quarter-by-quarter, end-to-end website view (feature flags, Gantt, time travel) is a **separate app**. See [decision 0004](../context/decisions/0004-website-timeline-separate-app.md). It reads this board through one file:
 
 ```
-npm run initiatives   # writes dist/initiatives.json from every brief.md
+npm run feed   # writes dist/timeline-feed.json (initiatives, flags, SoT proposals, attention)
 ```
 
-Each entry has the brief fields above. The app turns `flag` + `release` (+ `track`) into "which flags are on at date X". Keep `flag`, `release` and `pages` current during delivery: `ship-to-dev` and `verify-and-release` do this.
+The feed is published automatically on every merge to main. See [timeline-feed.md](../context/standards/timeline-feed.md). Each initiative carries the brief fields above. The app turns `flag` + `release` (+ `track`) into "which flags are on at date X". Keep `flag`, `release` and `pages` current during delivery: `ship-to-dev` and `verify-and-release` do this.
 
 ## Board
 

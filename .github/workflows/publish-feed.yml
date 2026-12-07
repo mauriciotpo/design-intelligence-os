@@ -1,0 +1,32 @@
+name: Publish timeline feed
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run feed
+      - name: Upload to the timeline-feed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view timeline-feed --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create timeline-feed --repo "$GITHUB_REPOSITORY" --title "Timeline feed" --notes "Latest feed for the website-timeline app. Updated on every push to main." --prerelease
+          gh release upload timeline-feed dist/timeline-feed.json --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Trigger the Vercel rebuild
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        if: env.HOOK != ''
+        run: curl -fsS -X POST "$HOOK" > /dev/null

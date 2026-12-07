@@ -24,6 +24,7 @@ Read the [team guide](TEAM-GUIDE.md). In short:
 |---|---|
 | `bca-design` | Entry point: recognises the track and moment and runs the right playbook or skill |
 | `discovery` | Discovery: research, competitors, studies, hypotheses with KPIs and a time-box, go/no-go |
+| `prd-to-design` | Delivery: a PRD arrives (often incomplete); check readiness, ask the right questions, generate first-draft screens with SuperCharge |
 | `design-check` | Delivery: checking a design |
 | `ship-to-dev` | Delivery: handing over, including design-system reuse and contributions |
 | `verify-and-release` | Delivery: build on staging, then shipped |

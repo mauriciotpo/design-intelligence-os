@@ -22,6 +22,7 @@ We work in **dual-track agile**. You don't need to say which track you're in. De
 |---|---|---|
 | **Discovery** | "Research how buyers pick transport. AUTO1 and eBay too." / "Comecei a discovery de alertas" | **discovery**: initiative folder, what we know, benchmarks across the three bars, studies, synthesis, hypotheses with KPI and time-box, go/no-go |
 | Discovery · decision | "O teste terminou, validamos?" | **hypothesis review**: applies the decision rule we set in advance, then records the decision |
+| **Delivery** · PRD arrives | "O PO mandou esse PRD" (attach or paste it) | **prd-to-design**: readiness check, questions back to you (with defaults), a message for the PO if needed, the flow, then first-draft screens in Figma with SuperCharge in the handover structure |
 | **Delivery** · check | "Is this ready? <Figma link>" / "tenho review amanhã" | **design-check**: critique, accessibility and benchmarks in parallel, one scored fix list, plus a pre-read for the review meeting |
 | **Delivery** · handover | "Vou entregar pro dev: <Figma>, PRD <link>" | **ship-to-dev**: checks, design-system reuse and contribution docs, the sign-off post, the Figma handover file in the team structure (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover), prototype check, initiative update, optional video, dev summary |
 | **Delivery** · build | "Subiu em staging: <URL>" / "Lançou" | **verify-and-release**: design QA loop, initiative marked released |

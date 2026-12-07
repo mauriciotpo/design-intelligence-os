@@ -1,6 +1,6 @@
 ---
 name: prd
-description: Write, complete or review a BCA PRD (product requirements document / feature spec) in the team's standard format, grounded in product context and the three benchmark bars. Use for "write a PRD", "spec this feature", "turn these notes into requirements", "review this PRD", "escreve um PRD", "documenta essa feature", "requisitos".
+description: Write, complete, review or intake (check a PO's PRD for readiness and gaps) a BCA PRD (product requirements document / feature spec) in the team's standard format, grounded in product context and the three benchmark bars. Use for "write a PRD", "spec this feature", "turn these notes into requirements", "review this PRD", "the PO sent a PRD", "o PO mandou o PRD", "tem informação suficiente?", "escreve um PRD", "documenta essa feature", "requisitos".
 ---
 
 # PRD
@@ -26,6 +26,13 @@ description: Write, complete or review a BCA PRD (product requirements document 
    - Is each market difference reflected in 06 or 07?
    - Does every open question have an owner?
 5. **Deliver** in the format the team uses: a Markdown file, or a doc if requested. Offer next steps: `design-decision` for open choices, then `figma-handoff` once designs exist.
+
+## Intake: a PRD received from a PO (often incomplete)
+1. Read whatever arrives (PDF, Monday item, doc, text) and map it onto the BCA template sections. Keep the PO's wording and tag the source of each part.
+2. Score each section with [references/prd-readiness.md](references/prd-readiness.md): ✅, 🟡 or 🔴.
+3. Ask the designer the questions in the 🔴/🟡/⚪ format, each with why it matters and a default. Offer a paste-ready message for the PO.
+4. Fill the gaps the designer approves with **Design proposals**, tagged *(Design proposal: confirm with PO)* and listed under 08 Open questions. Never present a proposal as a PO decision.
+5. Output the readiness table, the questions, and the normalised PRD in BCA format.
 
 ## Reviewing an existing PRD
 Score it against the self-check, list missing or empty sections (01–08), and propose concrete text for the top 5 gaps. Don't rewrite the whole document unless asked.

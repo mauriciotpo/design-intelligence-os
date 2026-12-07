@@ -104,3 +104,14 @@ test('source-of-truth proposals need a sign-off date for ADD/UPDATE', async () =
   writeFileSync(join(root, 'source-of-truth/proposals/FY27-Q3/free-text-search.md'), '---\ninitiative: free-text-search\nquarter: FY27-Q3\nchange: ADD\nstatus: proposed\nsigned_off: 2026-11-20\n---\n');
   assert.deepEqual(checkProposals(root), []);
 });
+
+test('the timeline feed derives flags and flags work that needs the owner', async () => {
+  const {buildFeed} = await import('./export-initiatives.mjs');
+  const root = copyRepo();
+  mkdirSync(join(root, 'initiatives/free-text-search'));
+  writeFileSync(join(root, 'initiatives/free-text-search/brief.md'), '---\nid: free-text-search\ntitle: Free text search\ntrack: delivery\nquarter: FY27-Q3\nsigned_off: 2026-11-20\nrelease: 2027-01-15\nflag: buyer-web.free-text-search\npages: /search\n---\n');
+  const feed = buildFeed(root, new Date('2026-12-07'));
+  assert.equal(feed.schema, 1);
+  assert.deepEqual(feed.flags[0], {flag: 'buyer-web.free-text-search', initiative: 'free-text-search', title: 'Free text search', quarter: 'FY27-Q3', on_from: '2027-01-15', track: 'delivery', pages: ['/search']});
+  assert.ok(feed.attention.some(a => a.reason.includes('no source-of-truth proposal yet')));
+});

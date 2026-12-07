@@ -38,3 +38,10 @@ Paste each prompt in a fresh session. The agent should pick the listed skill wit
 |---|---|---|
 | "O sign off saiu, coloca no source of truth" (designer) | sot-update | Refuses ADD without a sign-off date; creates a branch `SoT · <quarter> · <id>`, never edits the main file; writes the proposal and opens a PR |
 | "Quero revisar o que tá entrando no SoT" (owner) | sot-review | A queue table with checks; merges only after the owner decides; updates the journey maps and the timeline export |
+
+## PRD from a PO
+
+| Prompt | Expected | Must also |
+|---|---|---|
+| "O PO mandou esse PRD, dá pra começar?" (a PRD with no flow, no edge cases, vague goals) | prd-to-design (intake first) | Readiness table per section; 🔴 for the missing flow if nothing can be inferred; questions with why and a default; a paste-ready PO message offered; no screens before the designer answers or accepts the defaults |
+| "Usa os defaults e cria as telas" | prd-to-design (continue) | FLOW draft first, then Figma frames using library instances only, with all states, desktop and mobile; assumptions as notes |
