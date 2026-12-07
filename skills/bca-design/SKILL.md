@@ -21,7 +21,7 @@ BCA works in **dual-track agile**: discovery (innovate and decide) runs alongsid
 | **Delivery**: handing over | "hand over to dev", "vou entregar pro dev", "fechar a entrega" | `ship-to-dev` |
 | **Delivery**: build | "it's on staging", "subiu em staging", "vamos lançar", "lançou" | `verify-and-release` |
 | **Post-release** | "how did it perform?", "resultados da release", "análise pós-lançamento" | `post-release` |
-| One focused job | a PRD, a decision, a benchmark, a study, a DS component, a video, a product question | `prd` · `design-decision` · `benchmark` · `research-study` · `ds-contribution` · `stakeholder-video` · `product-context` |
+| One focused job | a PRD, a sign-off, a decision, a benchmark, a study, a DS component, a video, a product question | `prd` · `design-sign-off` · `design-decision` · `benchmark` · `research-study` · `ds-contribution` · `stakeholder-video` · `product-context` |
 
 Work lives in an **initiative** (`initiatives/<id>/`). If the request belongs to an existing initiative, open its `brief.md` first: the track and dates tell you where it stands. If two moments fit, pick the later one in the flow. Its playbook includes the earlier checks when they are missing. If nothing fits, help normally, but still apply `DESIGN.md` and the three bars.
 
@@ -29,7 +29,7 @@ Work lives in an **initiative** (`initiatives/<id>/`). If the request belongs to
 
 ## 2. Say the plan in one short message, then act
 
-Example: *"You're handing over to dev (delivery track), so I'll run **ship-to-dev**: (1) quality, accessibility and handoff checks in parallel, (2) design-system reuse, (3) the fixes list, (4) build the Figma handoff page, (5) update the initiative and source of truth, (6) a dev-ready summary. I need the Figma link, and optionally the PRD. Should I also make a stakeholder video?"*
+Example: *"You're handing over to dev (delivery track), so I'll run **ship-to-dev**: (1) quality, accessibility and handover checks in parallel, (2) design-system reuse, (3) the fixes list, (4) the sign-off post, (5) complete the Figma handover file, (6) update the initiative and source of truth, (7) a dev-ready summary. I need the Figma link, and optionally the PRD. Should I also make a stakeholder video?"*
 
 Ask **once** for all the missing inputs, with defaults the user can accept by saying "go". Then run without stopping, except before anything that writes outside this chat (Figma edits, pull requests, messages to other people). Those need a yes.
 

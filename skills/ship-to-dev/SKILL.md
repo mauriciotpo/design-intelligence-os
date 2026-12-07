@@ -1,6 +1,6 @@
 ---
 name: ship-to-dev
-description: Delivery-track playbook (dual-track agile) for handing a BCA design to engineering. Checks quality, accessibility and design-system reuse (documenting any new component for the DS team), fixes blockers, builds the standard Figma handoff page, syncs the PRD and the source of truth, optionally prepares a prototype link and a stakeholder video, and produces a dev-ready summary. Use when a designer says "hand over to dev", "ready for dev", "send to engineering", "vou entregar pro dev", "fechar a entrega", "preparar o handover".
+description: Delivery-track playbook (dual-track agile) for handing a BCA design to engineering. Checks quality, accessibility and design-system reuse (documenting any new component for the DS team), fixes blockers, prepares the design sign-off post, builds the standard Figma handoff page, syncs the PRD and the source of truth, optionally prepares a prototype link and a stakeholder video, and produces a dev-ready summary. Use when a designer says "hand over to dev", "ready for dev", "send to engineering", "vou entregar pro dev", "fechar a entrega", "preparar o handover".
 ---
 
 # Playbook: ship to dev
@@ -24,9 +24,11 @@ description: Delivery-track playbook (dual-track agile) for handing a BCA design
 
 **2b. Design-system reuse.** Run `skills/ds-contribution`. Every element is Reuse, Compose, Variant gap or New. Each gap gets a contribution doc for the DS team, linked in the handoff.
 
-**3. Build the handoff.** After a yes to write in Figma, `handoff-builder` runs `skills/figma-handoff` in **build** mode and creates the page `🚀 Handoff — <feature> — <release>`.
+**2c. Sign-off.** Run `skills/design-sign-off` to produce the sign-off post (status `🔁 Waiting Sign Off`). Build the handover once it is signed off, or earlier if the designer explicitly says to proceed in parallel. Record the decision in the work report.
 
-**4. Prototype.** Check that the Figma prototype covers the main path and the key error path, and link it on the handoff cover. If a coded prototype is requested, use `figma-design-to-code` (Figma plugin) or Jakub `build-design` in Claude Code.
+**3. Build the handoff.** After a yes to write in Figma, `handoff-builder` runs `skills/figma-handoff` in **build** mode. It completes the feature's handover file (`<Feature> | Source of truth (Q<n>)`): Overview phase bands matching the PRD 07 rollout phases, Prototype, Components & Specs, Documentation links and Cover status.
+
+**4. Prototype.** Check that the **Prototype** page covers, for desktop and mobile, the main path and each annotated scenario (no results, error, and so on). If a coded prototype is requested, use `figma-design-to-code` (Figma plugin) or Jakub `build-design` in Claude Code.
 
 **5. Source of truth.**
 - Update `initiatives/<id>/brief.md`: track `delivery`, target `release` date, `flag` key, affected `pages`, and the handoff and PRD links. The website timeline app reads these fields.
@@ -40,7 +42,7 @@ description: Delivery-track playbook (dual-track agile) for handing a BCA design
 **7. Dev-ready summary.** Paste-ready for Slack or Jira:
 ```
 <Feature> is ready for dev — <release>
-Handoff: <Figma page link> · PRD: <link> · Prototype: <link>
+Handover: <Figma file link> · PRD: <link> · Prototype: <link>
 Scope: 3 bullets · States covered: x/y · Breakpoints: 1440/768/360
 Accessibility notes: … · DS gaps raised: …
 Open questions (owner): …

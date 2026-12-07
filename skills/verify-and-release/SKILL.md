@@ -7,7 +7,7 @@ description: Playbook for when a BCA feature is built: QA the build against the 
 
 **Knowledge root**: the folder that contains `AGENTS.md` and `context/`. That is the repository root, or the plugin root when this skill was installed as a plugin. If you can't find it, ask the user for the path to their local clone of `design-intelligence-os`.
 
-**Inputs to ask for once**: the staging or preview URL, the Figma handoff page, the flows to cover [all in the handoff States matrix], and whether the feature has already shipped [no].
+**Inputs to ask for once**: the staging or preview URL, the Figma handover file, the flows to cover [all Overview columns of the handover file], and whether the feature has already shipped [no].
 
 ## Before release
 1. **Run in parallel** (subagents if available):

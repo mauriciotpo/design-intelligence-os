@@ -29,10 +29,11 @@ Start one by copying `_template/`, or ask: *"start discovery for <opportunity>"*
 | `markets` | Comma-separated | `UK, DE` |
 | `start` | Discovery start date | `2027-01-12` |
 | `decision_date` | Earliest hypothesis decision date | `2027-02-20` |
+| `signed_off` | Date the design sign-off was approved | `2027-03-02` |
 | `release` | Planned (or actual, once released) release date | `2027-04-15` |
 | `flag` | Feature-flag key, which must match the website timeline app and, if possible, the real flag | `buyer-web.saved-search-alerts` |
 | `pages` | Site routes or areas affected | `/search, /account/alerts` |
-| `figma` · `prd` · `handoff` · `prototype` | Links | |
+| `figma` · `prd` · `handoff` · `prototype` · `epic` | Links (`epic` = Azure DevOps work item) | |
 
 ## Contract with the website timeline app
 

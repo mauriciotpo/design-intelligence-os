@@ -1,6 +1,6 @@
 ---
 name: qa-inspector
-description: Design QA inspector for BCA builds. Give it a staging or preview URL, the Figma handoff page, the flows and states to cover, and the knowledge root path. It captures screens at 1440/768/360, compares them with Figma and returns ticket-ready findings. It changes code only if explicitly told it may.
+description: Design QA inspector for BCA builds. Give it a staging or preview URL, the Figma handover file, the flows and states to cover, and the knowledge root path. It captures screens at 1440/768/360, compares them with Figma and returns ticket-ready findings. It changes code only if explicitly told it may.
 color: red
 ---
 

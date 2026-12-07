@@ -35,7 +35,7 @@ Install everything with `scripts/install-toolkit.sh core` (plus `video` for vide
 
 | Connector | Why | Status |
 |---|---|---|
-| Figma MCP | Live tokens, components and frames. Writing handoff pages | Included in the Figma plugin |
+| Figma MCP | Live tokens, components and frames. Writing handover files | Included in the Figma plugin |
 | Storybook MCP (`@storybook/addon-mcp`) | Lets agents read the real SuperCharge components and docs | GAP: engineering must add the addon to SuperCharge Storybook |
 | Figma Code Connect | Agents get production component code from Figma frames | GAP: check with the DS team whether mappings exist |
 | Mobbin MCP | Real screens from Amazon, eBay, Zillow, Uber… for `benchmark` | Optional, needs a Mobbin account |

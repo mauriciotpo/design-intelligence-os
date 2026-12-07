@@ -1,64 +1,74 @@
-# PRD template (v1)
+# BCA PRD template
 
-> GAP: Replace or align this with BCA's current PRD template once it is in `context/inbox/`. Keep the section order stable so agents and people find things in the same place.
+This mirrors the team's one-page PRD (source: the example PRD shared by the design lead on 2026-12-07). **Keep the numbering, section names and order exactly.** People scan PRDs by position. Keep it to one page where possible: bullets, not paragraphs.
 
 ```markdown
-# <Feature name>
-| Owner (PM) | Designer | Eng lead | Status | Markets | Last updated |
-|---|---|---|---|---|---|
-| | | | Draft / In review / Approved | | |
+# Product Requirements Document
+[EPIC link](<Azure DevOps work item>) | [Miro link](<miro>)                    Initiative status: Draft | In review | **Signed off**
 
-## 1. Summary
-Three sentences: problem, solution, expected impact.
-
-## 2. Problem & evidence
-- Who has the problem, how often, and what it costs them.
-- Evidence: research, data, support tickets (links). Otherwise, `Hypothesis:`.
-
-## 3. Users & jobs
-Segment(s) and job-to-be-done: "When…, I want to…, so I can…".
-
-## 4. Goals, non-goals & success metrics
-| KPI | Definition | Baseline | Target | Owner | Window |
-|---|---|---|---|---|---|
-Non-goals: …
-
-## 5. Benchmarks (three bars)
-| Bar | Reference | Takeaway |
+| Initiative name | Author | Date created |
 |---|---|---|
-| Pattern | Amazon / eBay / Zillow | |
-| Competitive | AUTO1 | Behind / Parity / Ahead |
-| Quality | Apple / Uber | |
+| <name> (initiatives/<id>) | <name> | YYYY-MM-DD |
 
-## 6. Solution overview
-Flow summary and links to Figma. The main decisions, with links to `context/decisions/`.
+## 01 Overview
+**Problem statement & vision**
+<2–4 lines: the problem, who has it, why now, and what good looks like. Link the discovery synthesis.>
 
-## 7. Requirements
-| ID | User story | Acceptance criteria (Given/When/Then) | Business rules | Priority |
-|---|---|---|---|---|
-| R1 | As a … I want … so that … | | BR-… | Must |
-
-## 8. States & edge cases
-| Situation | Expected behaviour | Copy |
+## 02 Goals & success metrics
+| Key goals | Success metrics (KPIs) | Target |
 |---|---|---|
-| Loading | | |
-| Empty | | |
-| Error (network / validation / server) | | |
-| Partial data | | |
-| Permissions / account limits | | |
-| Concurrency (outbid, sold, expired) | | |
-| Long copy / German at 360px | | |
+| • <goal> | <metric: definition, source> | <target + time window> |
+| • <goal> | <metric> | <target> |
 
-## 9. Markets & localisation
-Differences per market: rules, legal copy, currency, taxes.
+## 03 Scope
+| ● In scope | ● Out of scope |
+|---|---|
+| • … | • … |
 
-## 10. Analytics
-Events, properties, and which KPI each one feeds.
+## 03 Users
+| For who | When the feature is used |
+|---|---|
+| • <segment> | <moment or trigger in their work> |
 
-## 11. Dependencies, risks & rollout
-Flags, phasing, migration, support enablement.
+## 04 Main user flow & important edge cases
+`Login` → `Search` → `Bid` → …   (one chip per flow point; mark ⚠️ where the important edge cases sit)
+Figma: <flow link>
 
-## 12. Open questions
-| Question | Owner | Due |
-|---|---|---|
+## 05 Requirements
+### <User flow point / page>
+- **P1** – <must have>
+- **P2** – <should have>
+- **P3** – <could have>
+### <User flow point / page>
+- **P1** – …
+
+## 06 Edge cases
+### <User flow point / page>
+- **P1** – <edge case → expected behaviour>
+- **P2** – …
+- **P3** – …
+
+## 07 Rollout strategy
+Incremental delivery phases for a safe market deployment.
+**Phase 1** <market / goal> ➡️ **Phase 2** <market / goal> ➡️ **Phase 3** <market / goal>
+
+## 08 Open questions / risks
+- ⚠️ <question or risk> (owner, due date)
 ```
+
+## How to fill it well (agent guidance, not printed)
+- **Section numbering** follows the original, including the two "03" sections (Scope and Users). Don't renumber them.
+- **P1 / P2 / P3** = must / should / could for that flow point. Assumption: confirm with the team the first time.
+- **Requirements and edge cases are grouped by flow point**, using the same names as the chips in 04 and the journey pages in `context/product/journeys/`.
+- **06 Edge cases must cover**, per flow point where relevant:
+  - loading, empty and error;
+  - logged out;
+  - concurrency (outbid, sold, sale ended, lot withdrawn);
+  - limits (credit, permissions);
+  - market differences;
+  - long German copy at 360px;
+  - accessibility.
+  Only the relevant ones get written down, but you must think through all of them.
+- **02 targets** come from `initiatives/<id>/discovery/hypotheses.md` when the initiative went through discovery. Unknown values are written `GAP:`, never invented.
+- **07 rollout**: one phase per market or goal, matching the `markets` field of the initiative brief.
+- Benchmarks, hypotheses and research don't get sections of their own: link them from 01 (and from 02 for the hypotheses).

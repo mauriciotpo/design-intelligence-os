@@ -8,6 +8,7 @@ journey: <surface-journey>
 markets: UK
 start: YYYY-MM-DD
 decision_date: YYYY-MM-DD
+signed_off: YYYY-MM-DD
 release: YYYY-MM-DD
 flag: <surface>.<initiative-id>
 pages: /path, /other-path
@@ -15,6 +16,7 @@ figma:
 prd:
 handoff:
 prototype:
+epic:
 ---
 
 # <Title>

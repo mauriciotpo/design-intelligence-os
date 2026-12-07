@@ -11,21 +11,23 @@ description: Write, complete or review a BCA PRD (product requirements document 
 
 1. **Gather inputs**: notes, a Slack thread, an existing doc, research. Read `PRODUCT.md`, the relevant journey in `context/product/journeys/`, `business-rules.md` and related `context/decisions/`.
 2. **Ask before drafting** only for what you can't infer and that changes the doc: the problem, target users, market(s), and success metric. Ask at most 4 questions. If the user wants a draft anyway, proceed and mark the gaps.
-3. **Draft** with the template:
-   - The problem comes with evidence. No evidence means `Hypothesis:`.
-   - KPIs come with definition, baseline, target, owner and window. Unknown values become `GAP:`, never invented.
-   - Requirements are user stories with acceptance criteria (Given/When/Then) and the business rules they depend on (BR-IDs).
-   - Fill the **Benchmarks** section with the three bars, using the `benchmark` skill if needed.
-   - Fill the **States & edge cases** table completely. That is where most PRDs fail.
+3. **Draft** with the template (the team's one-page format, sections 01–08):
+   - 01 states the problem with evidence. No evidence means `Hypothesis:`. Link the discovery synthesis and benchmarks.
+   - 02 KPIs have a definition and a target, taken from the initiative's hypotheses when they exist. Unknown values become `GAP:`, never invented.
+   - 04 names the flow points (Login → Search → Bid …) using the journey pages' names. Sections 05 and 06 are grouped by those same points.
+   - 05 requirements are written as testable statements with P1/P2/P3. Cite business rules (BR-IDs) where they apply.
+   - 06 edge cases: think through every category in the template guidance, and write down the relevant ones. That is where most PRDs fail.
+   - 07 rollout phases follow the initiative's markets.
 4. **Self-check** before handing over:
-   - Is every requirement testable?
+   - Are sections 01–08 present, in order, with the original numbering?
+   - Is every P1 testable?
    - Is every number sourced or marked?
-   - Are non-goals explicit?
-   - Is each market difference stated?
-   - Are open questions assigned an owner?
+   - Is out of scope explicit?
+   - Is each market difference reflected in 06 or 07?
+   - Does every open question have an owner?
 5. **Deliver** in the format the team uses: a Markdown file, or a doc if requested. Offer next steps: `design-decision` for open choices, then `figma-handoff` once designs exist.
 
 ## Reviewing an existing PRD
-Score it against the self-check, list missing sections from the template, and propose concrete text for the top 5 gaps. Don't rewrite the whole document unless asked.
+Score it against the self-check, list missing or empty sections (01–08), and propose concrete text for the top 5 gaps. Don't rewrite the whole document unless asked.
 
 End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).

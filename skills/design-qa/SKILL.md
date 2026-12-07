@@ -9,8 +9,8 @@ description: Verify that a built UI, staging page or prototype matches the appro
 
 ## Inputs (ask once if missing)
 - What to test: a URL (staging or local), branch or prototype.
-- The source of truth: the Figma handoff page (`🚀 Handoff — …`). Without one, use the frames the designer points to and note it.
-- The flows and states to cover, taken from the handoff's States matrix.
+- The source of truth: the feature's Figma handover file (`<Feature> | Source of truth (Q<n>)`), with its Overview columns and Prototype. Without one, use the frames the designer points to and note it.
+- The flows and states to cover, taken from the Overview columns (LOGGED IN, EDGE CASES, ERROR, LOADING/EMPTY).
 - Never type real credentials. If login is needed, the user signs in in the browser, or you use test accounts on test environments only.
 
 ## Loop (bounded: maximum 3 rounds)
@@ -24,6 +24,9 @@ description: Verify that a built UI, staging page or prototype matches the appro
    - If you may change the code (the user said so, and it is their branch), fix the Blockers and Majors, then go back to step 1.
    - Otherwise, write the findings as ticket-ready items (screenshot pair, expected vs actual, token or component, file or line if known).
 5. Stop when no Blockers or Majors remain, or after 3 rounds. Report honestly what remains.
+
+## Record in Figma (after a yes)
+Add a section dated today on the handover file's **QA – to be done** page: **Print screen** (build captures) on the left, **Designs** (matching frames) on the right, with one @devs note per finding. This mirrors the team's existing QA page.
 
 ## Report
 ```
