@@ -8,7 +8,7 @@ You need access to this GitHub repository. Then:
 
 | You use… | Do this | What you get |
 |---|---|---|
-| **Claude Code** (desktop app's Code tab or terminal), recommended | `git clone` this repo, then `bash scripts/setup.sh --with-toolkit` | Everything: playbooks, parallel subagents, automatic routing, Figma, video rendering |
+| **Claude Code** (desktop app's Code tab or terminal), recommended | `git clone` this repo, then `bash scripts/setup.sh`. Extra tools (Figma, Cinetic for video…) are installed by the AI itself when a job needs them: it explains and asks first. | Everything: playbooks, parallel subagents, automatic routing, Figma, video rendering |
 | **Claude app** (chat on web or desktop) | Download `bca-design.zip` (ask the repo owner, or run `npm run bundle`) and upload it in **Customize → Skills**. Also turn on the Figma connector. | Playbooks and knowledge, run step by step (no subagents, no local video rendering) |
 | **Codex / Cursor** | `bash scripts/setup.sh` | The same skill bundle and a global pointer so the agent uses it |
 

@@ -57,7 +57,7 @@ echo "   For the Claude app (web or desktop chat): upload $DIR/dist/bca-design.z
 echo "4/4 External toolkit"
 if [ "$WITH_TOOLKIT" = 1 ]; then bash scripts/install-toolkit.sh core; fi
 if [ "$WITH_VIDEO" = 1 ]; then bash scripts/install-toolkit.sh video; fi
-[ "$WITH_TOOLKIT$WITH_VIDEO" = "00" ] && echo "   Skipped. Re-run with --with-toolkit (and --with-video) to add Impeccable, Jakub, Emil, Figma, Playwright, HyperFrames."
+[ "$WITH_TOOLKIT$WITH_VIDEO" = "00" ] && echo "   Skipped. Your agent installs these when a job needs them (or re-run with --with-toolkit / --with-video)."
 
 echo
 echo "Done. Restart Claude Code / Codex, then just describe what you're doing, e.g. \"I'm handing this over to dev: <Figma link>\"."

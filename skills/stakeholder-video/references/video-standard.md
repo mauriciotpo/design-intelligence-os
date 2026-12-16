@@ -16,6 +16,8 @@ Write one line: who watches, what they should take away, and what happens next (
 | A step-by-step walkthrough | Walkthrough | as long as the flow needs |
 | Ambient, for Monday, Slack or a screen | Loop | 4–10 s |
 
+**Looking for a concept?** Browse [Lowkey](https://lowkey.so/), a gallery of product launch videos from startups and established companies, for hooks, demos, endings and briefs. Show the designer two or three relevant examples when the concept is open, and use them as references for timing and structure (Cinetic studies references this way). Take ideas, never copy a film, its artwork or its music.
+
 A requested length is kept: deepen the story instead of stretching it. Beyond about 90 s it is a screen recording, not a video.
 
 ## 2. What is always true at BCA

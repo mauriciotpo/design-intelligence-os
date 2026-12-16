@@ -15,9 +15,11 @@ Read [references/video-standard.md](references/video-standard.md) first. Cinetic
   1. The **Cinetic Remotion kit** (`cinetic` skill, Node 22+): its library of motion, UI pieces, grounds and licensed sounds.
   2. **HyperFrames** (HTML/CSS + GSAP), useful for pulling frames straight from Figma (`/figma`) or a live page.
   3. Any renderer Cinetic Studio supports.
-- **If nothing is installed**, or the machine can't render: still produce the storyboard and the assets list, apply the motion primer in the standard, give the one install command, and stop before rendering.
+- **You set these up, not the designer.** The designer only asked for a video. Follow `context/standards/tool-setup.md` with the `video` pack: run `bash scripts/doctor.sh video`; if anything is missing, explain in one plain message what you'll install and why, ask once, then run it with `--fix`. Read the installed skills from the `SKILL` paths it prints; no restart needed.
+- **If it can't be installed** (claude.ai chat, no package manager, or the designer says no): keep going with the storyboard, the assets list and the motion primer in the standard. Explain the next step in plain words, and stop before rendering.
 
 ## Steps
+0. **Setup (silent when ready).** Run the doctor while you ask for the brief, so the tools install during the conversation.
 1. **Brief.** Ask only what's missing, in one message:
    - the subject;
    - the audience;
@@ -25,7 +27,7 @@ Read [references/video-standard.md](references/video-standard.md) first. Cinetic
    - what should happen next;
    - the length, if they have one in mind;
    - the source material (Figma, prototype, build, research, data).
-   Anything not given follows Cinetic's defaults.
+   Anything not given follows Cinetic's defaults. If the designer has no idea for the concept yet, suggest looking at [Lowkey](https://lowkey.so/) (product launch videos) and offer two or three examples that fit.
 2. **Storyboard first.** Follow Cinetic's brief, story, concept and beats, or fill [references/storyboard-template.md](references/storyboard-template.md). Show it and **wait for approval** before building. This is the cheapest place to change the story.
 3. **Assets.**
    - UI: the exact Figma frames via the Figma MCP (`get_screenshot` at 2x), or the prototype or staging site captured with Playwright CLI.
