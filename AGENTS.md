@@ -49,7 +49,7 @@ Single jobs go straight to their skill:
 
 Subagents (Claude Code): `design-critic`, `accessibility-auditor`, `benchmark-researcher`, `handoff-builder` and `qa-inspector` run independent checks in parallel. Without subagents, run the same steps in sequence.
 
-External skills are **allowed and encouraged** when installed. If one is missing, use the fallback and say so. Never block work because a tool is absent.
+External skills are **allowed and encouraged**. Designers don't install tools: **you do**. When a skill needs external tools, follow [the tool-setup standard](context/standards/tool-setup.md): check with `scripts/doctor.sh`, explain in plain words, ask once, install, and use them in the same session. If something can't be installed, use the fallback and say so. Never block work because a tool is absent.
 
 ## Golden rules
 

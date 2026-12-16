@@ -2,7 +2,7 @@
 
 BCA skills (in `skills/`) hold *our* way of working. External packs add specialist craft. BCA skills **call** them when they are installed and fall back gracefully when they are not.
 
-Install everything with `scripts/install-toolkit.sh core` (plus `video` for video makers), or one pack at a time with the commands below. Most packs use the open Agent Skills format, so `npx skills add` installs them for Claude Code, Codex, Cursor, Copilot and others.
+**Designers don't need to install anything by hand.** The agent checks and installs what a job needs with `scripts/doctor.sh` ([tool-setup standard](context/standards/tool-setup.md)). To install everything up front instead, run `scripts/install-toolkit.sh core` (plus `video`), or one pack at a time with the commands below. Most packs use the open Agent Skills format, so `npx skills add` installs them for Claude Code, Codex, Cursor, Copilot and others.
 
 ## Core: everyone on the design team
 
@@ -22,6 +22,8 @@ Install everything with `scripts/install-toolkit.sh core` (plus `video` for vide
 | **HyperFrames** (HeyGen), alternative engine | HTML/CSS + GSAP compositions rendered to MP4, `/figma` and `/website-to-hyperframes` workflows | `npx skills add heygen-com/hyperframes` · needs Node.js 22+ and FFmpeg |
 | **GSAP skills** | Correct GSAP timelines and easing (HyperFrames uses GSAP) | `npx skills add greensock/gsap-skills` |
 | Remotion skills | General Remotion help next to the Cinetic kit | `npx skills add remotion-dev/skills` |
+
+Video inspiration: [Lowkey](https://lowkey.so/), a gallery of product launch videos (hooks, demos, calls to action) to take concepts from.
 
 ## Optional: install when the job calls for it
 
