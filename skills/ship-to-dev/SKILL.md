@@ -37,7 +37,7 @@ description: Delivery-track playbook (dual-track agile) for handing a BCA design
 - Close any GAPs answered.
 - Prepare one pull request to the hub, and open it after a yes.
 
-**6. Video (only if asked).** Run `skills/stakeholder-video`: storyboard first and approval before rendering. Rendering needs Claude Code with HyperFrames.
+**6. Video (only if asked).** Run `skills/stakeholder-video`: storyboard first and approval before rendering. Rendering needs Claude Code with Cinetic (or HyperFrames).
 
 **7. Dev-ready summary.** Paste-ready for Slack or Jira:
 ```
