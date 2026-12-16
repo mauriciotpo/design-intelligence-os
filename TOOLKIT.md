@@ -18,9 +18,10 @@ Install everything with `scripts/install-toolkit.sh core` (plus `video` for vide
 
 | Pack | What it unlocks | Install |
 |---|---|---|
-| **HyperFrames** (HeyGen), the default engine | HTML/CSS + GSAP compositions rendered to MP4, `/figma` and `/website-to-hyperframes` workflows | `npx skills add heygen-com/hyperframes` · needs Node.js 22+ and FFmpeg |
+| **Cinetic** (`Leonxlnx/cinetic`): `cinetic-studio`, the director, and `cinetic`, its Remotion kit | Leads every video: treatment, story, motion, sound, review scripts; the kit adds a motion and UI library with licensed sounds | `npx skills add Leonxlnx/cinetic` · Claude Code plugin: `/plugin marketplace add Leonxlnx/cinetic` then `/plugin install cinetic@cinetic` · needs Python 3.10+, FFmpeg, Node.js 22+ for the kit, and for the review tools `pip install numpy scipy skia-python uharfbuzz opencv-python-headless` |
+| **HyperFrames** (HeyGen), alternative engine | HTML/CSS + GSAP compositions rendered to MP4, `/figma` and `/website-to-hyperframes` workflows | `npx skills add heygen-com/hyperframes` · needs Node.js 22+ and FFmpeg |
 | **GSAP skills** | Correct GSAP timelines and easing (HyperFrames uses GSAP) | `npx skills add greensock/gsap-skills` |
-| Remotion (alternative) | React-based video, if a project already uses it | `npx skills add remotion-dev/skills` |
+| Remotion skills | General Remotion help next to the Cinetic kit | `npx skills add remotion-dev/skills` |
 
 ## Optional: install when the job calls for it
 
@@ -49,7 +50,7 @@ Anyone can try any skill (community, a colleague's, their own). The BCA playbook
 - **continuous-learning-v2** (everything-claude-code): hooks that auto-apply learned "instincts". Its security review flags that imported instincts can change behaviour automatically. Our learning loop goes through `release-learning` and pull requests instead.
 - **Jakub `afk`**: runs unattended. Revisit once the skills are stable and evaluated.
 - **GitHub spec-kit**: an engineering spec process, not a design one.
-- Animation and 3D libraries from the old inventory (Three.js, Lottie, Motion Canvas, Theatre.js, Matter.js and others): these are libraries, not skills. HyperFrames and GSAP cover our video needs.
+- Animation and 3D libraries from the old inventory (Three.js, Lottie, Motion Canvas, Theatre.js, Matter.js and others): these are libraries, not skills. Cinetic, HyperFrames and GSAP cover our video needs.
 
 GAP: The old inventory listed these without a source. Send the links and they will be reviewed: `anti-slop-design-skills`, `thinkui`, `anti-ui-slop (uizze)`, `ui-moments`, `promo-video-skill`, `saas-product-demo-video`, `video-editing-skills`, `self-improving-agent`, `agent-retro`, `token-optimization`, plus the reference sites `60fps`, `beui`, `godly`, `recent-design` and `wonderlist`.
 

@@ -47,7 +47,7 @@ Read the [team guide](TEAM-GUIDE.md). In short:
 | `sot-review` | Owner: review the queue, then merge, update the journey maps and refresh the timeline export |
 | `design-sign-off` | Write the sign-off post (context, goals, KPIs, before/after, flow, links) and track the approval |
 | `design-qa` | Check a build against the handoff, looping until blockers are fixed |
-| `stakeholder-video` | Produce a pitch or demo video following the BCA video standard |
+| `stakeholder-video` | Make any video (feature, concept, update, explainer, loop), directed by Cinetic and checked against the BCA video standard |
 | `release-learning` | Feed what shipped and what we learned back into this repository |
 
 ## Layout

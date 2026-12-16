@@ -1,17 +1,22 @@
-# Storyboard: <feature> for <audience>
+# Storyboard: <subject>
 
-- **Single message**:
-- **Decision we want**:
-- **Length / formats**: 60 s · 16:9 (+ 9:16?)
-- **Data**: real (source) / hypothesis
+Shown to the user for approval before building. With Cinetic installed, fill its `BRIEF.md` and `BEATS.md` instead and show those.
 
-| Beat | Time | Visual (scene from library) | On-screen text / caption | Asset needed (Figma node, URL, data) |
+- **Purpose** (one line):
+- **Audience**:
+- **What they should take away**:
+- **What happens next** (decision, awareness, feedback, excitement):
+- **Treatment and length** (standard §1):
+- **Formats**: 16:9 (+ 9:16 or 1:1 only if asked)
+- **Concept** (the form that tells this story, and why):
+- **Real or concept** (which screens exist, which are concept):
+
+| # | Time | What the viewer sees and what moves | Words on screen | Asset (Figma node, URL, data) |
 |---|---|---|---|---|
-| 1 Hook | 0–5 | Title card | | |
-| 2 Problem | 5–15 | Stat card | | |
-| 3 Before | 15–22 | UI walkthrough | | |
-| 4 After | 22–45 | UI walkthrough + focus zoom | | |
-| 5 Impact | 45–55 | KPI card | | |
-| 6 Ask | 55–60 | End card | | |
+| | | | | |
 
-**Presenter script (≤120 words):**
+Add as many rows as the story needs.
+
+**Poster frame** (the one image worth keeping):
+
+**Presenter script** (optional, ≤120 words):

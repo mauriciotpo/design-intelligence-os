@@ -44,7 +44,7 @@ Single jobs go straight to their skill:
 | Review and merge source-of-truth proposals (owner only) | `sot-review` | – |
 | Audit or build the Figma handoff | `figma-handoff` | Figma plugin (`figma-use`, `figma-code-connect`) |
 | QA a build against the design | `design-qa` | Playwright CLI, Jakub `better-accessibility`, Impeccable `polish` |
-| Make a stakeholder video | `stakeholder-video` | HyperFrames, GSAP |
+| Make any video (feature, concept, update, explainer, loop) | `stakeholder-video` | Cinetic (`cinetic-studio`, `cinetic`), HyperFrames |
 | Close a release, feed learnings back | `release-learning` | – |
 
 Subagents (Claude Code): `design-critic`, `accessibility-auditor`, `benchmark-researcher`, `handoff-builder` and `qa-inspector` run independent checks in parallel. Without subagents, run the same steps in sequence.

@@ -28,10 +28,12 @@ for tier in "$@"; do
       echo "  Impeccable: install from /plugin → Discover in Claude Code, or paste the setup prompt from impeccable.style."
       ;;
     video)
+      add Leonxlnx/cinetic
+      command -v python3 >/dev/null 2>&1 && python3 -m pip install --user -q numpy scipy skia-python uharfbuzz opencv-python-headless || echo "  Cinetic review tools need Python 3.10+: pip install numpy scipy skia-python uharfbuzz opencv-python-headless" >&2
       add heygen-com/hyperframes
       add greensock/gsap-skills
       command -v ffmpeg >/dev/null 2>&1 || echo "  FFmpeg not found. Install it (macOS: brew install ffmpeg) before rendering." >&2
-      node -e 'process.exit(+process.versions.node.split(".")[0] >= 22 ? 0 : 1)' || echo "  Node.js 22+ is required by HyperFrames." >&2
+      node -e 'process.exit(+process.versions.node.split(".")[0] >= 22 ? 0 : 1)' || echo "  Node.js 22+ is required by the Cinetic kit and HyperFrames." >&2
       ;;
     optional)
       add Leonxlnx/taste-skill --skill design-taste-frontend

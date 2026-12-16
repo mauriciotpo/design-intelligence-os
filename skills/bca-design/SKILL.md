@@ -39,7 +39,7 @@ Ask **once** for all the missing inputs, with defaults the user can accept by sa
 
 - **Parallel when possible.** If your tool has subagents (Claude Code: `design-critic`, `accessibility-auditor`, `benchmark-researcher`, `handoff-builder`, `qa-inspector`), dispatch independent checks at the same time. Give each subagent the inputs, the knowledge-root path and the exact output format. They don't see this conversation.
 - **No subagents** (claude.ai chat, some IDEs): do the same steps one after another. The result must be identical, just slower.
-- **External skills** (Impeccable, Jakub, Emil, Figma, Playwright, HyperFrames) are used when installed. When one is missing, use the fallback the playbook names, and list what was missing at the end.
+- **External skills** (Impeccable, Jakub, Emil, Figma, Playwright, Cinetic, HyperFrames) are used when installed. When one is missing, use the fallback the playbook names, and list what was missing at the end.
 - **One consolidated answer.** Merge the subagent outputs, remove duplicates, resolve conflicts (SuperCharge and BCA rules win over generic advice) and lead with what to do next.
 
 ## 4. Always finish with a work report

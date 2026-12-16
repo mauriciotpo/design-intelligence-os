@@ -27,7 +27,7 @@ We work in **dual-track agile**. You don't need to say which track you're in. De
 | **Delivery** · handover | "Vou entregar pro dev: <Figma>, PRD <link>" | **ship-to-dev**: checks, design-system reuse and contribution docs, the sign-off post, the Figma handover file in the team structure (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover), prototype check, initiative update, optional video, dev summary |
 | **Delivery** · build | "Subiu em staging: <URL>" / "Lançou" | **verify-and-release**: design QA loop, initiative marked released |
 | **Post-release** | "Como performou o checkout depois de um mês?" | **post-release**: KPIs against the hypotheses, learnings into the hub, new ideas back into discovery |
-| Anything single | "Write a PRD…", "Help us choose A or B", "Document this new component", "Make a 60s video for leadership" | The matching skill |
+| Anything single | "Write a PRD…", "Help us choose A or B", "Document this new component", "Make a video about this new concept" | The matching skill |
 
 The AI asks **once** for what's missing (with defaults you can accept by saying "go"), then works. It asks again only before writing outside the chat, such as editing Figma or opening a pull request.
 

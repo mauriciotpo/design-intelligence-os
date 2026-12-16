@@ -1,44 +1,38 @@
 ---
 name: stakeholder-video
-description: Produce a short promo, pitch or product-demo video (SaaS-style animated UI, captions, BCA look) to sell a feature or idea to stakeholders, always following BCA's video standard and storyboard. Use for "make a video", "demo video", "promo video", "animate this flow", "pitch video for stakeholders", "faz um vídeo", "vídeo para vender a ideia", "vídeo de demonstração".
+description: Make any BCA video (a feature or flow demo, a release update, a concept or new idea, a research or data explainer, a pitch, a loop) with real motion design, music and BCA branding, directed by Cinetic Studio and checked against the BCA video standard. Use for "make a video", "demo video", "promo video", "concept video", "animate this flow", "motion", "explainer", "vídeo", "faz um vídeo", "vídeo conceitual", "vídeo para vender a ideia", "vídeo de demonstração", "animação".
 ---
 
-# Stakeholder video
+# BCA video
 
-Every BCA video follows the same standard: [references/video-standard.md](references/video-standard.md) (format, structure, motion, typography, review). Read it first. Scenes come from [references/scene-library.md](references/scene-library.md).
+Read [references/video-standard.md](references/video-standard.md) first. Cinetic leads the craft; the standard adds only what is specific to BCA. There is no fixed structure: the form comes from the purpose.
 
 **Knowledge root**: the folder that contains `AGENTS.md` and `context/`. That is the repository root, or the plugin root when this skill was installed as a plugin. If you can't find it, ask the user for the path to their local clone of `design-intelligence-os`.
 
-## Engine
-- **Default: HyperFrames** (HTML/CSS + GSAP → MP4). Its skills are installed with `npx skills add heygen-com/hyperframes`. It needs Node.js 22+ and FFmpeg. Load its `hyperframes` skill before writing compositions. Use its `/figma` workflow to pull frames, or `/website-to-hyperframes` for a live page.
-- **Alternative: Remotion** (React), if the team already has a Remotion project. Install `remotion-dev/skills`.
-- If neither is installed, or the machine can't render (no Node 22 or FFmpeg), still produce the storyboard and the assets list. Tell the user the one command needed, and stop before rendering.
+## Tools
+- **Direction and review: Cinetic Studio** (`cinetic-studio`). Load it for every video. It decides the treatment, length, story, motion, sound and review, and works with any renderer. Install: `npx skills add Leonxlnx/cinetic --skill cinetic-studio`. Its review scripts need Python 3.10+ and FFmpeg.
+- **Engine**, in this order:
+  1. The **Cinetic Remotion kit** (`cinetic` skill, Node 22+): its library of motion, UI pieces, grounds and licensed sounds.
+  2. **HyperFrames** (HTML/CSS + GSAP), useful for pulling frames straight from Figma (`/figma`) or a live page.
+  3. Any renderer Cinetic Studio supports.
+- **If nothing is installed**, or the machine can't render: still produce the storyboard and the assets list, apply the motion primer in the standard, give the one install command, and stop before rendering.
 
 ## Steps
-
-1. **Brief (2 minutes).** Ask only what's missing:
-   - Audience (exec, product, sales).
-   - The single message ("Collection takes 1 click instead of 6").
-   - The decision you want from them.
-   - Length (default 60s).
-   - Real data or a hypothesis.
-2. **Storyboard first.** Fill [references/storyboard-template.md](references/storyboard-template.md) using the standard 6-beat structure. Show it to the user and **wait for approval** before building. This is the cheapest place to change the story.
-3. **Gather assets.**
-   - UI: export the exact Figma frames via the Figma MCP (`get_screenshot` at 2x), or capture the prototype or staging site with Playwright CLI at 1920×1080.
-   - Brand: colours and type from `DESIGN.md` (Roboto, `#0074DE` blue, slate text). Logo from the SuperCharge *Logos* page.
-   - Numbers: only from `PRODUCT.md` or a source the user gives. Anything else is captioned as "Expected" or "Hypothesis".
-4. **Build.** Create the project outside this repository (for example `~/bca-videos/YYYY-MM-<slug>/`) with the engine's init command. Compose each beat with scenes from the scene library, applying the motion rules in the standard.
-5. **Preview and self-review.** Render a low-res preview and check it against the review checklist in the standard: claims labelled, captions present, safe areas, timing, no off-brand motion. Fix, then render the final.
-6. **Deliver.** Provide:
-   - The 16:9 master MP4.
-   - Optional 1:1 and 9:16 cuts if asked.
-   - The storyboard.
-   - A one-paragraph script for whoever presents it.
-   Say where the files are.
-
-## Rules
-- Real UI only. Never invent features that aren't designed. Mark concepts as "Concept".
-- Captions always on: stakeholders watch muted.
-- No stock music with vocals, and no voice clones of real people. Voice-over only if the user provides or approves it.
+1. **Brief.** Ask only what's missing, in one message:
+   - the subject;
+   - the audience;
+   - the one thing they should take away;
+   - what should happen next;
+   - the length, if they have one in mind;
+   - the source material (Figma, prototype, build, research, data).
+   Anything not given follows Cinetic's defaults.
+2. **Storyboard first.** Follow Cinetic's brief, story, concept and beats, or fill [references/storyboard-template.md](references/storyboard-template.md). Show it and **wait for approval** before building. This is the cheapest place to change the story.
+3. **Assets.**
+   - UI: the exact Figma frames via the Figma MCP (`get_screenshot` at 2x), or the prototype or staging site captured with Playwright CLI.
+   - Brand: from `DESIGN.md` and the SuperCharge *Logos* page.
+   - Facts: from `PRODUCT.md`, the initiative or the user. Concepts are labelled.
+4. **Build.** Work outside this repository (for example `~/bca-videos/YYYY-MM-<slug>/`). Follow Cinetic's build loop: hardest moments first, look at frames after every section.
+5. **Review.** Run Cinetic's review, then the BCA checks in the standard. Fix, then render the final.
+6. **Deliver.** The MP4, the editable source path, the storyboard, `CREDITS.md`, and a presenter script if someone will present it. Say where the files are.
 
 End with the work report from `context/standards/work-report.md` when this skill was run end to end (skip it for small tweaks).
