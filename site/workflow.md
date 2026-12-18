@@ -84,7 +84,7 @@ Check readiness, ask what is missing.
 Flow first, then on-system screens.
 
 - **Say**: "Usa os defaults e cria as telas."
-- **AI does**: Drafts the FLOW card, then generates first-draft screens in Figma with SuperCharge library components: all states, desktop and mobile, in the handover structure.
+- **AI does**: Drafts the FLOW card, then generates first-draft screens in Figma with SuperCharge library components: all states, desktop and mobile, in the handover structure. It writes in your file or a branch, never in the master DS library.
 - **Skills**: `prd-to-design`, `ds-contribution` · external: Figma figma-use, figma-generate-design
 - **Human decision**: The designer owns every decision and iterates.
 - **Deliver**: Figma file <Feature> | Source of truth (Qn) with the Overview phase bands.
@@ -122,8 +122,8 @@ Final design approval to develop.
 Standard file, DS reuse, dev summary.
 
 - **Say**: "Vou entregar pro dev."
-- **AI does**: Audits or builds the handover file (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover), documents new components for the DS team, and writes a paste-ready summary for Monday.
-- **Skills**: `ship-to-dev`, `figma-handoff`, `ds-contribution` · subagents: handoff-builder · external: Figma plugin
+- **AI does**: Audits or builds the handover file (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover), documents new components for the DS team, writes a paste-ready summary for Monday and, if you want one, makes a stakeholder video.
+- **Skills**: `ship-to-dev`, `figma-handoff`, `ds-contribution`, `stakeholder-video` · subagents: handoff-builder · external: Figma plugin, Cinetic (video, optional)
 - **Human decision**: Designer walks devs through it.
 - **Deliver**: Handover file, DS contributions, dev summary.
 - **Advance when**: Devs start building.
@@ -161,7 +161,7 @@ Shipped: As-Is and go-live.
 Designer’s AI prepares the change.
 
 - **Say**: "Coloca no source of truth."
-- **AI does**: Creates a branch of the master Figma file (SoT · quarter · initiative), places the signed-off frames with labels, writes the proposal record and opens a PR. Never edits the master file.
+- **AI does**: Creates a branch of the master Figma file (SoT · quarter · initiative), places the signed-off frames with labels, writes the proposal record and opens a PR. It cannot edit the master file: a safety hook blocks any write there, so the change lives only in the branch.
 - **Skills**: `sot-update` · external: Figma create_branch
 - **Human decision**: None yet: waits for the owner.
 - **Deliver**: Branch, proposal record, PR.
@@ -175,7 +175,7 @@ One person decides what enters.
 - **Say**: "Quero revisar o que tá entrando no SoT."
 - **AI does**: Builds the queue from the feed’s attention list, checks sign-off, placement, frames, DS use and conflicts.
 - **Skills**: `sot-review`
-- **Human decision**: The design lead approves, requests changes or rejects.
+- **Human decision**: The design lead approves, requests changes or rejects. Only the lead merges into the master file.
 - **Deliver**: Merged branch; journey maps and initiatives updated.
 - **Advance when**: Approved.
 - **Go back when**: Changes requested → proposal.
@@ -192,3 +192,12 @@ Quarter pages and the Vercel timeline.
 - **Deliver**: Up-to-date master file and timeline.
 
 > Entry point: **PRD from a PO** → PRD intake
+
+## How it runs on your computer
+
+1. **Set up once**: Clone design-intelligence-os and run bash scripts/setup.sh. That is the only command a designer ever types.
+2. **Tools install themselves**: Before a job, the AI checks what it needs (Figma skills, Playwright, Cinetic for video, the virtual office), explains it in plain words, asks once and installs it.
+3. **Auto mode, with locks**: A safety check approves routine steps, so you are not clicking "approve" all day. Some things always stop for you: publishing to production, sending messages, deleting history. The master Figma files can only change through a branch.
+4. **Your virtual office**: When Claude Code starts, a pixel-art office opens at 127.0.0.1:3100 (Pixel Agents, only on your computer). The main Claude is the playbook you started; every subagent it sends to check, research or QA appears as another character, so you can see who is working, who is waiting for you and who has finished.
+5. **It checks itself**: Before saying it is done, the AI runs the knowledge-base checks and fixes what fails (up to three tries). Changes to the team’s rules wait for the design lead’s yes.
+6. **A report at the end**: Every playbook ends with a work report: skills used, what was done and why, outputs, assumptions, what needs you, and the next moment.

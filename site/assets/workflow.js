@@ -47,7 +47,7 @@ export const stages = [
    advance: 'No blocking gaps left.', back: null},
   {id: 'design', lane: 'delivery', col: 1, accent: '#63d7c9', title: 'Design', purpose: 'Flow first, then on-system screens.', output: 'Flow + first-draft screens',
    say: 'Usa os defaults e cria as telas.',
-   ai: 'Drafts the FLOW card, then generates first-draft screens in Figma with SuperCharge library components: all states, desktop and mobile, in the handover structure.',
+   ai: 'Drafts the FLOW card, then generates first-draft screens in Figma with SuperCharge library components: all states, desktop and mobile, in the handover structure. It writes in your file or a branch, never in the master DS library.',
    skills: ['prd-to-design', 'ds-contribution'], external: ['Figma figma-use', 'figma-generate-design'],
    human: 'The designer owns every decision and iterates.',
    deliver: 'Figma file <Feature> | Source of truth (Qn) with the Overview phase bands.',
@@ -68,8 +68,8 @@ export const stages = [
    advance: 'Signed off → handover, and a source-of-truth proposal.', back: 'Changes requested → back to Check.'},
   {id: 'handover', lane: 'delivery', col: 4, accent: '#73d8a5', title: 'Handover', purpose: 'Standard file, DS reuse, dev summary.', output: 'Handover file + dev summary',
    say: 'Vou entregar pro dev.',
-   ai: 'Audits or builds the handover file (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover), documents new components for the DS team, and writes a paste-ready summary for Monday.',
-   skills: ['ship-to-dev', 'figma-handoff', 'ds-contribution'], agents: ['handoff-builder'], external: ['Figma plugin'],
+   ai: 'Audits or builds the handover file (Overview phases, Prototype, Components & Specs, Documentation & QA, Cover), documents new components for the DS team, writes a paste-ready summary for Monday and, if you want one, makes a stakeholder video.',
+   skills: ['ship-to-dev', 'figma-handoff', 'ds-contribution', 'stakeholder-video'], agents: ['handoff-builder'], external: ['Figma plugin', 'Cinetic (video, optional)'],
    human: 'Designer walks devs through it.',
    deliver: 'Handover file, DS contributions, dev summary.',
    advance: 'Devs start building.', back: null},
@@ -97,7 +97,7 @@ export const stages = [
 
   {id: 'proposal', lane: 'sot', col: 3, accent: '#7fb0ff', title: 'SoT proposal', purpose: 'Designer’s AI prepares the change.', output: 'Figma branch + PR',
    say: 'Coloca no source of truth.',
-   ai: 'Creates a branch of the master Figma file (SoT · quarter · initiative), places the signed-off frames with labels, writes the proposal record and opens a PR. Never edits the master file.',
+   ai: 'Creates a branch of the master Figma file (SoT · quarter · initiative), places the signed-off frames with labels, writes the proposal record and opens a PR. It cannot edit the master file: a safety hook blocks any write there, so the change lives only in the branch.',
    skills: ['sot-update'], external: ['Figma create_branch'],
    human: 'None yet: waits for the owner.',
    deliver: 'Branch, proposal record, PR.',
@@ -106,7 +106,7 @@ export const stages = [
    say: 'Quero revisar o que tá entrando no SoT.',
    ai: 'Builds the queue from the feed’s attention list, checks sign-off, placement, frames, DS use and conflicts.',
    skills: ['sot-review'],
-   human: 'The design lead approves, requests changes or rejects.',
+   human: 'The design lead approves, requests changes or rejects. Only the lead merges into the master file.',
    deliver: 'Merged branch; journey maps and initiatives updated.',
    advance: 'Approved.', back: 'Changes requested → proposal.'},
   {id: 'timeline', lane: 'sot', col: 5, accent: '#86e0c0', title: 'Master SoT & timeline', purpose: 'Quarter pages and the Vercel timeline.', output: 'Timeline feed published',
@@ -131,3 +131,13 @@ export const edges = [
 ];
 
 export const entries = [{to: 'prd', label: 'PRD from a PO'}];
+
+// How it runs on each designer's computer. Shown under the map and in workflow.md.
+export const runtime = [
+  {title: 'Set up once', body: 'Clone design-intelligence-os and run bash scripts/setup.sh. That is the only command a designer ever types.'},
+  {title: 'Tools install themselves', body: 'Before a job, the AI checks what it needs (Figma skills, Playwright, Cinetic for video, the virtual office), explains it in plain words, asks once and installs it.'},
+  {title: 'Auto mode, with locks', body: 'A safety check approves routine steps, so you are not clicking "approve" all day. Some things always stop for you: publishing to production, sending messages, deleting history. The master Figma files can only change through a branch.'},
+  {title: 'Your virtual office', body: 'When Claude Code starts, a pixel-art office opens at 127.0.0.1:3100 (Pixel Agents, only on your computer). The main Claude is the playbook you started; every subagent it sends to check, research or QA appears as another character, so you can see who is working, who is waiting for you and who has finished.'},
+  {title: 'It checks itself', body: 'Before saying it is done, the AI runs the knowledge-base checks and fixes what fails (up to three tries). Changes to the team\u2019s rules wait for the design lead\u2019s yes.'},
+  {title: 'A report at the end', body: 'Every playbook ends with a work report: skills used, what was done and why, outputs, assumptions, what needs you, and the next moment.'},
+];
