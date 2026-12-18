@@ -5,13 +5,13 @@ What every designer's virtual office ([Pixel Agents](https://github.com/pixel-ag
 | File | What it is |
 |---|---|
 | `cast.json` | Each team member's look: clothes that fit their role, in their team colour. Names come from [team.json](../context/standards/team.json). |
-| `layout.json` | The rooms: Product, Engineering, Design, Lead desk (Morgan and Vance) and the Lounge, with a desk per person. |
+| `layout.json` | One open office with a zone per team: Product, Engineering, Design, Lead desk (Morgan and Vance) and the Lounge, each marked by a rug in the team colour, with a desk per person. |
 | `stand-ins/` | An asset pack: one desk per person that shows them sitting there while the seat is free, and a plain PC once a real agent sits down. |
 | `sprites/` | Each person's front-facing sprite, cut from the office's own preview. The stand-ins are built from these. |
 
 ## What the setup does, and what it leaves alone
 - **Cast:** replaces only characters with a team name. Characters you made yourself stay.
-- **Rooms:** replaces your layout only if it is still Pixel Agents' default or the BCA layout the setup wrote last time. If you changed it, it stays yours.
+- **Office layout:** replaces your layout only if it is still Pixel Agents' default or the BCA layout the setup wrote last time. If you changed it, it stays yours.
 - **Stand-ins:** links the pack and maps the BCA folder to the Lead desk, unless you chose another room.
 - The office reads new rooms and packs when it starts. On a running office, restart it or link the pack once in Settings → External assets.
 

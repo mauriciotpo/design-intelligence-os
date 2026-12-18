@@ -1,4 +1,4 @@
-# 0009 — The virtual office has team rooms, role looks and stand-ins
+# 0009 — The virtual office is open plan, with team zones, role looks and stand-ins
 
 - **Date**: 2026-12-18
 - **Status**: Proposed
@@ -17,7 +17,7 @@
 | D. Stand-ins: a desk piece that shows its person while the seat is free | One asset pack, no processes | Full office; the stand-in disappears when a real agent sits |
 
 ## Decision
-Option D. Pixel Agents (1.7) lets a furniture pack change its picture by whether its seat is taken (the same rule that lights the PCs). Each person gets a desk that shows them sitting there while it is free and a plain PC once an agent takes the seat. The rooms follow `team.json`: Product, Engineering, Design, Lead desk (Morgan and Vance), plus the Lounge. Each person has a look that fits their role and keeps their team colour. Everything lives in [office/](../../office/README.md) and is installed by `scripts/office-cast.mjs`.
+Option D. Pixel Agents (1.7) lets a furniture pack change its picture by whether its seat is taken (the same rule that lights the PCs). Each person gets a desk that shows them sitting there while it is free and a plain PC once an agent takes the seat. The office is one open space with a zone per team from `team.json`: Product, Engineering, Design, Lead desk (Morgan and Vance), plus the Lounge, each marked by a rug in the team colour. Each person has a look that fits their role and keeps their team colour. Everything lives in [office/](../../office/README.md) and is installed by `scripts/office-cast.mjs`.
 
 ## Consequences
 - The office is never empty, at no cost: nothing runs.

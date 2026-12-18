@@ -224,4 +224,5 @@ test('virtual office stand-ins: one desk per member, free shows them, taken show
   const m = manifestFor(team[0]);
   assert.equal(m.interactive.agentUse, 'workstation');
   assert.deepEqual(m.interactive.states, [{ state: 'taken', when: ['agentSeated'] }]);
+  assert.deepEqual(m.members.map(a => a.state), ['off', 'taken'], 'the free picture needs a named state or the office never swaps it');
 });

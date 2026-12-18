@@ -37,7 +37,7 @@ When you start Claude Code, a small pixel-art office opens in your browser (the 
 
 **You can also work from the office.** Press **+**, pick the *BCA Design Intelligence* folder, and Morgan sits down at a desk with a chat (a Claude Code terminal, using your own Claude plan). Talk to Morgan exactly as you would in the Code tab: the same team, skills, rules and locks apply, and the leads report back there. When Morgan brings in Gray or Harper, a helper appears next to Morgan, labelled with the task, and leaves when it is done.
 
-**The office is never empty.** Each team has its room (Product, Engineering, Design, and the Lead desk for Morgan and Vance), and every person sits at their own desk as a stand-in, dressed for their role. A stand-in is part of the furniture: it doesn't move, and it disappears the moment a real agent takes that seat. How it works and how to change a look: [office/README.md](office/README.md).
+**The office is never empty.** It is one open office with a zone per team (Product, Engineering, Design, and the Lead desk for Morgan and Vance), marked by a rug in the team's colour, and every person sits at their own desk as a stand-in, dressed for their role. A stand-in is part of the furniture: it doesn't move, and it disappears the moment a real agent takes that seat. How it works and how to change a look: [office/README.md](office/README.md).
 
 It runs only on your computer and shows only your own sessions. The office link carries a private token: don't share it, since it lets whoever has it work in your folder. For more precise status, open the office's Settings and turn on its Claude hooks (optional). To switch it off, start Claude Code with `BCA_OFFICE=0`.
 

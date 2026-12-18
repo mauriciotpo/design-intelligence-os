@@ -43,7 +43,8 @@ export function manifestFor(member) {
       ] },
       states: [{ state: 'taken', when: ['agentSeated'] }],
     },
-    members: [asset('FREE', 'free.png'), asset('TAKEN', 'taken.png', 'taken')],
+    // Every picture needs a named state: Pixel Agents swaps only from a piece that has one.
+    members: [asset('FREE', 'free.png', 'off'), asset('TAKEN', 'taken.png', 'taken')],
   };
 }
 
