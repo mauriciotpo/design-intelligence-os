@@ -14,3 +14,4 @@ Agents read this folder before proposing something the team may already have set
 | [0006](0006-cinetic-leads-video.md) | Cinetic leads the craft of every BCA video; the BCA standard keeps only what is ours | 2026-12-16 | Accepted |
 | [0007](0007-enforce-rules-not-just-write-them.md) | Enforce the important rules with hooks, deny rules, CI and an owner gate instead of only writing them | 2026-12-18 | Accepted |
 | [0008](0008-one-named-ai-team.md) | Every designer leads the same named AI team, with leads who review before the designer sees the work | 2026-12-18 | Accepted |
+| [0009](0009-office-rooms-and-stand-ins.md) | The virtual office is open plan, with team zones, role looks and stand-ins that hold each desk until a real agent sits | 2026-12-18 | Proposed |

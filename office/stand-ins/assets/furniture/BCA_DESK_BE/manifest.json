@@ -1,0 +1,57 @@
+{
+  "id": "BCA_DESK_BE",
+  "name": "Rowan's desk",
+  "category": "electronics",
+  "type": "group",
+  "groupType": "state",
+  "orientation": "back",
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": true,
+  "backgroundTiles": 4,
+  "interactive": {
+    "agentUse": "workstation",
+    "label": {
+      "name": "Rowan's desk",
+      "lines": [
+        {
+          "when": "agentSeated",
+          "text": "{agent} works here"
+        },
+        {
+          "when": "free",
+          "text": "Rowan (Back-end developer) is waiting for work"
+        }
+      ]
+    },
+    "states": [
+      {
+        "state": "taken",
+        "when": [
+          "agentSeated"
+        ]
+      }
+    ]
+  },
+  "members": [
+    {
+      "type": "asset",
+      "id": "BCA_DESK_BE_FREE",
+      "file": "free.png",
+      "width": 16,
+      "height": 80,
+      "footprintW": 1,
+      "footprintH": 5,
+      "state": "off"
+    },
+    {
+      "type": "asset",
+      "id": "BCA_DESK_BE_TAKEN",
+      "file": "taken.png",
+      "width": 16,
+      "height": 80,
+      "footprintW": 1,
+      "footprintH": 5,
+      "state": "taken"
+    }
+  ]
+}
