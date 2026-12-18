@@ -1,4 +1,4 @@
-import {lanes, stages, edges, entries} from './workflow.js';
+import {lanes, stages, edges, entries, runtime} from './workflow.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const ns = 'http://www.w3.org/2000/svg';
@@ -72,7 +72,7 @@ function openStage(id) {
       <details class="sd-section" open><summary>What does the AI do?</summary><div class="sd-answer">
         <p>${esc(s.ai)}</p>
         <dl><div class="sd-field"><dt>BCA skills</dt><dd>${list(skillLinks, true)}</dd></div>
-        ${s.agents ? `<div class="sd-field"><dt>Subagents</dt><dd>${list(s.agents)}</dd></div>` : ''}
+        ${s.agents ? `<div class="sd-field"><dt>Subagents</dt><dd>${list(s.agents)}<p class="sd-note">In your virtual office they appear as extra characters next to the main Claude.</p></dd></div>` : ''}
         ${s.external ? `<div class="sd-field"><dt>External skills</dt><dd>${list(s.external)}</dd></div>` : ''}</dl>
         <p class="sd-note">Ends with a work report: skills used, what was done and why, what needs you.</p>
       </div></details>
@@ -264,3 +264,7 @@ setMode(linear);
 document.fonts.ready.then(layout);
 const hash = location.hash.slice(1);
 if (byId[hash]) openStage(hash);
+
+// "How it runs on your computer" cards under the map.
+const howTo = document.getElementById('how-it-runs');
+if (howTo) howTo.innerHTML = `<h2>How it runs on your computer</h2><ol class="run-cards">${runtime.map((r, i) => `<li><span class="run-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(r.title)}</h3><p>${esc(r.body)}</p></li>`).join('')}</ol>`;

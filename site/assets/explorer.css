@@ -110,3 +110,11 @@ dialog.stage-detail[open] { display: flex; flex-direction: column; }
 code { font-family: ui-monospace, monospace; font-size: .9em; }
 @media (max-width: 640px) { .map-heading { display: block; } .sd-field { grid-template-columns: 1fr; gap: .1rem; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+#how-it-runs { margin: 1.5rem 0 .5rem; }
+#how-it-runs h2 { font-size: 1.25rem; letter-spacing: -.02em; font-weight: 600; margin: 0 0 .75rem; }
+.run-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .75rem; }
+.run-cards li { background: #141c25; border: 1px solid #39414d; border-radius: 10px; padding: 1rem 1.1rem; }
+.run-cards h3 { margin: .25rem 0 .4rem; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+.run-cards p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.run-n { font: 600 .75rem/1 ui-monospace, monospace; color: #85b5ff; }

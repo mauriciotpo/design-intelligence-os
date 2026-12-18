@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 export async function workflowMarkdown() {
-  const {lanes, stages, edges, entries} = await import(pathToFileURL(join(root, 'site/assets/workflow.js')).href);
+  const {lanes, stages, edges, entries, runtime = []} = await import(pathToFileURL(join(root, 'site/assets/workflow.js')).href);
   const title = id => stages.find(s => s.id === id).title;
   const out = ['# BCA design workflow (AI-native, dual-track)', '',
     'Generated from `site/assets/workflow.js`. Describe the moment to your AI; the `bca-design` router picks the playbook. Every playbook ends with a work report.', ''];
@@ -27,6 +27,11 @@ export async function workflowMarkdown() {
     }
   }
   for (const e of entries) out.push(`> Entry point: **${e.label}** → ${title(e.to)}`, '');
+  if (runtime.length) {
+    out.push('## How it runs on your computer', '');
+    runtime.forEach((r, i) => out.push(`${i + 1}. **${r.title}**: ${r.body}`));
+    out.push('');
+  }
   return out.join('\n');
 }
 
