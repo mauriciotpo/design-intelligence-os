@@ -14,6 +14,7 @@ POs' PRDs often arrive incomplete: no flows, vague goals, missing edge cases. De
 | 06 Edge cases | The categories that apply are covered | Missing (common) | The checklist: loading, empty, error (API vs network), logged out, concurrency (outbid, sold, ended), permissions/limits, markets, German at 360px, accessibility |
 | 07 Rollout | Phases by market or goal | Missing | Phases matching the markets in the initiative brief |
 | 08 Open questions | Owners assigned | – | Every question from this check that the PO must answer |
+| AI behaviour (AI features only) | What it does, the fallback, data/consent and a trust KPI are stated | Missing entirely, "the AI will figure it out", no fallback | A draft from `context/benchmarks/ai-feature-lens.md`; consent and compliance stay `GAP:` |
 
 **Scores**:
 - ✅ **Ready**: design can proceed.

@@ -13,6 +13,7 @@ How to combine them:
 2. **Check the competitive bar.** If AUTO1 does it better today, we close that gap first. If we already beat AUTO1, protect the advantage.
 3. **Polish to the quality bar.** Ask how Apple would make it clearer and how Uber would make the status unmistakable.
 4. Score the result with the [scorecard](scorecard.md).
+5. **If the feature has AI behaviour**, also apply the [AI feature lens](ai-feature-lens.md).
 
 Pages:
 - [quality-bar.md](quality-bar.md): what "Apple / Uber level" means as concrete checks.

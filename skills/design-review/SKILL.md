@@ -34,6 +34,7 @@ Their findings are input. **You** consolidate them against BCA's bars and SuperC
 - **States**: loading, empty, error, success, disabled, partial data, long German copy at 360px.
 - **Pattern bar**: does it use the convention from `pattern-bar.md` for this stage? If not, is there a reason?
 - **Competitive bar**: compare with the AUTO1 row in `competitive-bar.md`, if it has evidence.
+- **AI feature lens** (only when the feature has AI behaviour: predicting, recommending, ranking, generating or deciding): score the seven questions in `context/benchmarks/ai-feature-lens.md` as ✅ / 🟡 / 🔴. A 🔴 on *Explain*, *Control & fallback* or *Consent & privacy* means the verdict can't be Ready.
 
 ## 4. Report
 
