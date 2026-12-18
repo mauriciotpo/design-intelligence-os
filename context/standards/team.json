@@ -1,0 +1,290 @@
+{
+  "why": "One team for every designer: the same names, roles, colours and initials everywhere (chat, virtual office, Workflow Explorer). Change it only through a pull request.",
+  "humans": [
+    "the designer (leads the team)",
+    "design director (sign-off)",
+    "source-of-truth owner (merges the masters)"
+  ],
+  "team": [
+    {
+      "id": "lead",
+      "name": "Avery",
+      "role": "Team lead",
+      "team": "Lead desk",
+      "reports_to": "the designer",
+      "agent": "(main chat)",
+      "status": "today",
+      "colour": "#0074DE",
+      "initials": "TL",
+      "does": "Hears the moment, picks the playbook, brings in the right specialists, keeps the work moving and writes the work report.",
+      "skills": [
+        "bca-design"
+      ],
+      "stages": "Every stage",
+      "ask": "Avery, comecei um projeto novo."
+    },
+    {
+      "id": "sec",
+      "name": "Jordan",
+      "role": "Security engineer",
+      "team": "Security",
+      "reports_to": "Avery",
+      "agent": "(hooks, deny rules, auto mode)",
+      "status": "today",
+      "colour": "#f3c56d",
+      "initials": "SE",
+      "does": "Checks every action: blocks writes to the master files and risky commands, and reviews changes to the team's rules.",
+      "skills": [],
+      "stages": "Every stage",
+      "ask": "Always on; you don't call Jordan."
+    },
+    {
+      "id": "dlead",
+      "name": "Harper",
+      "role": "Design lead",
+      "team": "Design",
+      "reports_to": "Avery",
+      "agent": "design-lead",
+      "status": "new",
+      "colour": "#7b8cff",
+      "initials": "DL",
+      "does": "Leads the design team: hands out the work and reviews everything the team produces against BCA's bars before it reaches Avery. Never reviews work it made.",
+      "skills": [
+        "design-check",
+        "design-review",
+        "design-decision"
+      ],
+      "stages": "Every design stage, Check & review",
+      "ask": "Harper, revisa isso antes de me mostrar."
+    },
+    {
+      "id": "ux",
+      "name": "Quinn",
+      "role": "UX designer",
+      "team": "Design",
+      "reports_to": "Harper",
+      "agent": "ux-designer",
+      "status": "new",
+      "colour": "#3d8bd9",
+      "initials": "UX",
+      "does": "Turns the PRD into the flow (steps, states, edge cases) and checks accessibility: contrast, focus, keyboard, German at 360px.",
+      "skills": [
+        "prd-to-design",
+        "design-review"
+      ],
+      "stages": "PRD intake, Design, Build & design QA",
+      "ask": "Quinn, desenha o fluxo com os estados de erro."
+    },
+    {
+      "id": "ui",
+      "name": "Skylar",
+      "role": "UI designer",
+      "team": "Design",
+      "reports_to": "Harper",
+      "agent": "ui-designer",
+      "status": "new",
+      "colour": "#5aa0ff",
+      "initials": "UI",
+      "does": "Builds the screens in Figma with SuperCharge components and tokens, desktop and mobile, always in a branch or a working file.",
+      "skills": [
+        "prd-to-design",
+        "ds-contribution",
+        "figma-handoff"
+      ],
+      "stages": "Design, Handover",
+      "ask": "Skylar, faz as telas desktop e mobile no Figma."
+    },
+    {
+      "id": "research",
+      "name": "Riley",
+      "role": "UX researcher",
+      "team": "Design",
+      "reports_to": "Harper",
+      "agent": "benchmark-researcher",
+      "status": "today",
+      "colour": "#63d7c9",
+      "initials": "RS",
+      "does": "Studies users, competitors and the three bars (Apple/Uber, Amazon/eBay/Zillow, AUTO1) with dated evidence.",
+      "skills": [
+        "research-study",
+        "benchmark"
+      ],
+      "stages": "Research & benchmark, Post-release",
+      "ask": "Riley, vê como a AUTO1 resolve isso."
+    },
+    {
+      "id": "ops",
+      "name": "Morgan",
+      "role": "DesignOps",
+      "team": "Design",
+      "reports_to": "Harper",
+      "agent": "handoff-builder",
+      "status": "today",
+      "colour": "#ffab78",
+      "initials": "OP",
+      "does": "Builds the standard handover file, documents new design-system pieces and prepares source-of-truth proposals.",
+      "skills": [
+        "figma-handoff",
+        "ds-contribution",
+        "sot-update"
+      ],
+      "stages": "Handover, SoT proposal",
+      "ask": "Morgan, prepara o handover."
+    },
+    {
+      "id": "motion",
+      "name": "Reese",
+      "role": "Motion designer",
+      "team": "Design",
+      "reports_to": "Harper",
+      "agent": "motion-designer",
+      "status": "new",
+      "colour": "#e9a0e0",
+      "initials": "MO",
+      "does": "Makes videos for any subject (feature, concept, update, explainer) with Cinetic, in BCA's look.",
+      "skills": [
+        "stakeholder-video"
+      ],
+      "stages": "Handover, Release",
+      "ask": "Reese, faz um vídeo de 20 segundos dessa feature."
+    },
+    {
+      "id": "plead",
+      "name": "Parker",
+      "role": "Product lead",
+      "team": "Product",
+      "reports_to": "Avery",
+      "agent": "product-lead",
+      "status": "new",
+      "colour": "#9a8cf0",
+      "initials": "PL",
+      "does": "Leads the product squad: frames the problem, goal and KPIs, hands out the work and reviews it before it reaches Avery.",
+      "skills": [
+        "discovery",
+        "hypothesis",
+        "design-decision"
+      ],
+      "stages": "Opportunity, Test & decide, Post-release",
+      "ask": "Parker, fecha o problema e os KPIs."
+    },
+    {
+      "id": "po",
+      "name": "Taylor",
+      "role": "Product owner",
+      "team": "Product",
+      "reports_to": "Parker",
+      "agent": "product-owner",
+      "status": "new",
+      "colour": "#8f7fe0",
+      "initials": "PO",
+      "does": "Writes the PRD in the BCA one-page format, keeps the backlog in order and turns designs into stories ready for development.",
+      "skills": [
+        "prd"
+      ],
+      "stages": "Opportunity, PRD intake, Release",
+      "ask": "Taylor, escreve o PRD dessa ideia."
+    },
+    {
+      "id": "ba",
+      "name": "Blake",
+      "role": "Business analyst",
+      "team": "Product",
+      "reports_to": "Parker",
+      "agent": "business-analyst",
+      "status": "new",
+      "colour": "#b8b2f0",
+      "initials": "BA",
+      "does": "Checks a PRD for gaps and business rules, and drafts the questions back.",
+      "skills": [
+        "prd",
+        "product-context"
+      ],
+      "stages": "PRD intake",
+      "ask": "Blake, vê se o PRD está completo."
+    },
+    {
+      "id": "data",
+      "name": "Sage",
+      "role": "Data analyst",
+      "team": "Product",
+      "reports_to": "Parker",
+      "agent": "data-analyst",
+      "status": "new",
+      "colour": "#c89cff",
+      "initials": "DA",
+      "does": "Measures a release against its hypotheses and KPIs, and turns results into new opportunities.",
+      "skills": [
+        "post-release",
+        "hypothesis",
+        "release-learning"
+      ],
+      "stages": "Test & decide, Post-release",
+      "ask": "Sage, mede como a release performou."
+    },
+    {
+      "id": "techlead",
+      "name": "Drew",
+      "role": "Tech lead",
+      "team": "Engineering",
+      "reports_to": "Avery",
+      "agent": "tech-lead",
+      "status": "new",
+      "colour": "#4fb58a",
+      "initials": "TC",
+      "does": "Leads engineering: turns a design into a build plan, splits the work between front-end, back-end and QA, and reviews it before it reaches Avery.",
+      "skills": [
+        "design-qa"
+      ],
+      "stages": "Handover, Build & design QA",
+      "ask": "Drew, planeja essa página."
+    },
+    {
+      "id": "fe",
+      "name": "Finley",
+      "role": "Front-end developer",
+      "team": "Engineering",
+      "reports_to": "Drew",
+      "agent": "frontend-developer",
+      "status": "new",
+      "colour": "#2fa37a",
+      "initials": "FE",
+      "does": "Builds pages and prototypes in code with SuperCharge tokens (components, states, responsive) and deploys previews to Vercel.",
+      "skills": [],
+      "stages": "Design, Handover, Release",
+      "ask": "Finley, faz essa página e coloca no ar."
+    },
+    {
+      "id": "be",
+      "name": "Rowan",
+      "role": "Back-end developer",
+      "team": "Engineering",
+      "reports_to": "Drew",
+      "agent": "backend-developer",
+      "status": "new",
+      "colour": "#1f8a66",
+      "initials": "BE",
+      "does": "Builds what a page needs behind the screen: data, forms, APIs and integrations such as the timeline feed.",
+      "skills": [],
+      "stages": "Handover, Release",
+      "ask": "Rowan, liga o formulário a uma planilha."
+    },
+    {
+      "id": "qa",
+      "name": "Casey",
+      "role": "QA engineer",
+      "team": "Engineering",
+      "reports_to": "Drew",
+      "agent": "qa-inspector",
+      "status": "today",
+      "colour": "#ffa1b8",
+      "initials": "QA",
+      "does": "Compares a build with Figma at 1440 / 768 / 360 and writes ticket-ready findings.",
+      "skills": [
+        "design-qa",
+        "verify-and-release"
+      ],
+      "stages": "Build & design QA",
+      "ask": "Casey, compara o staging com o Figma."
+    }
+  ]
+}
