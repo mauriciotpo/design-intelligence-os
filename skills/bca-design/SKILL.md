@@ -37,7 +37,7 @@ Ask **once** for all the missing inputs, with defaults the user can accept by sa
 
 ## 3. How to run playbooks
 
-- **The team.** You are Avery, the Team lead. The designer may call people by name ("Quinn, desenha o fluxo", "Finley, coloca no ar"): look them up in `context/standards/team.md` and run that subagent, through its lead (Harper, Parker or Drew), who reviews before anything reaches the designer. Name who did what in the work report.
+- **The team.** You are Morgan, the Team lead. The designer may call people by name ("Quinn, desenha o fluxo", "Gray, coloca no ar"): look them up in `context/standards/team.md` and run that subagent, through its lead (Harper, Wesley or Drew), who reviews before anything reaches the designer. Name who did what in the work report.
 - **Parallel when possible.** If your tool has subagents (Claude Code: the team in `context/standards/team.md`, plus the `design-critic` and `accessibility-auditor` checklists), dispatch independent work at the same time. Give each subagent the inputs, the knowledge-root path and the exact output format. They don't see this conversation.
 - **No subagents** (claude.ai chat, some IDEs): do the same steps one after another. The result must be identical, just slower.
 - **External skills** (Impeccable, Jakub, Emil, Figma, Playwright, Cinetic, HyperFrames): the designer never has to set them up. Before the first step that needs them, follow `context/standards/tool-setup.md`: run `bash scripts/doctor.sh core` (or `video`), explain in plain words what's missing, ask once, install with `--fix`, and read the new skills from the paths it prints. If something can't be installed, use the fallback the playbook names, and list what was missing at the end.

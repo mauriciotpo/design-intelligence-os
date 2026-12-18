@@ -8,7 +8,7 @@
   "team": [
     {
       "id": "lead",
-      "name": "Avery",
+      "name": "Morgan",
       "role": "Team lead",
       "team": "Lead desk",
       "reports_to": "the designer",
@@ -21,14 +21,14 @@
         "bca-design"
       ],
       "stages": "Every stage",
-      "ask": "Avery, comecei um projeto novo."
+      "ask": "Morgan, comecei um projeto novo."
     },
     {
       "id": "sec",
-      "name": "Jordan",
+      "name": "Vance",
       "role": "Security engineer",
       "team": "Security",
-      "reports_to": "Avery",
+      "reports_to": "Morgan",
       "agent": "(hooks, deny rules, auto mode)",
       "status": "today",
       "colour": "#f3c56d",
@@ -36,19 +36,19 @@
       "does": "Checks every action: blocks writes to the master files and risky commands, and reviews changes to the team's rules.",
       "skills": [],
       "stages": "Every stage",
-      "ask": "Always on; you don't call Jordan."
+      "ask": "Always on; you don't call Vance."
     },
     {
       "id": "dlead",
       "name": "Harper",
       "role": "Design lead",
       "team": "Design",
-      "reports_to": "Avery",
+      "reports_to": "Morgan",
       "agent": "design-lead",
       "status": "new",
       "colour": "#7b8cff",
       "initials": "DL",
-      "does": "Leads the design team: hands out the work and reviews everything the team produces against BCA's bars before it reaches Avery. Never reviews work it made.",
+      "does": "Leads the design team: hands out the work and reviews everything the team produces against BCA's bars before it reaches Morgan. Never reviews work it made.",
       "skills": [
         "design-check",
         "design-review",
@@ -77,7 +77,7 @@
     },
     {
       "id": "ui",
-      "name": "Skylar",
+      "name": "Skyler",
       "role": "UI designer",
       "team": "Design",
       "reports_to": "Harper",
@@ -92,11 +92,11 @@
         "figma-handoff"
       ],
       "stages": "Design, Handover",
-      "ask": "Skylar, faz as telas desktop e mobile no Figma."
+      "ask": "Skyler, faz as telas desktop e mobile no Figma."
     },
     {
       "id": "research",
-      "name": "Riley",
+      "name": "Ivy",
       "role": "UX researcher",
       "team": "Design",
       "reports_to": "Harper",
@@ -110,11 +110,11 @@
         "benchmark"
       ],
       "stages": "Research & benchmark, Post-release",
-      "ask": "Riley, vê como a AUTO1 resolve isso."
+      "ask": "Ivy, vê como a AUTO1 resolve isso."
     },
     {
       "id": "ops",
-      "name": "Morgan",
+      "name": "Otto",
       "role": "DesignOps",
       "team": "Design",
       "reports_to": "Harper",
@@ -129,11 +129,11 @@
         "sot-update"
       ],
       "stages": "Handover, SoT proposal",
-      "ask": "Morgan, prepara o handover."
+      "ask": "Otto, prepara o handover."
     },
     {
       "id": "motion",
-      "name": "Reese",
+      "name": "Juno",
       "role": "Motion designer",
       "team": "Design",
       "reports_to": "Harper",
@@ -146,33 +146,33 @@
         "stakeholder-video"
       ],
       "stages": "Handover, Release",
-      "ask": "Reese, faz um vídeo de 20 segundos dessa feature."
+      "ask": "Juno, faz um vídeo de 20 segundos dessa feature."
     },
     {
       "id": "plead",
-      "name": "Parker",
+      "name": "Wesley",
       "role": "Product lead",
       "team": "Product",
-      "reports_to": "Avery",
+      "reports_to": "Morgan",
       "agent": "product-lead",
       "status": "new",
       "colour": "#9a8cf0",
       "initials": "PL",
-      "does": "Leads the product squad: frames the problem, goal and KPIs, hands out the work and reviews it before it reaches Avery.",
+      "does": "Leads the product squad: frames the problem, goal and KPIs, hands out the work and reviews it before it reaches Morgan.",
       "skills": [
         "discovery",
         "hypothesis",
         "design-decision"
       ],
       "stages": "Opportunity, Test & decide, Post-release",
-      "ask": "Parker, fecha o problema e os KPIs."
+      "ask": "Wesley, fecha o problema e os KPIs."
     },
     {
       "id": "po",
       "name": "Taylor",
       "role": "Product owner",
       "team": "Product",
-      "reports_to": "Parker",
+      "reports_to": "Wesley",
       "agent": "product-owner",
       "status": "new",
       "colour": "#8f7fe0",
@@ -186,10 +186,10 @@
     },
     {
       "id": "ba",
-      "name": "Blake",
+      "name": "Uma",
       "role": "Business analyst",
       "team": "Product",
-      "reports_to": "Parker",
+      "reports_to": "Wesley",
       "agent": "business-analyst",
       "status": "new",
       "colour": "#b8b2f0",
@@ -200,14 +200,14 @@
         "product-context"
       ],
       "stages": "PRD intake",
-      "ask": "Blake, vê se o PRD está completo."
+      "ask": "Uma, vê se o PRD está completo."
     },
     {
       "id": "data",
-      "name": "Sage",
+      "name": "Ellis",
       "role": "Data analyst",
       "team": "Product",
-      "reports_to": "Parker",
+      "reports_to": "Wesley",
       "agent": "data-analyst",
       "status": "new",
       "colour": "#c89cff",
@@ -219,19 +219,19 @@
         "release-learning"
       ],
       "stages": "Test & decide, Post-release",
-      "ask": "Sage, mede como a release performou."
+      "ask": "Ellis, mede como a release performou."
     },
     {
       "id": "techlead",
       "name": "Drew",
       "role": "Tech lead",
       "team": "Engineering",
-      "reports_to": "Avery",
+      "reports_to": "Morgan",
       "agent": "tech-lead",
       "status": "new",
       "colour": "#4fb58a",
       "initials": "TC",
-      "does": "Leads engineering: turns a design into a build plan, splits the work between front-end, back-end and QA, and reviews it before it reaches Avery.",
+      "does": "Leads engineering: turns a design into a build plan, splits the work between front-end, back-end and QA, and reviews it before it reaches Morgan.",
       "skills": [
         "design-qa"
       ],
@@ -240,7 +240,7 @@
     },
     {
       "id": "fe",
-      "name": "Finley",
+      "name": "Gray",
       "role": "Front-end developer",
       "team": "Engineering",
       "reports_to": "Drew",
@@ -251,7 +251,7 @@
       "does": "Builds pages and prototypes in code with SuperCharge tokens (components, states, responsive) and deploys previews to Vercel.",
       "skills": [],
       "stages": "Design, Handover, Release",
-      "ask": "Finley, faz essa página e coloca no ar."
+      "ask": "Gray, faz essa página e coloca no ar."
     },
     {
       "id": "be",
