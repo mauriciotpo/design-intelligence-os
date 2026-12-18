@@ -23,7 +23,7 @@ BCA skills (in `skills/`) hold *our* way of working. External packs add speciali
 | **GSAP skills** | Correct GSAP timelines and easing (HyperFrames uses GSAP) | `npx skills add greensock/gsap-skills` |
 | Remotion skills | General Remotion help next to the Cinetic kit | `npx skills add remotion-dev/skills` |
 
-Virtual office: [Pixel Agents](https://github.com/pablodelucca/pixel-agents) (MIT) shows your main agent and its subagents as pixel characters in an office, on your own computer only. The agent installs it with `scripts/doctor.sh core --fix`, and a session-start hook opens it at `http://127.0.0.1:3100` (turn off with `BCA_OFFICE=0`).
+Virtual office: [Pixel Agents](https://github.com/pablodelucca/pixel-agents) (MIT) shows your main agent and its subagents as pixel characters in an office, on your own computer only. The agent installs it with `scripts/doctor.sh core --fix`, and a session-start hook opens it at `http://127.0.0.1:3100` (turn off with `BCA_OFFICE=0`). The same hook gives it the team's looks, rooms and desk stand-ins from [office/](office/README.md).
 
 Video inspiration: [Lowkey](https://lowkey.so/), a gallery of product launch videos (hooks, demos, calls to action) to take concepts from.
 

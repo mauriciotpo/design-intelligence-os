@@ -1,0 +1,948 @@
+[
+  {
+    "id": "bca-lead",
+    "name": "Morgan",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "short",
+    "top": "turtleneck",
+    "pants": "jeans",
+    "shoes": "sneakers",
+    "colors": {
+      "top": {
+        "h": 180,
+        "s": 0,
+        "b": -70,
+        "c": -74,
+        "colorize": true
+      },
+      "hair": {
+        "h": 0,
+        "s": 35,
+        "b": -30,
+        "c": 0,
+        "colorize": true
+      },
+      "pants": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Navy"
+      },
+      "jacket": {
+        "h": 209,
+        "s": 99,
+        "b": -11,
+        "c": 0,
+        "colorize": true
+      },
+      "watch": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Silver"
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Black"
+      }
+    },
+    "jacket": "blazer",
+    "watch": "watch"
+  },
+  {
+    "id": "bca-sec",
+    "name": "Vance",
+    "body": "bust",
+    "eyeShape": "stern",
+    "utop": "basic",
+    "under": "basic",
+    "hair": "slicked_back",
+    "colors": {
+      "full": {
+        "h": 39,
+        "s": 65,
+        "b": 0,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 9,
+        "s": 5,
+        "b": -72,
+        "c": -79,
+        "colorize": true
+      },
+      "pants": {
+        "h": 7,
+        "s": 2,
+        "b": -70,
+        "c": -69,
+        "colorize": true
+      },
+      "top": {
+        "h": 39,
+        "s": 85,
+        "b": 40,
+        "c": 0,
+        "colorize": true
+      },
+      "jacket": {
+        "h": 347,
+        "s": 0,
+        "b": -72,
+        "c": -78,
+        "colorize": true
+      },
+      "lanyard": {
+        "h": 50,
+        "s": 81,
+        "b": 0,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Black"
+      },
+      "shades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0
+      }
+    },
+    "top": "turtleneck",
+    "jacket": "long_coat",
+    "pants": "jeans",
+    "shoes": "boots",
+    "lanyard": "lanyard",
+    "shades": "shades"
+  },
+  {
+    "id": "bca-dlead",
+    "name": "Harper",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "bob",
+    "top": "turtleneck",
+    "pants": "jeans",
+    "shoes": "boots",
+    "colors": {
+      "top": {
+        "h": 232,
+        "s": 100,
+        "b": 50,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 4,
+        "s": 57,
+        "b": -33,
+        "c": -8,
+        "colorize": true
+      },
+      "pants": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Navy"
+      },
+      "jacket": {
+        "h": 347,
+        "s": 0,
+        "b": -72,
+        "c": -78,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Black"
+      },
+      "earrings": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Silver"
+      },
+      "shades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0
+      }
+    },
+    "jacket": "blazer",
+    "earrings": "earrings",
+    "shades": "glasses"
+  },
+  {
+    "id": "bca-ux",
+    "name": "Quinn",
+    "body": "bust",
+    "eyeShape": "plain",
+    "utop": "basic",
+    "under": "basic",
+    "hair": "low_ponytail",
+    "top": "tshirt",
+    "pants": "jeans",
+    "colors": {
+      "top": {
+        "h": 347,
+        "s": 0,
+        "b": 93,
+        "c": 93,
+        "colorize": true
+      },
+      "hair": {
+        "h": 21,
+        "s": 52,
+        "b": -57,
+        "c": -61,
+        "colorize": true
+      },
+      "pants": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Navy"
+      },
+      "jacket": {
+        "h": 210,
+        "s": 67,
+        "b": 13,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      },
+      "shades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Tortoise"
+      }
+    },
+    "jacket": "open_shirt",
+    "shoes": "sneakers",
+    "shades": "glasses"
+  },
+  {
+    "id": "bca-ui",
+    "name": "Skyler",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "side_swept",
+    "shoes": "sneakers",
+    "colors": {
+      "full": {
+        "h": 215,
+        "s": 65,
+        "b": 0,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 31,
+        "s": 80,
+        "b": -7,
+        "c": 21,
+        "colorize": true
+      },
+      "pants": {
+        "h": 7,
+        "s": 2,
+        "b": -70,
+        "c": -69,
+        "colorize": true
+      },
+      "top": {
+        "h": 215,
+        "s": 100,
+        "b": 38,
+        "c": 0,
+        "colorize": true
+      },
+      "necklace": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Silver"
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      },
+      "hairshades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      }
+    },
+    "top": "turtleneck",
+    "pants": "jeans",
+    "necklace": "necklace_chain",
+    "hairshades": "hairshades"
+  },
+  {
+    "id": "bca-research",
+    "name": "Ivy",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "long_bangs",
+    "top": "long_sleeved_shirt",
+    "pants": "skirt",
+    "shoes": "boots",
+    "colors": {
+      "top": {
+        "h": 173,
+        "s": 59,
+        "b": 39,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 28,
+        "s": 38,
+        "b": -47,
+        "c": 8,
+        "colorize": true
+      },
+      "jacket": {
+        "h": 24,
+        "s": 20,
+        "b": 28,
+        "c": 18,
+        "colorize": true
+      },
+      "lanyard": {
+        "h": 172,
+        "s": 81,
+        "b": 0,
+        "c": 0,
+        "colorize": true
+      },
+      "shades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Tortoise"
+      }
+    },
+    "jacket": "vest",
+    "lanyard": "lanyard",
+    "shades": "glasses"
+  },
+  {
+    "id": "bca-ops",
+    "name": "Otto",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "short",
+    "colors": {
+      "full": {
+        "h": 23,
+        "s": 65,
+        "b": 0,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 29,
+        "s": 42,
+        "b": -19,
+        "c": 1,
+        "colorize": true
+      },
+      "pants": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Original"
+      },
+      "top": {
+        "h": 23,
+        "s": 100,
+        "b": 61,
+        "c": 0,
+        "colorize": true
+      },
+      "lanyard": {
+        "h": 28,
+        "s": 81,
+        "b": 0,
+        "c": 0,
+        "colorize": true
+      },
+      "watch": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Black"
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Original"
+      }
+    },
+    "beard": "moustache",
+    "top": "tshirt",
+    "pants": "jeans",
+    "shoes": "sneakers",
+    "lanyard": "lanyard",
+    "watch": "watch"
+  },
+  {
+    "id": "bca-motion",
+    "name": "Juno",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "high_ponytail",
+    "top": "tshirt",
+    "pants": "jeans",
+    "shoes": "sneakers",
+    "colors": {
+      "top": {
+        "h": 180,
+        "s": 0,
+        "b": -70,
+        "c": -74,
+        "colorize": true
+      },
+      "hair": {
+        "h": 275,
+        "s": 54,
+        "b": -14,
+        "c": 0,
+        "colorize": true
+      },
+      "pants": {
+        "h": 7,
+        "s": 2,
+        "b": -70,
+        "c": -69,
+        "colorize": true
+      },
+      "jacket": {
+        "h": 307,
+        "s": 62,
+        "b": 55,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      },
+      "hairshades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Pink"
+      }
+    },
+    "jacket": "bomber",
+    "hairshades": "hairshades"
+  },
+  {
+    "id": "bca-plead",
+    "name": "Wesley",
+    "body": "bust",
+    "eyeShape": "plain",
+    "utop": "basic",
+    "under": "basic",
+    "hair": "side_swept",
+    "colors": {
+      "top": {
+        "h": 248,
+        "s": 65,
+        "b": 0,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 16,
+        "s": 35,
+        "b": -30,
+        "c": 0,
+        "colorize": true
+      },
+      "full": {
+        "h": 248,
+        "s": 77,
+        "b": 96,
+        "c": 0,
+        "colorize": true
+      },
+      "tie": {
+        "h": 231,
+        "s": 24,
+        "b": -61,
+        "c": 0,
+        "colorize": true
+      },
+      "watch": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      }
+    },
+    "shoes": "sneakers",
+    "full": "suit_and_tie",
+    "watch": "watch"
+  },
+  {
+    "id": "bca-po",
+    "name": "Taylor",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "shoulder_length",
+    "shoes": "sneakers",
+    "colors": {
+      "full": {
+        "h": 250,
+        "s": 65,
+        "b": 0,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 27,
+        "s": 53,
+        "b": 9,
+        "c": -5,
+        "colorize": true
+      },
+      "pants": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Navy"
+      },
+      "top": {
+        "h": 250,
+        "s": 61,
+        "b": 52,
+        "c": 0,
+        "colorize": true
+      },
+      "jacket": {
+        "h": 226,
+        "s": 28,
+        "b": -34,
+        "c": -30,
+        "colorize": true
+      },
+      "lanyard": {
+        "h": 275,
+        "s": 81,
+        "b": 0,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      }
+    },
+    "top": "long_sleeved_shirt",
+    "jacket": "vest",
+    "pants": "jeans",
+    "lanyard": "lanyard"
+  },
+  {
+    "id": "bca-ba",
+    "name": "Uma",
+    "body": "bust",
+    "eyeShape": "lashes",
+    "under": "basic",
+    "hair": "bob",
+    "shoes": "boots",
+    "colors": {
+      "top": {
+        "h": 246,
+        "s": 65,
+        "b": 0,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 9,
+        "s": 5,
+        "b": -72,
+        "c": -79,
+        "colorize": true
+      },
+      "full": {
+        "h": 246,
+        "s": 67,
+        "b": 73,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Black"
+      },
+      "earrings": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0
+      },
+      "shades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0
+      }
+    },
+    "utop": "basic",
+    "full": "fitted_dress",
+    "earrings": "earrings",
+    "shades": "glasses"
+  },
+  {
+    "id": "bca-data",
+    "name": "Ellis",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "short",
+    "colors": {
+      "full": {
+        "h": 267,
+        "s": 65,
+        "b": 0,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 21,
+        "s": 52,
+        "b": -57,
+        "c": -61,
+        "colorize": true
+      },
+      "pants": {
+        "h": 7,
+        "s": 2,
+        "b": -70,
+        "c": -69,
+        "colorize": true
+      },
+      "top": {
+        "h": 267,
+        "s": 100,
+        "b": 76,
+        "c": 0,
+        "colorize": true
+      },
+      "watch": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Black"
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Black"
+      },
+      "shades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0
+      }
+    },
+    "top": "long_sleeved_shirt",
+    "pants": "jeans",
+    "shoes": "sneakers",
+    "shades": "glasses",
+    "watch": "watch_right"
+  },
+  {
+    "id": "bca-techlead",
+    "name": "Drew",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "short",
+    "top": "tshirt",
+    "pants": "jeans",
+    "shoes": "sneakers",
+    "colors": {
+      "top": {
+        "h": 180,
+        "s": 0,
+        "b": -70,
+        "c": -74,
+        "colorize": true
+      },
+      "hair": {
+        "h": 204,
+        "s": 35,
+        "b": -30,
+        "c": 0,
+        "colorize": true
+      },
+      "pants": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Navy"
+      },
+      "jacket": {
+        "h": 155,
+        "s": 41,
+        "b": 3,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      }
+    },
+    "beard": "stubble",
+    "jacket": "bomber"
+  },
+  {
+    "id": "bca-fe",
+    "name": "Gray",
+    "body": "bust",
+    "eyeShape": "plain",
+    "utop": "basic",
+    "under": "basic",
+    "hair": "mop",
+    "top": "tshirt",
+    "pants": "jeans",
+    "colors": {
+      "top": {
+        "h": 180,
+        "s": 0,
+        "b": -70,
+        "c": -74,
+        "colorize": true
+      },
+      "hair": {
+        "h": 9,
+        "s": 5,
+        "b": -72,
+        "c": -79,
+        "colorize": true
+      },
+      "pants": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Navy"
+      },
+      "jacket": {
+        "h": 159,
+        "s": 55,
+        "b": -13,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      },
+      "hat": {
+        "h": 159,
+        "s": 55,
+        "b": -17,
+        "c": 0,
+        "colorize": true
+      }
+    },
+    "jacket": "open_shirt",
+    "shoes": "sneakers",
+    "hat": "plain_cap"
+  },
+  {
+    "id": "bca-be",
+    "name": "Rowan",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "mop",
+    "shoes": "boots",
+    "colors": {
+      "full": {
+        "h": 160,
+        "s": 65,
+        "b": 0,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 28,
+        "s": 38,
+        "b": -47,
+        "c": 8,
+        "colorize": true
+      },
+      "pants": {
+        "h": 7,
+        "s": 2,
+        "b": -70,
+        "c": -69,
+        "colorize": true
+      },
+      "top": {
+        "h": 160,
+        "s": 63,
+        "b": -32,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Original"
+      },
+      "shades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0
+      }
+    },
+    "beard": "full_beard",
+    "top": "turtleneck",
+    "pants": "jeans",
+    "shades": "glasses"
+  },
+  {
+    "id": "bca-qa",
+    "name": "Casey",
+    "body": "flat",
+    "eyeShape": "plain",
+    "under": "basic",
+    "hair": "high_ponytail",
+    "top": "long_sleeved_shirt",
+    "pants": "jeans",
+    "shoes": "sneakers",
+    "colors": {
+      "top": {
+        "h": 345,
+        "s": 100,
+        "b": 79,
+        "c": 10,
+        "colorize": true
+      },
+      "hair": {
+        "h": 15,
+        "s": 63,
+        "b": -14,
+        "c": 37,
+        "colorize": true
+      },
+      "pants": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Navy"
+      },
+      "lanyard": {
+        "h": 0,
+        "s": 81,
+        "b": 0,
+        "c": 0,
+        "colorize": true
+      },
+      "shoes": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "White"
+      },
+      "shades": {
+        "h": 0,
+        "s": 0,
+        "b": 0,
+        "c": 0,
+        "palette": "Pink"
+      }
+    },
+    "lanyard": "lanyard",
+    "shades": "glasses"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "id": "BCA_DESK_RESEARCH",
+  "name": "Ivy's desk",
+  "category": "electronics",
+  "type": "group",
+  "groupType": "state",
+  "orientation": "back",
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": true,
+  "backgroundTiles": 4,
+  "interactive": {
+    "agentUse": "workstation",
+    "label": {
+      "name": "Ivy's desk",
+      "lines": [
+        {
+          "when": "agentSeated",
+          "text": "{agent} works here"
+        },
+        {
+          "when": "free",
+          "text": "Ivy (UX researcher) is waiting for work"
+        }
+      ]
+    },
+    "states": [
+      {
+        "state": "taken",
+        "when": [
+          "agentSeated"
+        ]
+      }
+    ]
+  },
+  "members": [
+    {
+      "type": "asset",
+      "id": "BCA_DESK_RESEARCH_FREE",
+      "file": "free.png",
+      "width": 16,
+      "height": 80,
+      "footprintW": 1,
+      "footprintH": 5
+    },
+    {
+      "type": "asset",
+      "id": "BCA_DESK_RESEARCH_TAKEN",
+      "file": "taken.png",
+      "width": 16,
+      "height": 80,
+      "footprintW": 1,
+      "footprintH": 5,
+      "state": "taken"
+    }
+  ]
+}

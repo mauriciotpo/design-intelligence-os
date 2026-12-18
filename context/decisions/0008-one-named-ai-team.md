@@ -26,5 +26,5 @@ One team, defined in `context/standards/team.md` and `team.json`, the same for e
 - Nobody reviews their own work.
 - New subagents were added; `design-critic` and `accessibility-auditor` stay, as the checklists Harper and Quinn use.
 - Next steps:
-  - ship the cast and rooms as a Pixel Agents pack;
+  - ship the cast and rooms as a Pixel Agents pack (done in [0009](0009-office-rooms-and-stand-ins.md));
   - show the team in the Workflow Explorer.

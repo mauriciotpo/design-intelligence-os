@@ -159,13 +159,18 @@ test('auto-mode merge keeps the built-in rules and is idempotent', async () => {
   assert.equal(merge(first.settings).changed, false);
 });
 
-test('virtual office cast: one character per team member, own characters kept', async () => {
+test('virtual office cast: every member has a saved role look, own characters kept', async () => {
   const { castFrom, merge, hue } = await import('./office-cast.mjs');
   const { team } = JSON.parse(readFileSync(join(repo, 'context/standards/team.json'), 'utf8'));
-  const cast = castFrom(team);
+  const looks = JSON.parse(readFileSync(join(repo, 'office/cast.json'), 'utf8'));
+  const cast = castFrom(team, looks);
   assert.equal(cast.length, team.length);
   assert.equal(new Set(team.map(m => m.name[0])).size, team.length, 'team names must start with different letters');
+  for (const m of team) assert.ok(looks.some(l => l.id === `bca-${m.id}`), `office/cast.json: no look for ${m.name}`);
+  assert.equal(cast[0].name, team[0].name, 'names come from team.json');
   assert.equal(hue('#0074DE'), 209);
+  const newcomer = castFrom([{ id: 'new', name: 'Nia', colour: '#0074DE' }], looks)[0];
+  assert.equal(newcomer.colors.top.h, 209, 'a member without a saved look wears their team colour');
   const mine = { id: 'x', name: 'My own' };
   const merged = merge([{ id: 'char-0', name: 'Byte' }, mine, { ...cast[0], hair: 'long' }], cast);
   assert.equal(merged.length, cast.length + 1);
@@ -173,14 +178,50 @@ test('virtual office cast: one character per team member, own characters kept', 
   assert.equal(merged.find(p => p.name === 'Byte'), undefined);
 });
 
-test('virtual office config: BCA folder first, Morgan by default, auto mode, other folders kept', async () => {
+test('virtual office config: BCA folder first, Morgan at the Lead desk, auto mode, pack linked once, own settings kept', async () => {
   const { officeConfig } = await import('./office-cast.mjs');
   const mine = { name: 'My site', path: '/x/site' };
-  const cfg = officeConfig({ directories: [mine], standalone: { soundEnabled: false } }, '/x/bca', 16);
+  const cfg = officeConfig({ directories: [mine], standalone: { soundEnabled: false } }, '/x/bca', 16, '/x/bca/office/stand-ins');
   assert.deepEqual(cfg.directories[0], { name: 'BCA Design Intelligence', path: '/x/bca', characters: [0] });
   assert.ok(cfg.directories.includes(mine));
   assert.equal(cfg.standalone.permissionMode, 'auto');
   assert.equal(cfg.standalone.soundEnabled, false);
+  assert.deepEqual(cfg.standalone.areaMappings, { 'BCA Design Intelligence': ['Lead desk'] });
+  assert.deepEqual(cfg.externalAssets, [{ kind: 'pack', origin: 'linked', path: '/x/bca/office/stand-ins' }]);
   assert.equal(officeConfig({ standalone: { permissionMode: 'ask' } }, '/x/bca', 16).standalone.permissionMode, 'ask');
-  assert.equal(officeConfig(cfg, '/x/bca', 16).directories.length, 2);
+  const again = officeConfig({ ...cfg, externalAssets: [...cfg.externalAssets, { kind: 'pack', origin: 'linked', path: '/old/plugin/office/stand-ins' }] }, '/x/bca', 16, '/new/office/stand-ins');
+  assert.equal(again.directories.length, 2);
+  assert.deepEqual(again.externalAssets.map(a => a.path), ['/new/office/stand-ins'], 'older copies of the pack are unlinked');
+  const moved = officeConfig({ standalone: { areaMappings: { 'BCA Design Intelligence': ['Lounge'] } } }, '/x/bca', 16);
+  assert.deepEqual(moved.standalone.areaMappings['BCA Design Intelligence'], ['Lounge'], "the designer's own room choice is kept");
+});
+
+test('virtual office layout: replaces only a default or BCA-written layout', async () => {
+  const { shouldInstallLayout, fingerprint } = await import('./office-cast.mjs');
+  const ours = JSON.parse(readFileSync(join(repo, 'office/layout.json'), 'utf8'));
+  const stock = { version: 1, cols: 2, rows: 2, furniture: [] };
+  assert.equal(shouldInstallLayout(null, '', [stock]), true);
+  assert.equal(shouldInstallLayout(stock, '', [stock]), true);
+  assert.equal(shouldInstallLayout({ ...ours, layoutRevision: 9 }, fingerprint(ours), [stock]), true);
+  assert.equal(shouldInstallLayout({ ...ours, cols: 40 }, fingerprint(ours), [stock]), false, "the designer's own changes are kept");
+  const areas = ours.areas.map(a => a.label ?? a.name);
+  for (const room of ['Product', 'Engineering', 'Design', 'Lead desk', 'Lounge']) assert.ok(areas.includes(room), `office/layout.json: no ${room} room`);
+});
+
+test('virtual office stand-ins: one desk per member, free shows them, taken shows only the PC', async () => {
+  const { manifestFor, pieceId } = await import('./office-stand-ins.mjs');
+  const { decode } = await import('./office/png.mjs');
+  const { team } = JSON.parse(readFileSync(join(repo, 'context/standards/team.json'), 'utf8'));
+  const layout = JSON.parse(readFileSync(join(repo, 'office/layout.json'), 'utf8'));
+  for (const m of team) {
+    const dir = join(repo, 'office/stand-ins/assets/furniture', pieceId(m));
+    assert.deepEqual(JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')), manifestFor(m), `${pieceId(m)}: rebuild with node scripts/office-stand-ins.mjs build`);
+    const opaque = img => img.data.filter((v, i) => i % 4 === 3 && v > 0).length;
+    const free = decode(readFileSync(join(dir, 'free.png'))), taken = decode(readFileSync(join(dir, 'taken.png')));
+    assert.ok(opaque(free) > opaque(taken), `${m.name}: the free desk must show the stand-in`);
+    assert.ok(layout.furniture.some(f => f.type.startsWith(pieceId(m))), `office/layout.json: no desk for ${m.name}`);
+  }
+  const m = manifestFor(team[0]);
+  assert.equal(m.interactive.agentUse, 'workstation');
+  assert.deepEqual(m.interactive.states, [{ state: 'taken', when: ['agentSeated'] }]);
 });
