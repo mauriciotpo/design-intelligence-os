@@ -24,7 +24,7 @@ description: Delivery-track playbook (dual-track agile) for handing a BCA design
 
 **2b. Design-system reuse.** Run `skills/ds-contribution`. Every element is Reuse, Compose, Variant gap or New. Each gap gets a contribution doc for the DS team, linked in the handoff.
 
-**2c. Sign-off.** Run `skills/design-sign-off` to produce the sign-off post (status `🔁 Waiting Sign Off`). This is the director's final approval, after the review meetings. Build the handover once it is signed off, or earlier if the designer explicitly says to proceed in parallel. Record the decision in the work report.
+**2c. Sign-off.** Run `skills/design-sign-off` to produce the sign-off post (status `🔁 Waiting Sign Off`): **one complete post per feature**, each linking to its own handover page. This is the director's final approval, after the review meetings. Build the handover once it is signed off, or earlier if the designer explicitly says to proceed in parallel. Record the decision in the work report.
 
 **3. Build the handoff.** After a yes to write in Figma, `handoff-builder` runs `skills/figma-handoff` in **build** mode. It completes the feature's handover file (`<Feature> | Source of truth (Q<n>)`): Overview phase bands matching the PRD 07 rollout phases, Prototype, Components & Specs, Documentation links and Cover status.
 

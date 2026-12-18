@@ -40,6 +40,7 @@ Ask **once** for all the missing inputs, with defaults the user can accept by sa
 - **Parallel when possible.** If your tool has subagents (Claude Code: `design-critic`, `accessibility-auditor`, `benchmark-researcher`, `handoff-builder`, `qa-inspector`), dispatch independent checks at the same time. Give each subagent the inputs, the knowledge-root path and the exact output format. They don't see this conversation.
 - **No subagents** (claude.ai chat, some IDEs): do the same steps one after another. The result must be identical, just slower.
 - **External skills** (Impeccable, Jakub, Emil, Figma, Playwright, Cinetic, HyperFrames): the designer never has to set them up. Before the first step that needs them, follow `context/standards/tool-setup.md`: run `bash scripts/doctor.sh core` (or `video`), explain in plain words what's missing, ask once, install with `--fix`, and read the new skills from the paths it prints. If something can't be installed, use the fallback the playbook names, and list what was missing at the end.
+- **Figma work always uses the handover structure.** Any screen you draw with a designer (in any playbook) goes into the handover Overview layout from the start, following `context/standards/figma-build.md`. Read that standard before the first Figma write of a session.
 - **One consolidated answer.** Merge the subagent outputs, remove duplicates, resolve conflicts (SuperCharge and BCA rules win over generic advice) and lead with what to do next.
 
 ## 4. Always finish with a work report

@@ -173,6 +173,20 @@ Use library components before building your own. Key components:
 - Inputs, Select, Dropdowns, Toggles, Radio groups, Checkboxes, Tags, Badges, Tooltips.
 - Application components: Tables, Filters, Pagination, Modals, Slideout menus, Tabs, Progress steps, Alerts & notifications, Empty states, Loading indicators, Date pickers, File upload, Metrics, Cards.
 
+### Which component for what
+
+Pick by what the element looks like and does. Check this table before building, and add a row whenever a designer corrects a pick.
+
+| You need… | Use | Not |
+|---|---|---|
+| A rounded pill with a country flag and a code (DE, FR) | `Badge`, Type=Pill color, Icon=Country (Flag swap); selected = Brand with `utility-brand-100` fill, `utility-brand-500` border and `utility-brand-700` text; others = Color Gray | `Filter option` (square-ish filter control) |
+| A selectable option inside a filter panel, with a count | `Filter option` | `Badge` |
+| A list row in a dropdown or select | `_Select menu item` | Hand-built rows |
+| Placeholder while chips load | `_Chip skeleton` (proposal, Chip selectors page) | A spinner |
+| A modal header or footer | `_Modal header`, `_Modal actions` | Hand-built frames |
+| An error after an action fails while a modal is open | `Notification` (Error icon) on the page | `Alert` inside the modal |
+| An empty search result | `Empty state` (sm) | Free text |
+
 Recurring BCA patterns (search results, vehicle detail, bidding, checkout and collection) are documented in [context/design/patterns/](context/design/patterns/README.md).
 
 ## Do's and Don'ts

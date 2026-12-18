@@ -11,6 +11,10 @@ At BCA, **sign-off is the final design approval**: the design director has seen 
 
 The format is the team's sign-off post: [references/sign-off-template.md](references/sign-off-template.md). Use it exactly, with the same emojis, headings and order. People recognise it at a glance in the channel.
 
+**Deliver it with the handover.** The sign-off post is part of the delivery: write it in the same run as the handover (`ship-to-dev` or `figma-handoff` build), not as a later step. Link **After** and *Figma file* to that feature's own handover page or section, and **Before** to the As-Is frame. Write the post in English.
+
+**One post per feature.** When a delivery covers several features (for example two components in one handover), write one complete post for each: its own context, goals, KPIs, before/after, flow and links pointing to that feature's own Figma page. Never merge features into one post.
+
 ## Inputs (ask once, with what you already found filled in)
 - The PRD (01 overview, 02 goals and KPIs, 04 flow) or the initiative brief.
 - The Figma handover file (`<Feature> | Source of truth (Q<n>)`).

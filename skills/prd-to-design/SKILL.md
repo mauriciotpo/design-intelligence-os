@@ -30,6 +30,7 @@ Turns a PRD into a first, complete, on-system draft fast, so designers spend the
 5. **Generate the screens in Figma** (after a yes):
    - Load the Figma plugin skills `figma-use` and `figma-generate-design`.
    - Use `search_design_system` to find SuperCharge library components (*Super Charge DS*), and build with **library instances and variables only**. No hard-coded values.
+   - Follow `context/standards/figma-build.md`, and the anatomy's **Overview: how it looks** for the exact layout.
    - Lay out in the handover structure: Overview phase band (one per PRD 07 phase) with FLOW, LOGGED OUT, LOGGED IN, EDGE CASES, ERROR and LOADING/EMPTY; desktop 1440 and mobile 375 for every flow point × state the PRD and checklist require.
    - Reuse BCA patterns as they are in the live product (header, lot card, filters).
    - Put the copy from the PRD, or realistic BCA copy, never lorem ipsum. Use German variants where markets require them.

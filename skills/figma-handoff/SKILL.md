@@ -11,6 +11,7 @@ The standard is [references/handoff-anatomy.md](references/handoff-anatomy.md). 
 
 ## Before you touch Figma
 - You need the Figma MCP, and ideally the Figma plugin and its skills. **Load `figma-use` before any `use_figma` call** (it's mandatory).
+- Read [context/standards/figma-build.md](../../context/standards/figma-build.md) and the **Overview: how it looks** section of the anatomy. Build exactly that layout; don't invent one.
 - Ask for:
   - the feature's handover file link (or the design file, if there is no handover yet);
   - the PRD link;
@@ -42,7 +43,9 @@ The standard is [references/handoff-anatomy.md](references/handoff-anatomy.md). 
    - @devs notes;
    - Components & Specs;
    - Documentation links.
-4. Screenshot each band and verify it against the audit checklist. Fix what fails, up to 3 passes, then report what remains.
+4. Screenshot each band and verify it against the audit checklist, including the anatomy's *Checks before calling it done* (no placeholder text, colour-coded column bars).
+5. Write the sign-off post with `design-sign-off` in the same run: one per feature.
+6. Screenshot each band again after fixes. Fix what fails, up to 3 passes, then report what remains.
 
 ## After
 - Put the handover file link in the PRD header and in `initiatives/<id>/brief.md` (`handoff:`).
