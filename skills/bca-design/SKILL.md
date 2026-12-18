@@ -15,6 +15,7 @@ BCA works in **dual-track agile**: discovery (innovate and decide) runs alongsid
 
 | Track | The designer says something like… | Run |
 |---|---|---|
+| **Not sure where to start** | "quero começar um trabalho", "por onde começo?", "what do you need from me?", "I want to try this with my Figma" | **Where to start** (below): find the starting point first |
 | **Discovery** | "new opportunity", "research this", "competitor analysis", "comecei um projeto", "estudo", "hipótese" | `discovery` |
 | Discovery: decision time | "the test finished", "chegou o prazo da hipótese", "validamos?" | `hypothesis` (Review mode), then `design-decision` |
 | **Delivery**: starting from a PRD | "o PO mandou o PRD", "recebi o PRD", "cria as telas desse PRD", "tem informação suficiente?" | `prd-to-design` |
@@ -24,6 +25,22 @@ BCA works in **dual-track agile**: discovery (innovate and decide) runs alongsid
 | Source of truth | "update the source of truth", "coloca no SoT" (designer) · "revisar propostas do SoT", "new quarter page" (owner) | `sot-update` · `sot-review` |
 | **Post-release** | "how did it perform?", "resultados da release", "análise pós-lançamento" | `post-release` |
 | One focused job | a PRD, a sign-off, a decision, a benchmark, a study, a DS component, a video, a product question | `prd` · `design-sign-off` · `design-decision` · `benchmark` · `research-study` · `ds-contribution` · `stakeholder-video` · `product-context` |
+
+### Where to start (when the moment isn't clear)
+
+Never guess the moment and never jump to a check because a Figma link is handy: work at BCA starts from a **PRD** (delivery) or an **opportunity** (discovery), and lives in an initiative. So:
+
+1. **Look first.** List `initiatives/` and match the designer's words to an existing `brief.md`. If one fits, say where it stands (track, dates, what's missing) and continue from there.
+2. **Ask one question**, with the answers as options:
+
+   | What do you have? | Starting point | Run |
+   |---|---|---|
+   | A PRD from the PO (doc, link, Jira/Azure item, even a draft) | Delivery | `prd-to-design` |
+   | A problem or idea, no PRD yet | Discovery | `discovery` (it ends with hypotheses the PO turns into a PRD; or `prd` to draft one together) |
+   | Designs already in Figma | Delivery, mid-way | Ask for the PRD and the initiative too, then `design-check` (or `ship-to-dev` if it's going to dev). No PRD? Say what that means: the check can judge quality but not whether it meets the requirements. Offer `prd` (Intake) first |
+   | Something built on staging or live | Build or post-release | `verify-and-release` or `post-release` |
+
+3. **For a trial run** ("POC", "quero testar o processo"), suggest the start of the real flow: a real or past PRD through `prd-to-design`. It shows the whole process (intake, questions to the PO, flow, first screens) and writes to Figma only after a yes.
 
 Work lives in an **initiative** (`initiatives/<id>/`). If the request belongs to an existing initiative, open its `brief.md` first: the track and dates tell you where it stands. If two moments fit, pick the later one in the flow. Its playbook includes the earlier checks when they are missing. If nothing fits, help normally, but still apply `DESIGN.md` and the three bars.
 
