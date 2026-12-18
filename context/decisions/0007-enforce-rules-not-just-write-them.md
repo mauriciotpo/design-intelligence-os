@@ -18,7 +18,7 @@ Option 2:
 - `scripts/check.sh` runs as a Stop hook and keeps the session open while validation fails (up to 3 tries).
 - `.claude/settings.json` denies credential reads and history-destroying git commands, and asks before production releases and sent messages.
 - `scripts/auto-mode.mjs` (run by `setup.sh`) tells auto mode which places are BCA's.
-- `main` requires the `validate` and `owner-gate` checks. Paths in `.github/CODEOWNERS` need the lead's `owner-approved` label.
+- `validate` and `owner-gate` run on every PR. Paths in `.github/CODEOWNERS` need the lead's yes (in chat, or the `owner-approved` label). The repository stays on GitHub's free plan, which cannot enforce branch protection on private repositories (decided 2026-12-18: no paid plan), so agents keep the merge rule themselves and the auto-mode classifier backs it up.
 - An optional Claude reviewer comments on every PR, following `REVIEW.md`.
 
 ## Consequences
