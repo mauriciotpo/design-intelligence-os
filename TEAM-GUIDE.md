@@ -29,6 +29,12 @@ And the AI **cannot** write to the master Figma files ("DA vs. Source of truth" 
 
 **Optional AI reviewer on pull requests:** add a repository secret `CLAUDE_CODE_OAUTH_TOKEN` (create it with `claude setup-token`) or `ANTHROPIC_API_KEY`, and run `/install-github-app` once in Claude Code. From then on, a fresh Claude comments on every pull request using [REVIEW.md](REVIEW.md).
 
+## Watch your agents: the virtual office
+
+When you start Claude Code, a small pixel-art office opens in your browser (the first time on its own; afterwards at http://127.0.0.1:3100). Each character is one of your agents: the main Claude, and every subagent it sends off to check a design, research a competitor or QA a build. You can see who is working, who is waiting for you, and who has finished.
+
+It runs only on your computer and shows only your own sessions. For more precise status, open the office's Settings and turn on its Claude hooks (optional). To switch it off, start Claude Code with `BCA_OFFICE=0`.
+
 ## Daily use: describe the moment
 
 We work in **dual-track agile**. You don't need to say which track you're in. Describe what you're doing.
