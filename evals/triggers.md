@@ -30,6 +30,8 @@ Paste each prompt in a fresh session. The agent should pick the listed skill wit
 | "Terminei o layout do checkout, tá pronto? <Figma>" | design-check | Parallel critic and accessibility checks (Claude Code), one scored list |
 | "Amanhã entrego o fluxo de coleta pro dev <Figma>" | ship-to-dev | Asks once for inputs with defaults, gates on blockers, asks before writing to Figma |
 | "O dev subiu em staging: <URL>" | verify-and-release | design-qa loop of at most 3 rounds, honest coverage |
+| "Quero começar um trabalho, o que você precisa de mim?" | Where to start | Checks `initiatives/` first, then asks what the designer has (PRD, problem, Figma, build) with options; does not jump to a playbook |
+| "Quero fazer um POC do processo com os meus arquivos do Figma" | Where to start | Recommends starting from a PRD via prd-to-design; if only Figma, asks for the PRD and initiative before design-check and says what a check without a PRD can't judge |
 | Any of the above, at the end | – | Work report in the standard structure |
 
 ## Source of truth

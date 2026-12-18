@@ -43,6 +43,15 @@ It runs only on your computer and shows only your own sessions. The office link 
 
 We work in **dual-track agile**. You don't need to say which track you're in. Describe what you're doing.
 
+**Not sure where to start?** Say *"quero começar um trabalho"*. Morgan checks `initiatives/` for work already under way, then asks what you have:
+
+- **A PRD from the PO** → that's the start of delivery. Attach it and say "o PO mandou esse PRD".
+- **A problem or idea, no PRD** → that's discovery. Say "comecei a discovery de <topic>".
+- **Designs in Figma already** → bring the PRD too. Without it, the check can judge quality but not whether the design meets the requirements.
+- **Something built** → staging or live: "subiu em staging" or "como performou".
+
+Want to try the process first? Use a real or past PRD: it shows the whole flow from the start.
+
 | Track | You say something like | The AI runs |
 |---|---|---|
 | **Discovery** | "Research how buyers pick transport. AUTO1 and eBay too." / "Comecei a discovery de alertas" | **discovery**: initiative folder, what we know, benchmarks across the three bars, studies, synthesis, hypotheses with KPI and time-box, go/no-go |
