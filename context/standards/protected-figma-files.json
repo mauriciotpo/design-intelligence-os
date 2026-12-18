@@ -1,0 +1,8 @@
+{
+  "why": "Master files change only through branches and owner review (decision 0005). The figma-guard hook blocks any Figma tool that is not read-only when it targets one of these files. Branches have their own keys, so work in a branch is never blocked.",
+  "override": "The design lead can allow one session to write to a master by starting it with BCA_ALLOW_MASTER_WRITE=1.",
+  "files": [
+    { "key": "gtMkrU90f8M09uMAqyWrfV", "name": "DA vs. Source of truth (master source of truth)" },
+    { "key": "pn269cUvy7p0SX2tRzltQQ", "name": "Super Charge DS (master design-system library)" }
+  ]
+}

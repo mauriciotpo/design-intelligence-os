@@ -1,0 +1,41 @@
+name: Owner gate
+
+# Pull requests that touch the paths in .github/CODEOWNERS need the design lead's
+# "owner-approved" label. Everything else merges on green checks alone.
+# (Agents act through the lead's GitHub account, so GitHub can't tell them apart;
+# the label is the lead's explicit yes, and agents are denied from adding it.)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  owner-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check protected paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          set -euo pipefail
+          patterns=$(grep -vE '^\s*(#|$)' .github/CODEOWNERS | awk '{print $1}' | sed 's#^/##')
+          changed=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename')
+          hits=""
+          for f in $changed; do
+            for p in $patterns; do
+              case "$p" in */) [[ "$f" == "$p"* ]] && hits="$hits $f" ;; *) [[ "$f" == "$p" ]] && hits="$hits $f" ;; esac
+            done
+          done
+          if [ -z "$hits" ]; then echo "No protected paths changed."; exit 0; fi
+          echo "Protected paths changed:$hits"
+          if [[ ",$LABELS," == *",owner-approved,"* ]]; then echo "Approved by the design lead."; exit 0; fi
+          echo "::error::This pull request changes protected paths. The design lead adds the 'owner-approved' label after reviewing it."
+          exit 1

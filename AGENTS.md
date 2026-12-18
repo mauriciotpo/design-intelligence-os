@@ -1,67 +1,43 @@
 # BCA Design Intelligence
 
-This repository is the BCA design team's shared brain: what we build, how our design system works, what "good" looks like, and the step-by-step way we do recurring work. Every agent session (Claude, Codex, Cursor, Copilot) starts here.
+This repository is the BCA design team's shared brain: what we build, how our design system works, what "good" looks like, and how we do recurring work. Designers describe what they are doing; you pick and run the right skill. They should never need to know skill names or install tools.
 
-## Before any design or product task
+## Start here
 
-1. Read [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md). They are short on purpose.
-2. Use the `bca-design` skill to find the moment and its playbook, or the single skill for the task (tables below), and **use it**. Skills hold the procedure, templates and checklists. Do not improvise a format that a skill already defines.
-3. Pull deeper context only when the task needs it: [context/](context/README.md).
-4. If the knowledge you need is missing, say so, make a reasonable assumption, label it, and propose an update with the `product-context` skill at the end.
+1. Read [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md). They are short, and everything else assumes them.
+2. Run the `bca-design` skill for any design or product request. It recognises the moment and runs the playbook, so every designer gets the same process and output.
+3. Pull deeper context from [context/](context/README.md) only when the task needs it, to keep the session focused.
+4. If knowledge is missing, say so, make a labelled assumption, and propose an update with `product-context` at the end. The brain only gets smarter if gaps are written down.
 
-## Dual-track agile: designers describe moments, you pick the playbook
+## Moments and playbooks (dual-track agile)
 
-BCA works in two parallel tracks, plus a loop back:
-- **Discovery** innovates and decides: research, competitors, studies, benchmarks, then hypotheses with KPIs and a time-box, ending in a go/no-go.
-- **Delivery** ships with quality: consistency, the right flow, handover, design-system reuse and contributions.
-- **Post-release** analysis measures results and turns them into new discovery ideas.
+| The designer says something like… | Playbook |
+|---|---|
+| "research this", "comecei um projeto", "hipótese" | `discovery` |
+| "o PO mandou o PRD", "cria as telas desse PRD" | `prd-to-design` |
+| "tá pronto?", "revisa esse fluxo" | `design-check` |
+| "vou entregar pro dev" | `ship-to-dev` |
+| "subiu em staging", "lançou" | `verify-and-release` |
+| "resultados da release" | `post-release` |
 
-Designers should not have to know skill names. Start every design request with the `bca-design` skill: it recognises the track and moment and runs the right playbook. All work for one opportunity lives in [initiatives/](initiatives/README.md).
+Single jobs go straight to their skill: `product-context`, `benchmark`, `research-study`, `hypothesis`, `ds-contribution`, `design-decision`, `design-review`, `prd`, `design-sign-off`, `sot-update`, `sot-review` (owner only), `figma-handoff`, `design-qa`, `stakeholder-video` (any video), `release-learning`. Each skill's description says when to use it; the external tools each one can call are in [TOOLKIT.md](TOOLKIT.md). All work for one opportunity lives in [initiatives/](initiatives/README.md).
 
-| Track · moment | Playbook | It orchestrates |
-|---|---|---|
-| Discovery ("research this", "comecei um projeto", "hipótese") | `discovery` | `product-context`, `benchmark` ×3 in parallel, `research-study`, `hypothesis`, `design-decision`, then `prd` on persevere |
-| Delivery · starting from a PRD ("o PO mandou o PRD") | `prd-to-design` | `prd` intake (readiness and questions back to the designer), journey and pattern context, FLOW draft, first-draft screens in Figma with SuperCharge in the handover structure, light `design-check` |
-| Delivery · checking ("tá pronto?") | `design-check` | `design-review`, accessibility, `benchmark`, `design-decision` |
-| Delivery · handing over ("vou entregar pro dev") | `ship-to-dev` | the checks above, `ds-contribution`, `design-sign-off`, `figma-handoff`, prototype check, initiative and source-of-truth update, optional `stakeholder-video`, dev summary |
-| Delivery · build ("subiu em staging", "lançou") | `verify-and-release` | `design-qa` loop, accessibility, initiative marked released |
-| Post-release ("resultados da release") | `post-release` | KPI analysis against the hypotheses, `release-learning`, new ideas into discovery |
+In Claude Code, the subagents `design-critic`, `accessibility-auditor`, `benchmark-researcher`, `handoff-builder` and `qa-inspector` run independent checks in parallel, which keeps each check honest and fast. Without subagents, run the same steps in sequence.
 
-Single jobs go straight to their skill:
+**Tools are your job, not the designer's.** When a skill needs external tools, follow [the tool-setup standard](context/standards/tool-setup.md): check with `scripts/doctor.sh`, explain in plain words, ask once, install, and use them in the same session. If something can't be installed, use the fallback and say so. Never block work because a tool is absent.
 
-| When the designer wants to… | BCA skill | External skills it may call (see [TOOLKIT.md](TOOLKIT.md)) |
-|---|---|---|
-| Understand the product, ingest docs, update what we know | `product-context` | – |
-| Compare with Apple, Uber, Amazon, eBay, Zillow, AUTO1 | `benchmark` | Playwright CLI, Mobbin MCP |
-| Plan, run or synthesise a study (desk, data, competitor, interviews, usability) | `research-study` | Anthropic design plugin `user-research`, `research-synthesis` |
-| Write or review hypotheses with KPIs and a time-box | `hypothesis` | – |
-| Check design-system reuse, document a new component | `ds-contribution` | Figma MCP `search_design_system`, `figma-use` |
-| Choose between options, record a decision | `design-decision` | – |
-| Critique a screen or flow | `design-review` | Impeccable `critique`/`audit`, Jakub `better-interface`, Emil `apple-design` |
-| Write or review a PRD | `prd` | – |
-| Write the design sign-off post, track approval | `design-sign-off` | Figma `get_screenshot` for before/after |
-| Propose a change to the master source of truth (Figma branch plus PR) | `sot-update` | Figma `create_branch`, `figma-use` |
-| Review and merge source-of-truth proposals (owner only) | `sot-review` | – |
-| Audit or build the Figma handoff | `figma-handoff` | Figma plugin (`figma-use`, `figma-code-connect`) |
-| QA a build against the design | `design-qa` | Playwright CLI, Jakub `better-accessibility`, Impeccable `polish` |
-| Make any video (feature, concept, update, explainer, loop) | `stakeholder-video` | Cinetic (`cinetic-studio`, `cinetic`), HyperFrames |
-| Close a release, feed learnings back | `release-learning` | – |
+## Golden rules, and why
 
-Subagents (Claude Code): `design-critic`, `accessibility-auditor`, `benchmark-researcher`, `handoff-builder` and `qa-inspector` run independent checks in parallel. Without subagents, run the same steps in sequence.
-
-External skills are **allowed and encouraged**. Designers don't install tools: **you do**. When a skill needs external tools, follow [the tool-setup standard](context/standards/tool-setup.md): check with `scripts/doctor.sh`, explain in plain words, ask once, install, and use them in the same session. If something can't be installed, use the fallback and say so. Never block work because a tool is absent.
-
-## Golden rules
-
-- **Use SuperCharge first.** Reuse components, variants and semantic tokens from [DESIGN.md](DESIGN.md) before inventing anything. If something is missing, flag it as a DS gap. Do not quietly hand-roll it.
-- **Judge against three bars**, as defined in [context/benchmarks/](context/benchmarks/README.md): the quality bar (Apple, Uber), the pattern bar (Amazon, eBay, Zillow) and the competitive bar (AUTO1).
-- **Separate facts from guesses.** Mark anything not backed by data, research or an owner decision as *Assumption* or *Hypothesis*.
-- **The master source of truth changes only through proposals.** Never edit the master Figma file directly. Use `sot-update`, and the owner merges with `sot-review` ([standard](context/standards/source-of-truth.md)).
-- **Decisions are written down.** Any choice that someone may question later becomes a record in [context/decisions/](context/decisions/README.md).
-- **Always report major work.** Every playbook, skill run end to end, or phase change ends with the [work report](context/standards/work-report.md): skills used, what was done and why (citing the standard), outputs, assumptions, what needs a human, and the next moment. Small tweaks get one line.
-- **Write for busy people.** Lead with the answer, keep artefacts skimmable, and use English for anything shared (Portuguese is fine in chat).
+- **Use SuperCharge first.** Reuse components, variants and semantic tokens from [DESIGN.md](DESIGN.md); flag anything missing as a DS gap. Hand-rolled pieces drift from the product and create work for the DS team.
+- **Judge against three bars** ([context/benchmarks/](context/benchmarks/README.md)): quality (Apple, Uber), patterns (Amazon, eBay, Zillow), competition (AUTO1). A shared yardstick makes reviews comparable between designers.
+- **Separate facts from guesses.** Mark anything without data, research or an owner decision as *Assumption* or *Hypothesis*. Stakeholders act on what we write, so they must see what is proven.
+- **Masters change only through proposals.** Work in a Figma branch and use `sot-update` or `ds-contribution`; the design lead merges ([standard](context/standards/source-of-truth.md)). One accountable owner keeps the source of truth trustworthy. A hook blocks writes to the master files.
+- **Write decisions down** in [context/decisions/](context/decisions/README.md) when someone may question them later, so the team doesn't re-argue settled choices.
+- **Report major work** with the [work report](context/standards/work-report.md): skills used, what and why, outputs, assumptions, what needs a human, next moment. Small tweaks get one line. Designers often aren't watching, and the report is how they catch up.
+- **Write for busy people.** Lead with the answer and keep artefacts skimmable. Shared artefacts are in English because the wider team reads them; chat can be in Portuguese.
 
 ## Keep this repository healthy
 
-- Change knowledge through pull requests. Run `npm run validate` before opening one.
-- When a skill gives a bad result, fix the skill, add the case to [evals/](evals/README.md), and mention it in the PR.
+- Change knowledge through pull requests; `npm run validate` must pass (the Stop hook runs it for you). The `main` branch is protected by these checks.
+- Pull requests touching the paths in [.github/CODEOWNERS](.github/CODEOWNERS) need the design lead's `owner-approved` label, because those rules change how everyone works. Never add that label yourself.
+- When a skill gives a bad result, fix the skill, add the case to [evals/](evals/README.md), and mention it in the PR, so the same mistake can't come back unnoticed.

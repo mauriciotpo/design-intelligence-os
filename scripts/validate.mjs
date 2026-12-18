@@ -152,16 +152,29 @@ export function checkAgentsAndHooks(root, skillNames) {
       if (!agentNames.includes(ref)) errors.push(`skills/${skill}/SKILL.md: references missing agent "${ref}"`);
     }
   }
-  const hooksFile = join(root, 'hooks/hooks.json');
-  if (existsSync(hooksFile)) {
+  // Plugin hooks and project settings hooks must point to scripts that exist.
+  for (const file of ['hooks/hooks.json', '.claude/settings.json']) {
+    const path = join(root, file);
+    if (!existsSync(path)) continue;
     try {
-      const hooks = JSON.parse(readFileSync(hooksFile, 'utf8')).hooks;
+      const hooks = JSON.parse(readFileSync(path, 'utf8')).hooks || {};
       for (const groups of Object.values(hooks)) for (const group of groups) for (const hook of group.hooks) {
-        const script = hook.command?.match(/\/(hooks\/[\w.-]+\.sh)/)?.[1];
-        if (script && !(existsSync(join(root, script)) && (statSync(join(root, script)).mode & 0o111))) errors.push(`hooks/hooks.json: ${script} must exist and be executable`);
+        const script = hook.command?.match(/\/((?:hooks|scripts)\/[\w./-]+\.(?:sh|mjs))/)?.[1];
+        if (!script) continue;
+        const exists = existsSync(join(root, script));
+        if (!exists || (script.endsWith('.sh') && file === 'hooks/hooks.json' && !(statSync(join(root, script)).mode & 0o111))) errors.push(`${file}: ${script} must exist${script.endsWith('.sh') ? ' and be executable' : ''}`);
       }
     } catch (error) {
-      errors.push(`hooks/hooks.json: ${error.message}`);
+      errors.push(`${file}: ${error.message}`);
+    }
+  }
+  const guardList = join(root, 'context/standards/protected-figma-files.json');
+  if (existsSync(guardList)) {
+    try {
+      const files = JSON.parse(readFileSync(guardList, 'utf8')).files;
+      if (!Array.isArray(files) || !files.every(f => /^[0-9a-zA-Z]{22,128}$/.test(f.key) && f.name)) errors.push('context/standards/protected-figma-files.json: every file needs a Figma key and a name');
+    } catch (error) {
+      errors.push(`context/standards/protected-figma-files.json: ${error.message}`);
     }
   }
   return errors;

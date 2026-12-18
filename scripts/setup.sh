@@ -28,6 +28,7 @@ if command -v claude >/dev/null 2>&1; then
   claude plugin marketplace add "$DIR" 2>/dev/null || claude plugin marketplace update bca-design || true
   claude plugin install bca-design-intelligence@bca-design || true
   echo "   Plugin installed from your local copy: skills, subagents and hooks. Updates arrive with every re-run of this script."
+  node "$DIR/scripts/auto-mode.mjs" || true
 else
   echo "   Claude Code not found. Skipping (install it from claude.com/code to get subagents and hooks)."
 fi

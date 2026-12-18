@@ -14,6 +14,21 @@ You need access to this GitHub repository. Then:
 
 **Update**: re-run `bash scripts/setup.sh` (Claude app: upload the new zip) whenever the team announces a new version.
 
+## Let the AI work in auto mode
+
+Use **auto mode** in Claude Code (it is the default on Pro, Max and Team plans; otherwise press Shift+Tab until it shows "auto"). A safety classifier checks every action, so you don't click "approve" dozens of times. People who approve every prompt stop reading them: in Anthropic's study, testers caught only about 14% of dangerous commands, against 89% for auto mode.
+
+The setup script also tells auto mode which places are BCA's (our GitHub repositories, our Figma, our Vercel project), so routine work there isn't blocked.
+
+Some actions still always stop and wait for you, on purpose:
+- publishing to production;
+- sending an email or message;
+- deleting history in git.
+
+And the AI **cannot** write to the master Figma files ("DA vs. Source of truth" and "Super Charge DS"): it works in a branch and the design lead merges.
+
+**Optional AI reviewer on pull requests:** add a repository secret `CLAUDE_CODE_OAUTH_TOKEN` (create it with `claude setup-token`) or `ANTHROPIC_API_KEY`, and run `/install-github-app` once in Claude Code. From then on, a fresh Claude comments on every pull request using [REVIEW.md](REVIEW.md).
+
 ## Daily use: describe the moment
 
 We work in **dual-track agile**. You don't need to say which track you're in. Describe what you're doing.
