@@ -12,6 +12,8 @@ You need access to this GitHub repository. Then:
 | **Claude app** (chat on web or desktop) | Download `bca-design.zip` (ask the repo owner, or run `npm run bundle`) and upload it in **Customize → Skills**. Also turn on the Figma connector. | Playbooks and knowledge, run step by step (no subagents, no local video rendering) |
 | **Codex / Cursor** | `bash scripts/setup.sh` | The same skill bundle and a global pointer so the agent uses it |
 
+**Then turn on your virtual office (recommended).** Open Claude Code in this folder and say *"liga o meu escritório virtual"*. The AI installs it and sets up your team. From then on, every time you start Claude Code here, the office opens in your browser: you see who is working, and you can talk to Morgan, your Team lead, right there. See [Watch your agents](#watch-your-agents-the-virtual-office) below.
+
 **Update**: re-run `bash scripts/setup.sh` (Claude app: upload the new zip) whenever the team announces a new version.
 
 ## Let the AI work in auto mode

@@ -4,7 +4,7 @@ Designers ask for outcomes ("faz um vídeo", "revisa esse fluxo"). They should n
 
 ## The procedure
 
-0. **At the start of a designer's first Claude Code session**, run `bash scripts/doctor.sh core` once: besides the core tools, it makes sure auto mode knows BCA's trusted places, so the designer never has to re-run setup.
+0. **At the start of a designer's first Claude Code session**, run `bash scripts/doctor.sh core` once: besides the core tools, it makes sure auto mode knows BCA's trusted places, so the designer never has to re-run setup. It also installs the virtual office (Pixel Agents). If it was not there yet, tell the designer in two plain lines: from the next start of Claude Code in this folder, an office opens in the browser at 127.0.0.1:3100, where they see the team work and can talk to Morgan directly (press + and pick *BCA Design Intelligence*).
 1. **Check silently.** Before the first step that needs external tools, run `bash <knowledge root>/scripts/doctor.sh <pack>` (`video` or `core`; the skill says which). It prints one line per item and a final `STATUS`.
 2. **`STATUS ready`**: say nothing about setup and carry on.
 3. **Something missing**: tell the designer in one short, plain message, without jargon, what you will install and why, and ask once for the batch. For example:
