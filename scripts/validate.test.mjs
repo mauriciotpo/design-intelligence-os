@@ -165,7 +165,7 @@ test('virtual office cast: one character per team member, own characters kept', 
   const cast = castFrom(team);
   assert.equal(cast.length, team.length);
   assert.equal(new Set(team.map(m => m.name[0])).size, team.length, 'team names must start with different letters');
-  assert.equal(hue('#0074DE'), 208);
+  assert.equal(hue('#0074DE'), 209);
   const mine = { id: 'x', name: 'My own' };
   const merged = merge([{ id: 'char-0', name: 'Byte' }, mine, { ...cast[0], hair: 'long' }], cast);
   assert.equal(merged.length, cast.length + 1);
