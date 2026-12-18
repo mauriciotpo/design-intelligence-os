@@ -1,5 +1,5 @@
 {
-  "description": "Load the BCA router at session start, point design requests to bca-design, and block writes to the master Figma files",
+  "description": "Load the BCA router at session start, open the designer's virtual office, point design requests to bca-design, and block writes to the master Figma files",
   "hooks": {
     "SessionStart": [
       {
@@ -8,6 +8,11 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/session-context.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/hooks/office.sh",
             "timeout": 10
           }
         ]

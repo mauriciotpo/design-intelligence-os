@@ -73,6 +73,7 @@ if [ "$PACK" = core ]; then
   check "Jakub's interface skills" '[ -n "$(skill_path better-interface)" ]' 'add_skills jakubkrehel/skills' "run with --fix"
   check "Emil's design-engineering skills" '[ -n "$(skill_path apple-design)" ]' 'add_skills emilkowalski/skills' "run with --fix"
   check "Playwright CLI" 'command -v playwright-cli >/dev/null 2>&1' 'npm i -g @playwright/cli@latest >/dev/null 2>&1 && playwright-cli install --skills >/dev/null 2>&1' "run with --fix"
+  check "Virtual office (Pixel Agents)" 'command -v pixel-agents >/dev/null 2>&1' 'npm i -g pixel-agents@latest >/dev/null 2>&1' "run with --fix"
   check "Impeccable" '[ -n "$(skill_path impeccable)$(skill_path critique)" ]' "" "in Claude Code type /plugin, open Discover and install Impeccable"
 fi
 
