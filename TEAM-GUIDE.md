@@ -33,7 +33,9 @@ And the AI **cannot** write to the master Figma files ("DA vs. Source of truth" 
 
 When you start Claude Code, a small pixel-art office opens in your browser (the first time on its own; afterwards at http://127.0.0.1:3100). Each character is a member of your team, always with the same name and colours: Morgan (the Team lead, your chat), Harper, Wesley and Drew (the leads), and the specialists they bring in. The whole team is in [context/standards/team.md](context/standards/team.md); ask anyone by name. You can see who is working, who is waiting for you, and who has finished.
 
-It runs only on your computer and shows only your own sessions. For more precise status, open the office's Settings and turn on its Claude hooks (optional). To switch it off, start Claude Code with `BCA_OFFICE=0`.
+**You can also work from the office.** Press **+**, pick the *BCA Design Intelligence* folder, and Morgan sits down at a desk with a chat (a Claude Code terminal, using your own Claude plan). Talk to Morgan exactly as you would in the Code tab: the same team, skills, rules and locks apply, and the leads report back there. When Morgan brings in Gray or Harper, you see them walk in.
+
+It runs only on your computer and shows only your own sessions. The office link carries a private token: don't share it, since it lets whoever has it work in your folder. For more precise status, open the office's Settings and turn on its Claude hooks (optional). To switch it off, start Claude Code with `BCA_OFFICE=0`.
 
 ## Daily use: describe the moment
 

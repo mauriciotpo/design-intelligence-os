@@ -48,6 +48,21 @@ export function merge(current, cast) {
   return [...cast, ...keep];
 }
 
+// The office's own settings (~/.pixel-agents/config.json): the BCA folder as a Directory whose
+// agents start as Morgan (the Team lead, first in the cast), launched in auto mode, so the
+// designer can talk to the team from the office with every BCA rule, hook and lock in place.
+export function officeConfig(current, repoPath, castSize) {
+  const c = current && typeof current === 'object' && !Array.isArray(current) ? { ...current } : {};
+  const dirs = Array.isArray(c.directories) ? c.directories.filter(d => d && d.path !== repoPath && d.name !== 'BCA Design Intelligence') : [];
+  c.directories = [{ name: 'BCA Design Intelligence', path: repoPath, characters: castSize ? [0] : [] }, ...dirs];
+  for (const host of ['standalone', 'vscode']) {
+    const s = c[host] && typeof c[host] === 'object' ? { ...c[host] } : {};
+    if (!['ask', 'auto', 'skip'].includes(s.permissionMode)) s.permissionMode = 'auto';
+    c[host] = s;
+  }
+  return c;
+}
+
 if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   const { team } = JSON.parse(readFileSync(join(ROOT, 'context/standards/team.json'), 'utf8'));
   const dir = join(homedir(), '.pixel-agents'), file = join(dir, 'characters.json');
@@ -57,8 +72,15 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
     catch { console.error('Virtual office: characters.json is not valid JSON; left it untouched.'); process.exit(0); }
   }
   const next = merge(current, castFrom(team));
-  if (JSON.stringify(next) === JSON.stringify(current)) process.exit(0);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
-  console.log(`BCA team cast ready in the virtual office (${team.length} people).`);
+  if (JSON.stringify(next) !== JSON.stringify(current)) {
+    writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+    console.log(`BCA team cast ready in the virtual office (${team.length} people).`);
+  }
+  const cfgFile = join(dir, 'config.json');
+  let cfg = {};
+  if (existsSync(cfgFile)) { try { cfg = JSON.parse(readFileSync(cfgFile, 'utf8')); } catch { process.exit(0); } }
+  const repoPath = process.env.CLAUDE_PROJECT_DIR || ROOT;
+  const nextCfg = officeConfig(cfg, repoPath, team.length);
+  if (JSON.stringify(nextCfg) !== JSON.stringify(cfg)) writeFileSync(cfgFile, JSON.stringify(nextCfg, null, 2) + '\n');
 }
