@@ -38,6 +38,6 @@ In Claude Code, the subagents `design-critic`, `accessibility-auditor`, `benchma
 
 ## Keep this repository healthy
 
-- Change knowledge through pull requests; `npm run validate` must pass (the Stop hook runs it for you). The `main` branch is protected by these checks.
-- Pull requests touching the paths in [.github/CODEOWNERS](.github/CODEOWNERS) need the design lead's `owner-approved` label, because those rules change how everyone works. Never add that label yourself.
+- Change knowledge through pull requests, and merge only when `validate` passes (the Stop hook runs it for you). We stay on GitHub's free plan, which can't lock `main` for a private repository, so this rule is yours to keep.
+- Pull requests touching the paths in [.github/CODEOWNERS](.github/CODEOWNERS) change how everyone works. Before merging one, ask the design lead in plain words in the chat and merge only on a clear yes (or when they added the `owner-approved` label). Never add that label yourself.
 - When a skill gives a bad result, fix the skill, add the case to [evals/](evals/README.md), and mention it in the PR, so the same mistake can't come back unnoticed.

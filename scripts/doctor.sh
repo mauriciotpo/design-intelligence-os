@@ -66,6 +66,8 @@ if [ "$PACK" = video ]; then
 fi
 
 if [ "$PACK" = core ]; then
+  check "Auto mode knows BCA's trusted places" 'node -e "const fs=require(\"fs\"),p=require(\"path\"),os=require(\"os\");const f=p.join(process.env.CLAUDE_CONFIG_DIR||p.join(os.homedir(),\".claude\"),\"settings.json\");const s=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{};process.exit(((s.autoMode||{}).environment||[]).some(e=>String(e).startsWith(\"Organization: BCA\"))?0:1)" 2>/dev/null' \
+    'node "$(dirname "$0")/auto-mode.mjs" >/dev/null' "run with --fix"
   check "Figma skills" '[ -n "$(skill_path figma-use)" ]' \
     'if command -v claude >/dev/null 2>&1; then claude plugin install figma@claude-plugins-official >/dev/null 2>&1; else add_skills figma/mcp-server-guide; fi' "run with --fix; the Figma connector also needs a sign-in in the app"
   check "Jakub's interface skills" '[ -n "$(skill_path better-interface)" ]' 'add_skills jakubkrehel/skills' "run with --fix"

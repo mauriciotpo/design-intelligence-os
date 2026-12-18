@@ -1,7 +1,9 @@
 name: Owner gate
 
-# Pull requests that touch the paths in .github/CODEOWNERS need the design lead's
-# "owner-approved" label. Everything else merges on green checks alone.
+# Pull requests that touch the paths in .github/CODEOWNERS need the design lead's yes:
+# either in the chat with the agent, or with the "owner-approved" label. This check
+# shows red until the label is there, as a visible reminder; on the free plan it can't
+# block the merge itself. Everything else merges on green checks alone.
 # (Agents act through the lead's GitHub account, so GitHub can't tell them apart;
 # the label is the lead's explicit yes, and agents are denied from adding it.)
 on:

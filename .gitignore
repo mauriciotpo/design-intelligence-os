@@ -5,3 +5,5 @@ node_modules/
 .DS_Store
 context/inbox/processed/
 dist/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
