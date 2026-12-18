@@ -13,3 +13,4 @@ Agents read this folder before proposing something the team may already have set
 | [0005](0005-source-of-truth-proposals.md) | The master source of truth changes only through reviewed proposals (Figma branch plus PR) | 2026-12-07 | Accepted |
 | [0006](0006-cinetic-leads-video.md) | Cinetic leads the craft of every BCA video; the BCA standard keeps only what is ours | 2026-12-16 | Accepted |
 | [0007](0007-enforce-rules-not-just-write-them.md) | Enforce the important rules with hooks, deny rules, CI and an owner gate instead of only writing them | 2026-12-18 | Accepted |
+| [0008](0008-one-named-ai-team.md) | Every designer leads the same named AI team, with leads who review before the designer sees the work | 2026-12-18 | Accepted |

@@ -158,3 +158,17 @@ test('auto-mode merge keeps the built-in rules and is idempotent', async () => {
   assert.equal(first.settings.autoMode.environment.length, 2 + BCA_ENVIRONMENT.length);
   assert.equal(merge(first.settings).changed, false);
 });
+
+test('virtual office cast: one character per team member, own characters kept', async () => {
+  const { castFrom, merge, hue } = await import('./office-cast.mjs');
+  const { team } = JSON.parse(readFileSync(join(repo, 'context/standards/team.json'), 'utf8'));
+  const cast = castFrom(team);
+  assert.equal(cast.length, team.length);
+  assert.equal(new Set(team.map(m => m.name[0])).size, team.length, 'team names must start with different letters');
+  assert.equal(hue('#0074DE'), 209);
+  const mine = { id: 'x', name: 'My own' };
+  const merged = merge([{ id: 'char-0', name: 'Byte' }, mine, { ...cast[0], hair: 'long' }], cast);
+  assert.equal(merged.length, cast.length + 1);
+  assert.ok(merged.includes(mine));
+  assert.equal(merged.find(p => p.name === 'Byte'), undefined);
+});

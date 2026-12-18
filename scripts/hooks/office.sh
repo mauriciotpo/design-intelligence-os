@@ -9,6 +9,8 @@ URL="http://127.0.0.1:$PORT"
 
 running() { curl -s -o /dev/null --max-time 1 "$URL/" 2>/dev/null; }
 
+node "$(dirname "$0")/../office-cast.mjs" >/dev/null 2>&1 || true
+
 if ! running; then
   nohup pixel-agents --host 127.0.0.1 --port "$PORT" --no-terminal >"${TMPDIR:-/tmp}/bca-office.log" 2>&1 &
   disown 2>/dev/null || true
