@@ -12,4 +12,4 @@ Everything an agent may need beyond `PRODUCT.md` and `DESIGN.md`. Read only what
 
 How knowledge grows: raw material goes into `inbox/`. The `product-context` skill turns it into short, linked pages here. Each release adds learnings through `release-learning`. Lines starting `GAP:` mark what we still don't know.
 
-Standards that apply to every output: [standards/work-report.md](standards/work-report.md) , [standards/source-of-truth.md](standards/source-of-truth.md), [standards/timeline-feed.md](standards/timeline-feed.md) and [standards/tool-setup.md](standards/tool-setup.md) (the agent installs its own tools).
+Standards that apply to every output: [standards/work-report.md](standards/work-report.md) , [standards/source-of-truth.md](standards/source-of-truth.md), [standards/timeline-feed.md](standards/timeline-feed.md) [standards/tool-setup.md](standards/tool-setup.md) (the agent installs its own tools) and [standards/figma-build.md](standards/figma-build.md) (how to build in Figma: handover structure, DS file conventions, placeholders, plugin pitfalls).
