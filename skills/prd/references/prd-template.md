@@ -54,9 +54,19 @@ Incremental delivery phases for a safe market deployment.
 
 ## 08 Open questions / risks
 - ⚠️ <question or risk> (owner, due date)
+
+## AI behaviour (only for features with AI)
+- **What the AI does**: <predicts / recommends / ranks / generates / decides> <what>, at <flow point>
+- **Why it says so**: <the reason shown to the user> · **How sure**: <confidence signal>
+- **User control**: <correct / undo / switch off / reach a person>
+- **When it fails or doesn't know**: <fallback state>
+- **Data and consent**: <sources; consent needed? GAP: compliance check>
+- **Never**: <limits it must not cross>
+- **Trust KPI**: <acceptance / correction / override rate, target>
 ```
 
 ## How to fill it well (agent guidance, not printed)
+- **AI behaviour** is required only when the feature has AI behaviour; otherwise leave it out. Use the questions in `context/benchmarks/ai-feature-lens.md`.
 - **Section numbering** follows the original, including the two "03" sections (Scope and Users). Don't renumber them.
 - **P1 / P2 / P3** = must / should / could for that flow point. Assumption: confirm with the team the first time.
 - **Requirements and edge cases are grouped by flow point**, using the same names as the chips in 04 and the journey pages in `context/product/journeys/`.

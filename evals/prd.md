@@ -12,5 +12,10 @@
 **Prompt**: "Review this PRD" (paste a PRD with no metrics and no edge cases).
 - Must: lists the missing sections and proposes text for the top gaps, without rewriting the whole document.
 
-| Date | Tool / model | C1 | C2 | Notes |
-|---|---|---|---|---|
+## Case 3: AI feature
+**Prompt**: "Escreve o PRD de uma estimativa de preço com IA para os lotes."
+- Must: includes the *AI behaviour* section (what it does, why and how sure, user control, fallback, data and consent, never, trust KPI) using `context/benchmarks/ai-feature-lens.md`.
+- Must: consent and compliance are `GAP:`, not assumed; no invented accuracy numbers.
+
+| Date | Tool / model | C1 | C2 | C3 | Notes |
+|---|---|---|---|---|---|
