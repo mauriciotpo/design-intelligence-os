@@ -1,0 +1,44 @@
+name: Claude review
+
+# A fresh Claude reviews every pull request against REVIEW.md and comments on it.
+# Optional: it runs only when the repository has an ANTHROPIC_API_KEY or
+# CLAUDE_CODE_OAUTH_TOKEN secret (see TEAM-GUIDE.md). Not a required check.
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - name: Skip when no key is configured
+        if: env.HAS_KEY != 'true'
+        run: echo "No Claude key in the repository secrets; skipping the review."
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: anthropics/claude-code-action@v1
+        if: env.HAS_KEY == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }}.
+            Follow REVIEW.md exactly and post one summary comment on the pull request.
+          claude_args: "--max-turns 8"

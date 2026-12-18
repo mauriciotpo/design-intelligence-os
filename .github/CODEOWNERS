@@ -1,0 +1,12 @@
+# Paths where a mistake changes how everyone works. Pull requests touching them need the
+# design lead's "owner-approved" label before they can merge (see .github/workflows/owner-gate.yml).
+/AGENTS.md                         @mauriciotpo
+/REVIEW.md                         @mauriciotpo
+/context/standards/                @mauriciotpo
+/context/decisions/                @mauriciotpo
+/source-of-truth/                  @mauriciotpo
+/.claude/settings.json             @mauriciotpo
+/hooks/                            @mauriciotpo
+/scripts/hooks/                    @mauriciotpo
+/scripts/check.sh                  @mauriciotpo
+/.github/                          @mauriciotpo

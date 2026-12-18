@@ -9,7 +9,7 @@ Designers ask for outcomes ("faz um vídeo", "revisa esse fluxo"). They should n
 3. **Something missing**: tell the designer in one short, plain message, without jargon, what you will install and why, and ask once for the batch. For example:
    > Para fazer o vídeo preciso instalar 3 coisas no seu computador: o Cinetic (o diretor de vídeo), o FFmpeg (que transforma as imagens em vídeo) e umas bibliotecas de revisão. Leva uns minutos. Posso instalar?
 
-   On a yes, run `bash scripts/doctor.sh <pack> --fix`. Your tool may also show its own permission prompt for the command; tell the designer to approve it.
+   On a yes, run `bash scripts/doctor.sh <pack> --fix`. In auto mode this runs without extra prompts; if the designer is in manual mode and a prompt appears, tell them what it is in one line so they can approve it knowingly.
 4. **Use the new skills straight away.** The doctor prints `SKILL <name> <path>` for each installed skill. Read that `SKILL.md` directly and follow it. No restart needed in this session. New skills appear by themselves in the next session.
 5. **`manual` items** need the person (a sign-in, an app store, an administrator password). Give numbered, click-by-click steps in their language, one item at a time, and keep working on everything that doesn't depend on it.
 6. **Never block.** While a tool is missing or the designer says no, keep going with the skill's fallback (for video: the storyboard, assets and motion primer). Say what was missing in the work report.

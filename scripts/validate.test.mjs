@@ -126,3 +126,35 @@ test('the workflow explorer data is consistent and its markdown is current', asy
   const {workflowMarkdown} = await import('./build-site.mjs');
   assert.equal(readFileSync(join(repo, 'site/workflow.md'), 'utf8'), await workflowMarkdown());
 });
+
+test('figma-guard blocks writes to master files and allows reads, branches and the override', async () => {
+  const { decide, protectedKeys } = await import('./hooks/figma-guard.mjs');
+  const keys = protectedKeys(repo);
+  const sot = [...keys.keys()][0];
+  const write = { tool_name: 'mcp__Figma__use_figma', tool_input: { fileKey: sot, code: 'x' } };
+  assert.equal(decide(write, keys, {}).allow, false);
+  assert.equal(decide({ ...write, tool_name: 'mcp__claude_ai_Figma__use_figma' }, keys, {}).allow, false);
+  assert.equal(decide({ tool_name: 'mcp__Figma__send_code_to_figma', tool_input: { upload: { fileKey: sot } } }, keys, {}).allow, false);
+  assert.equal(decide({ tool_name: 'mcp__Figma__get_metadata', tool_input: { fileKey: sot } }, keys, {}).allow, true);
+  assert.equal(decide({ tool_name: 'mcp__Figma__create_branch', tool_input: { fileKey: sot } }, keys, {}).allow, true);
+  assert.equal(decide({ ...write, tool_input: { fileKey: 'aBranchKeyThatIsNotMaster00' } }, keys, {}).allow, true);
+  assert.equal(decide({ tool_name: 'Bash', tool_input: { command: sot } }, keys, {}).allow, true);
+  assert.equal(decide(write, keys, { BCA_ALLOW_MASTER_WRITE: '1' }).allow, true);
+});
+
+test('hooks must point to scripts that exist', () => {
+  const dir = copyRepo();
+  writeFileSync(join(dir, '.claude/settings.json'), JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: 'command', command: 'bash "$CLAUDE_PROJECT_DIR"/scripts/missing.sh' }] }] } }));
+  assert.ok(checkAgentsAndHooks(dir, []).some(e => e.includes('scripts/missing.sh')));
+});
+
+test('auto-mode merge keeps the built-in rules and is idempotent', async () => {
+  const { merge, BCA_ENVIRONMENT } = await import('./auto-mode.mjs');
+  const first = merge({ theme: 'dark', autoMode: { environment: ['My own trusted bucket'] } });
+  assert.equal(first.changed, true);
+  assert.equal(first.settings.theme, 'dark');
+  assert.equal(first.settings.autoMode.environment[0], '$defaults');
+  assert.ok(first.settings.autoMode.environment.includes('My own trusted bucket'));
+  assert.equal(first.settings.autoMode.environment.length, 2 + BCA_ENVIRONMENT.length);
+  assert.equal(merge(first.settings).changed, false);
+});
