@@ -62,3 +62,9 @@ if [ "$WITH_VIDEO" = 1 ]; then bash scripts/install-toolkit.sh video; fi
 
 echo
 echo "Done. Restart Claude Code / Codex, then just describe what you're doing, e.g. \"I'm handing this over to dev: <Figma link>\"."
+echo
+echo "Recommended: your virtual office."
+echo "   Your AI team (Morgan, the Team lead, and the specialists) has an office in your browser,"
+echo "   where you see who is working and can talk to Morgan directly. To turn it on, open Claude Code"
+echo "   in this folder and say: \"liga o meu escritório virtual\". It then opens by itself at"
+echo "   http://127.0.0.1:3100 every time you start Claude Code here. More in TEAM-GUIDE.md."

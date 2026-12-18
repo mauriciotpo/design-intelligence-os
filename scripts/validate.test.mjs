@@ -172,3 +172,15 @@ test('virtual office cast: one character per team member, own characters kept', 
   assert.ok(merged.includes(mine));
   assert.equal(merged.find(p => p.name === 'Byte'), undefined);
 });
+
+test('virtual office config: BCA folder first, Morgan by default, auto mode, other folders kept', async () => {
+  const { officeConfig } = await import('./office-cast.mjs');
+  const mine = { name: 'My site', path: '/x/site' };
+  const cfg = officeConfig({ directories: [mine], standalone: { soundEnabled: false } }, '/x/bca', 16);
+  assert.deepEqual(cfg.directories[0], { name: 'BCA Design Intelligence', path: '/x/bca', characters: [0] });
+  assert.ok(cfg.directories.includes(mine));
+  assert.equal(cfg.standalone.permissionMode, 'auto');
+  assert.equal(cfg.standalone.soundEnabled, false);
+  assert.equal(officeConfig({ standalone: { permissionMode: 'ask' } }, '/x/bca', 16).standalone.permissionMode, 'ask');
+  assert.equal(officeConfig(cfg, '/x/bca', 16).directories.length, 2);
+});
